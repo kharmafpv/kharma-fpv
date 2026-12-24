@@ -1,51 +1,68 @@
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/Edgetx/edgetx)](https://github.com/EdgeTX/edgetx/releases/latest)
-[![GitHub all releases](https://img.shields.io/github/downloads/EdgeTX/edgetx/total)](https://github.com/EdgeTX/edgetx/releases)
-[![GitHub license](https://img.shields.io/github/license/Edgetx/edgetx)](https://github.com/EdgeTX/edgetx/blob/main/LICENSE)
-[![Commit Tests](https://github.com/EdgeTX/edgetx/actions/workflows/build_fw.yml/badge.svg)](https://github.com/EdgeTX/edgetx/actions/workflows/build_fw.yml)
-[![GitHub CodesSpaces ready-to-code](https://img.shields.io/badge/GitHub%20CodesSpaces-ready--to--code-blue?logo=github)](https://codespaces.new/EdgeTX/edgetx)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
-[![Discord](https://img.shields.io/discord/839849772864503828.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/wF9wUKnZ6H)
-[![Support us on OpenCollective](https://img.shields.io/opencollective/all/edgetx)](https://opencollective.com/edgetx)
+# KHARMA FPV firmware for RadioMaster TX16S MK3
 
+An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) with a redesigned interface in dark and white.
 
-<p align="center">
-<a href="https://raw.githubusercontent.com/EdgeTX/edgetx.github.io/master/docs/assets/logo.png"><img src="https://raw.githubusercontent.com/EdgeTX/edgetx.github.io/master/docs/assets/logo.png" align="center" height="150" width="150" ></a>
+> [!IMPORTANT]
+> This is **not** an official EdgeTX release and is not supported by the EdgeTX team.
+> Please do not report problems with this fork to EdgeTX.
 
-# Welcome to EdgeTX!
-**The cutting edge open-source firmware for your R/C radio!**
+## Which version is this?
 
+| | |
+|---|---|
+| Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
+| Base version | **EdgeTX 2.12.5** (tag [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), commit `0ebe2e98b`) |
+| Branch | `kharma-2.12.5` |
+| Target radio | RadioMaster TX16S MK3 (800x480) |
 
-### About EdgeTX
-EdgeTX is the cutting edge of OpenTX. It is the place where innovative ideas and cutting-edge features are developed and field-tested by the enthusiasts of our hobby. EdgeTX is a community project – ideas from the community, developed by the community, and enjoyed by the community! The community will always have a say in what EdgeTX is and what EdgeTX will be in the future. Without community feedback and involvement EdgeTX cannot exist.
+### Why not the latest version?
 
-### Community
-- [Discord](https://discord.gg/wF9wUKnZ6H)   
+This fork is made for **2.12.5 only**. With the newer 2.12.6, switches and the screen froze during use on
+the author's TX16S MK3. The freezes went away after returning to 2.12.5, so the work stays on that version.
+This is the experience on one radio; the cause has not been identified.
 
-- [Facebook](https://www.facebook.com/groups/edgetx)
+## Status
 
-- [Github Discussions](https://github.com/EdgeTX/edgetx/discussions)
-  
-### Navigation Links
+Work in progress. The new interface is being built and tested in the simulator, and there is no firmware
+download yet.
 
-- [Community Guidelines](https://github.com/EdgeTX/edgetx.github.io/wiki/Community-Guidlines)
+## What changes
 
-- [Installation Guide](https://manual.edgetx.org/installing-and-updating-edgetx/update-from-opentx-to-edgetx)
+- New look for the whole interface, with **Dark** and **White** built in
+- Volume, GPS, signal and battery status in one row next to the clock
+- Menus, screen order and controls stay the same as in EdgeTX 2.12.5
+- A default SD card set in [`sdcard`](sdcard): voice packs and model images
 
-- [Installation Video](https://www.youtube.com/watch?v=Y9OvW9XCjOs)
+## SD card content
 
-- [Reporting Issues / Requesting features](https://github.com/EdgeTX/edgetx/issues/new/choose)
+Copy the folders inside [`sdcard`](sdcard) to the root of the radio's SD card. Files with the same name are
+replaced, so make a backup first.
 
-- [Lua Documentation Site](https://luadoc.edgetx.org/)
-  
-- Buddy: [Info](https://github.com/EdgeTX/buddy) - [Downloads](https://github.com/EdgeTX/buddy/releases) 
+- `SOUNDS/en`: default voice, English prompts by VOICEVOX:春歌ナナ
+- `SOUNDS/jp`: English prompts by VOICEVOX:暁記ミタマ
+- `SOUNDS/ko`: Korean prompts, female voice at 1.2x speed
+- `IMAGES`: model images
 
-- SD Card: [Info](https://github.com/EdgeTX/edgetx-sdcard) - [Downloads](https://github.com/EdgeTX/edgetx-sdcard/releases)
+## Safety
 
-- Sound Packs:  [Info](https://github.com/EdgeTX/edgetx-sdcard-sounds) - [Downloads](https://github.com/EdgeTX/edgetx-sdcard-sounds/releases)
+Modified firmware can fail in ways the official release does not. Back up your models and settings, and test
+everything **with the propellers removed** before you fly: switches, failsafe, arming, and voice alerts.
+You use this firmware at your own risk. To go back, install the official
+[EdgeTX 2.12.5](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5).
 
-- [Development Wiki](https://github.com/EdgeTX/edgetx/wiki) - [Docker Build Environment](https://github.com/EdgeTX/build-edgetx)
+## License
 
+Like EdgeTX, this firmware is licensed under the **GNU General Public License, version 2**. See
+[LICENSE](LICENSE). It comes with no warranty. The copyright notices of EdgeTX and of the projects it is based
+on (OpenTX, th9x, er9x, gruvin9x) are kept in the source files. Changes made in this fork are recorded in the
+commit history of the `kharma-2.12.5` branch.
+
+Some SD card files have their own terms and are **not** covered by the GPL:
+
+- Voice packs: see [sdcard/SOUNDS/CREDITS.md](sdcard/SOUNDS/CREDITS.md)
+- Logos and emblems: see [sdcard/IMAGES/README.md](sdcard/IMAGES/README.md)
 
 ## Acknowledgements
-Some icon assets provided by [ICONS8](https://icons8.com).</br>
-Lua Documentation site powered with the kind support of [GitBook](https://www.gitbook.com).
+
+Thanks to the [EdgeTX](https://edgetx.org) team and community, whose work this fork is built on.
+Some icon assets are provided by [ICONS8](https://icons8.com).
