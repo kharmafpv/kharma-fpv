@@ -120,6 +120,16 @@ GX15(위)와 TX16S MK2(아래):
 메뉴와 조작 방법은 EdgeTX 2.12.5와 같습니다. 달라진 점, 화면과 음성 설정, 지원 버전은 [안내](docs/kharma/GUIDE.ko.md)에,
 버전마다 바뀐 점은 [변경 이력](docs/kharma/CHANGELOG.ko.md)에 있습니다.
 
+## Thanks to
+
+| 이름 | Instagram | YouTube |
+|---|---|---|
+| **HanFPV** | [hanfpv_](https://www.instagram.com/hanfpv_/) | [@hanfpv](https://www.youtube.com/@hanfpv) |
+| **빈티지** | [jaekoo.kang](https://www.instagram.com/jaekoo.kang/) |  |
+| **뚠뚠** | [slicefpv_](https://www.instagram.com/slicefpv_/) | [@sliceofflying](https://www.youtube.com/@sliceofflying) |
+| **경희궁카이** | [gungkai_fpv](https://www.instagram.com/gungkai_fpv/) | [@fpv_pilot](https://www.youtube.com/@fpv_pilot) |
+| **융군** | [yoongoon_fpv](https://www.instagram.com/yoongoon_fpv/) | [@YOONGOON_FPV](https://www.youtube.com/@YOONGOON_FPV) |
+
 ## 라이선스
 
 비공식 포크이며 EdgeTX 팀과 RadioMaster는 지원하지 않습니다. 문제를 EdgeTX에 신고하지 마세요.

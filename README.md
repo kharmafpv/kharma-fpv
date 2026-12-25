@@ -123,6 +123,16 @@ GX15 (top) and TX16S MK2 (bottom):
 The menus and controls are the same as in EdgeTX 2.12.5. The [guide](docs/kharma/GUIDE.md) has the differences, the screen and
 voice settings and the supported versions. The [changelog](docs/kharma/CHANGELOG.md) lists the changes in each version.
 
+## Thanks to
+
+| Name | Instagram | YouTube |
+|---|---|---|
+| **HanFPV** | [hanfpv_](https://www.instagram.com/hanfpv_/) | [@hanfpv](https://www.youtube.com/@hanfpv) |
+| **빈티지** | [jaekoo.kang](https://www.instagram.com/jaekoo.kang/) |  |
+| **뚠뚠** | [slicefpv_](https://www.instagram.com/slicefpv_/) | [@sliceofflying](https://www.youtube.com/@sliceofflying) |
+| **경희궁카이** | [gungkai_fpv](https://www.instagram.com/gungkai_fpv/) | [@fpv_pilot](https://www.youtube.com/@fpv_pilot) |
+| **융군** | [yoongoon_fpv](https://www.instagram.com/yoongoon_fpv/) | [@YOONGOON_FPV](https://www.youtube.com/@YOONGOON_FPV) |
+
 ## License
 
 This is an unofficial fork, not supported by the EdgeTX team or RadioMaster. Do not report its problems to EdgeTX.
