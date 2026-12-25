@@ -5,13 +5,14 @@
 ## Before you use it
 
 > [!WARNING]
-> **Each file is for one radio only.** The hardware is different, and a radio with the wrong file may not start.
+> **Use only the file listed for your radio.** The hardware is different, and a radio with the wrong file may not start.
 
 | Radio | Screen | File | Status |
 |---|---|---|---|
 | RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Used on a radio |
 | RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | **Untested.** Simulator only |
 | RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` | **Untested.** Simulator only |
+| RadioMaster TX16S MK1 (the original TX16S) | 480x272 | `kharma-tx16s-<version>.bin` | **Untested.** Expected to work: EdgeTX has one firmware for the MK1 and MK2 |
 
 The GX15 file has not been tried on a GX15 Max. Do not use these files on any other radio.
 
@@ -30,7 +31,7 @@ The GX15 file has not been tried on a GX15 Max. Do not use these files on any ot
 | KHARMA FPV version | **0.3.1**. The version of each part is on the last tab of **Radio Settings** |
 | Base version | **EdgeTX 2.12.5** (tag [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), commit `0ebe2e98b`) |
 | Branches | `main` for releases, `develop` for daily work |
-| Target radios | RadioMaster TX16S MK3. GX15 and TX16S MK2 are untested |
+| Target radios | RadioMaster TX16S MK3. GX15, TX16S MK2 and TX16S MK1 are untested |
 
 ### Why not the latest version?
 
@@ -41,7 +42,7 @@ This is the experience on one radio; the cause has not been identified.
 ## Status
 
 The author uses it on a TX16S MK3. Screens, voices and the ExpressLRS script were checked there. That is one radio
-and a short time, so do your own checks before you fly. The GX15 and TX16S MK2 files have never been installed on a
+and a short time, so do your own checks before you fly. The GX15 and TX16S (MK1 and MK2) files have never been installed on a
 radio. The *No SD card* and *Emergency mode* screens were only checked on a computer.
 
 ## Supported versions

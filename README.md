@@ -11,6 +11,7 @@ An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a r
 | RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16smk3-0.3.1.uf2) | **Yes** |
 | RadioMaster GX15 | [**kharma-gx15-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-gx15-0.3.1.uf2) | **No** (simulator only) |
 | RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin) | **No** (simulator only) |
+| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin), same file as the MK2 | **No**. Expected to work: EdgeTX has one firmware for the MK1 and MK2 |
 | All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.3.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-sdcard-0.3.1.zip) (357 MB) | |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
@@ -63,7 +64,7 @@ TX16S MK3 and GX15:
 4. Copy the `.uf2` file to that drive. Do not eject the SD card drive before the copy ends.
 5. When the radio shows `Writing complete`, unplug USB. The radio restarts.
 
-TX16S MK2 (it has no installation drive):
+TX16S MK2 and MK1 (they have no installation drive):
 
 1. Copy the `.bin` file to the `FIRMWARE` folder of the SD card.
 2. Turn the radio off, hold both horizontal trims inward and turn it on. The bootloader opens.

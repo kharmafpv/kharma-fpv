@@ -11,6 +11,7 @@
 | RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16smk3-0.3.1.uf2) | **시험함** |
 | RadioMaster GX15 | [**kharma-gx15-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-gx15-0.3.1.uf2) | **시험 안 함**(시뮬레이터로만 확인) |
 | RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin) | **시험 안 함**(시뮬레이터로만 확인) |
+| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin)(MK2와 같은 파일) | **시험 안 함**. 예상 지원: EdgeTX가 MK1과 MK2에 같은 펌웨어를 씀 |
 | 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.3.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-sdcard-0.3.1.zip) (357 MB) | |
 
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
@@ -62,7 +63,7 @@ TX16S MK3와 GX15:
 4. `.uf2` 파일을 그 드라이브에 복사합니다. 복사가 끝나기 전에 SD카드 드라이브를 추출하지 마세요.
 5. 조종기에 `Writing complete`가 나오면 USB를 뽑습니다. 조종기가 다시 켜집니다.
 
-TX16S MK2(설치용 드라이브가 없습니다):
+TX16S MK2와 MK1(설치용 드라이브가 없습니다):
 
 1. `.bin` 파일을 SD카드의 `FIRMWARE` 폴더에 복사합니다.
 2. 조종기를 끄고, 좌우 수평 트림을 모두 안쪽으로 민 채 전원을 켭니다. 부트로더 화면이 나옵니다.
