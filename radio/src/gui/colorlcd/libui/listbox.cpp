@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "listbox.h"
 
 ListBox::ListBox(Window* parent, const rect_t& rect,
@@ -26,6 +28,11 @@ ListBox::ListBox(Window* parent, const rect_t& rect,
     TableField(parent, rect)
 {
   setColumnWidth(0, rect.w);
+
+  // Rounded rows without lines
+  lv_obj_set_style_border_width(lvobj, 0, LV_PART_ITEMS);
+  lv_obj_set_style_radius(lvobj, PAD_LARGE, LV_PART_ITEMS);
+  lv_obj_set_style_pad_hor(lvobj, PAD_LARGE, LV_PART_ITEMS);
 
   setLineHeight(lineHeight);
   setNames(names);
@@ -146,6 +153,7 @@ void ListBox::onDrawEnd(uint16_t row, uint16_t col, lv_obj_draw_part_dsc_t* dsc)
   lv_draw_label_dsc_t label_dsc;
   lv_draw_label_dsc_init(&label_dsc);
   label_dsc.font = dsc->label_dsc->font;
+  label_dsc.color = dsc->label_dsc->color;
   label_dsc.align = LV_TEXT_ALIGN_RIGHT;
 
   const char* sym = LV_SYMBOL_OK;

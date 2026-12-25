@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "pagegroup.h"
 
 #include "theme_manager.h"
@@ -53,22 +55,22 @@ static void on_draw_end(lv_event_t* e)
 //-----------------------------------------------------------------------------
 
 #if VERSION_MAJOR == 2
-class SelectedTabIcon : public StaticIcon
+class SelectedTabIcon : public Window
 {
  public:
   SelectedTabIcon(Window* parent) :
-      StaticIcon(parent, 0, 0, ICON_CURRENTMENU_SHADOW, COLOR_THEME_PRIMARY1_INDEX)
+      Window(parent, {0, (EdgeTxStyles::MENU_HEADER_HEIGHT - SIZE) / 2, SIZE, SIZE})
   {
-    new StaticIcon(this, 0, 0, ICON_CURRENTMENU_BG, COLOR_THEME_FOCUS_INDEX);
-    new StaticIcon(this, SEL_DOT_X, SEL_DOT_Y, ICON_CURRENTMENU_DOT, COLOR_THEME_PRIMARY2_INDEX);
+    setWindowFlag(NO_FOCUS);
+    etx_solid_bg(lvobj, COLOR_THEME_FOCUS_INDEX);
+    etx_obj_add_style(lvobj, styles->circle, LV_PART_MAIN);
   }
 
 #if defined(DEBUG_WINDOWS)
   std::string getName() const override { return "SelectedTabIcon"; }
 #endif
 
-  static LAYOUT_VAL_SCALED(SEL_DOT_X, 10)
-  static LAYOUT_VAL_SCALED(SEL_DOT_Y, 39)
+  static LAYOUT_VAL_SCALED(SIZE, 33)
 };
 
 class PageGroupIconButton : public ButtonBase
@@ -77,7 +79,8 @@ class PageGroupIconButton : public ButtonBase
   PageGroupIconButton(Window* parent, const rect_t& rect, PageGroupItem* page, int idx) :
       ButtonBase(parent, rect, nullptr, window_create), pageTab(page), index(idx)
   {
-    new StaticIcon(this, 2, ICON_Y, pageTab->getIcon(), COLOR_THEME_PRIMARY2_INDEX);
+    icon = new StaticIcon(this, 0, 0, pageTab->getIcon(), COLOR_THEME_SECONDARY1_INDEX);
+    icon->center(width(), EdgeTxStyles::MENU_HEADER_HEIGHT);
     show(isVisible());
   }
 
@@ -90,10 +93,14 @@ class PageGroupIconButton : public ButtonBase
 
   bool isVisible() const { return pageTab->isVisible(); }
 
-  static LAYOUT_VAL_SCALED(ICON_Y, 7)
+  void setSelected(bool selected)
+  {
+    icon->setColor(selected ? COLOR_THEME_SECONDARY3_INDEX : COLOR_THEME_SECONDARY1_INDEX);
+  }
 
  protected:
   PageGroupItem* pageTab;
+  StaticIcon* icon;
   int index;
 
   void checkEvents() override
@@ -109,7 +116,7 @@ class PageGroupIconButton : public ButtonBase
 PageGroupHeaderBase::PageGroupHeaderBase(Window* parent, coord_t height, EdgeTxIcon icon, const char* parentTitle, PageGroupBase* menu) :
     Window(parent, {0, 0, LCD_W, height}), menu(menu)
 {
-    etx_solid_bg(lvobj, COLOR_THEME_SECONDARY1_INDEX);
+    etx_solid_bg(lvobj, COLOR_THEME_SECONDARY3_INDEX);
 
     hdrIcon = new HeaderIcon(this, icon);
 
@@ -117,14 +124,14 @@ PageGroupHeaderBase::PageGroupHeaderBase(Window* parent, coord_t height, EdgeTxI
     new HeaderBackIcon(this);
 
     parentLabel = etx_label_create(lvobj);
-    etx_txt_color(parentLabel, COLOR_THEME_PRIMARY2_INDEX);
+    etx_txt_color(parentLabel, COLOR_THEME_PRIMARY1_INDEX);
     lv_obj_set_pos(parentLabel, PageHeader::PAGE_TITLE_LEFT, PageHeader::PAGE_TITLE_TOP);
     lv_obj_set_size(parentLabel, LCD_W - PageHeader::PAGE_TITLE_LEFT - PageGroup::PAGE_GROUP_BACK_BTN_W * 2 - PAD_LARGE * 2, EdgeTxStyles::STD_FONT_HEIGHT);
     lv_label_set_text(parentLabel, parentTitle);
 #endif
 
-    titleLabel = etx_label_create(lvobj);
-    etx_txt_color(titleLabel, COLOR_THEME_PRIMARY2_INDEX);
+    titleLabel = etx_label_create(lvobj, FONT_BOLD_INDEX);
+    etx_txt_color(titleLabel, COLOR_THEME_PRIMARY1_INDEX);
 
 #if VERSION_MAJOR == 2
     auto sep = lv_obj_create(lvobj);
@@ -132,7 +139,7 @@ PageGroupHeaderBase::PageGroupHeaderBase(Window* parent, coord_t height, EdgeTxI
     lv_obj_set_pos(sep, 0, EdgeTxStyles::MENU_HEADER_HEIGHT);
     lv_obj_set_size(sep, LCD_W, PageGroup::PAGE_GROUP_TOP_BAR_H - EdgeTxStyles::MENU_HEADER_HEIGHT);
 
-    lv_obj_set_style_pad_left(titleLabel, PAD_MEDIUM, LV_PART_MAIN);
+    lv_obj_set_style_pad_left(titleLabel, PAD_LARGE + PAD_TINY, LV_PART_MAIN);
     lv_obj_set_style_pad_top(titleLabel, 1, LV_PART_MAIN);
     lv_obj_set_pos(titleLabel, 0, PageGroup::PAGE_GROUP_TOP_BAR_H);
     lv_obj_set_size(titleLabel, LCD_W, PageGroup::PAGE_GROUP_ALT_TITLE_H);
@@ -145,8 +152,8 @@ PageGroupHeaderBase::PageGroupHeaderBase(Window* parent, coord_t height, EdgeTxI
 
 #if VERSION_MAJOR == 2
     carousel = new Window(this, 
-                          {MENU_HEADER_BUTTONS_LEFT, 0,
-                           LCD_W - MENU_HEADER_BUTTONS_LEFT, EdgeTxStyles::MENU_HEADER_HEIGHT + ICON_EXTRA_H});
+                          {MENU_TABS_LEFT, 0,
+                           LCD_W - MENU_TABS_LEFT, EdgeTxStyles::MENU_HEADER_HEIGHT + ICON_EXTRA_H});
     carousel->padAll(PAD_ZERO);
     carousel->setWindowFlag(NO_FOCUS);
 
@@ -171,11 +178,10 @@ void PageGroupHeaderBase::setCurrentIndex(uint8_t index)
     currentIndex = index;
 #if VERSION_MAJOR == 2
     if (index < buttons.size()) {
-      buttons[currentIndex]->check(false);
-      currentIndex = index;
-      buttons[currentIndex]->check(true);
+      for (uint8_t i = 0; i < buttons.size(); i += 1)
+        buttons[i]->setSelected(i == index);
       coord_t x = getX(currentIndex);
-      selectedIcon->setPos(x, 0);
+      selectedIcon->setPos(x + (MENU_HEADER_BUTTON_WIDTH - SelectedTabIcon::SIZE) / 2, selectedIcon->top());
       coord_t sx = lv_obj_get_scroll_x(carousel->getLvObj());
       if (x + MENU_HEADER_BUTTON_WIDTH - sx > carousel->width()) {
         lv_obj_scroll_to(carousel->getLvObj(), x + MENU_HEADER_BUTTON_WIDTH - carousel->width(), 0, LV_ANIM_OFF);
@@ -211,7 +217,7 @@ void PageGroupHeaderBase::addTab(PageGroupItem* page)
 #if VERSION_MAJOR == 2
   uint8_t idx = buttons.size();
   auto btn = new PageGroupIconButton(
-      carousel, {getX(idx), 0, MENU_HEADER_BUTTON_WIDTH + PAD_THREE, PageGroup::PAGE_GROUP_TOP_BAR_H + PAD_THREE + PAD_TINY}, page, idx);
+      carousel, {getX(idx), 0, MENU_HEADER_BUTTON_WIDTH, PageGroup::PAGE_GROUP_TOP_BAR_H + PAD_THREE + PAD_TINY}, page, idx);
   btn->setPressHandler([=]() {
     menu->setCurrentTab(idx);
     return true;
@@ -490,7 +496,7 @@ class TabsGroupHeader : public PageGroupHeaderBase
     lv_obj_set_pos(sep, 0, EdgeTxStyles::MENU_HEADER_HEIGHT);
     lv_obj_set_size(sep, LCD_W, TabsGroup::TABS_GROUP_TOP_BAR_H - EdgeTxStyles::MENU_HEADER_HEIGHT);
 
-    lv_obj_set_style_pad_left(titleLabel, PAD_MEDIUM, LV_PART_MAIN);
+    lv_obj_set_style_pad_left(titleLabel, PAD_LARGE + PAD_TINY, LV_PART_MAIN);
     lv_obj_set_style_pad_top(titleLabel, 1, LV_PART_MAIN);
     lv_obj_set_pos(titleLabel, 0, TabsGroup::TABS_GROUP_TOP_BAR_H);
     lv_obj_set_size(titleLabel, LCD_W, TabsGroup::TABS_GROUP_ALT_TITLE_H);

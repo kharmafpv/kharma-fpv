@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "colors.h"
 
 #include <math.h>
@@ -27,19 +29,19 @@
 
 const uint16_t defaultColors[] = {
     // Theme
-    RGB(0, 0, 0),        // PRIMARY1
-    RGB(255, 255, 255),  // PRIMARY2
-    RGB(12, 63, 102),    // PRIMARY3
-    RGB(18, 94, 153),    // SECONDARY1
-    RGB(182, 224, 242),  // SECONDARY2
-    RGB(228, 238, 242),  // SECONDARY3
-    RGB(20, 161, 229),   // FOCUS
-    RGB(0, 153, 9),      // EDIT
-    RGB(255, 222, 0),    // ACTIVE
-    RGB(224, 0, 0),      // WARNING
-    RGB(140, 140, 140),  // DISABLED
-    RGB(0, 0, 0),        // Quick Menu Background
-    RGB(255, 255, 255),  // Quick Menu Foreground
+    RGB(239, 239, 239),   // PRIMARY1
+    RGB(41, 41, 41),      // PRIMARY2
+    RGB(115, 115, 115),   // PRIMARY3
+    RGB(222, 222, 222),   // SECONDARY1
+    RGB(66, 66, 66),      // SECONDARY2
+    RGB(25, 25, 25),      // SECONDARY3
+    RGB(239, 239, 239),   // FOCUS
+    RGB(173, 173, 173),   // EDIT
+    RGB(82, 82, 82),      // ACTIVE
+    RGB(229, 89, 94),     // WARNING
+    RGB(165, 165, 165),   // DISABLED
+    RGB(41, 41, 41),      // Quick Menu Background
+    RGB(239, 239, 239),   // Quick Menu Foreground
     RGB(170, 85, 0),     // CUSTOM
     // Fixed
     RGB(0x00, 0x00, 0x00), // BLACK
@@ -64,22 +66,38 @@ const uint16_t defaultColors[] = {
     RGB(0x80, 0x00, 0x80), // MAGENTA
 };
 
+const uint16_t whiteColors[] = {
+    RGB(25, 25, 25),      // PRIMARY1
+    RGB(255, 255, 255),   // PRIMARY2
+    RGB(165, 165, 165),   // PRIMARY3
+    RGB(58, 58, 58),      // SECONDARY1
+    RGB(222, 222, 222),   // SECONDARY2
+    RGB(239, 239, 239),   // SECONDARY3
+    RGB(33, 33, 33),      // FOCUS
+    RGB(99, 99, 99),      // EDIT
+    RGB(197, 197, 197),   // ACTIVE
+    RGB(201, 52, 58),     // WARNING
+    RGB(115, 115, 115),   // DISABLED
+    RGB(255, 255, 255),   // Quick Menu Background
+    RGB(25, 25, 25),      // Quick Menu Foreground
+};
+
 // Needs to be initialised at compile time so widget color options work
 uint16_t lcdColorTable[] = {
     // Theme
-    RGB(0, 0, 0),        // PRIMARY1
-    RGB(255, 255, 255),  // PRIMARY2
-    RGB(12, 63, 102),    // PRIMARY3
-    RGB(18, 94, 153),    // SECONDARY1
-    RGB(182, 224, 242),  // SECONDARY2
-    RGB(228, 238, 242),  // SECONDARY3
-    RGB(20, 161, 229),   // FOCUS
-    RGB(0, 153, 9),      // EDIT
-    RGB(255, 222, 0),    // ACTIVE
-    RGB(224, 0, 0),      // WARNING
-    RGB(140, 140, 140),  // DISABLED
-    RGB(0, 0, 0),        // Quick Menu Background
-    RGB(255, 255, 255),  // Quick Menu Foreground
+    RGB(239, 239, 239),   // PRIMARY1
+    RGB(41, 41, 41),      // PRIMARY2
+    RGB(115, 115, 115),   // PRIMARY3
+    RGB(222, 222, 222),   // SECONDARY1
+    RGB(66, 66, 66),      // SECONDARY2
+    RGB(25, 25, 25),      // SECONDARY3
+    RGB(239, 239, 239),   // FOCUS
+    RGB(173, 173, 173),   // EDIT
+    RGB(82, 82, 82),      // ACTIVE
+    RGB(229, 89, 94),     // WARNING
+    RGB(165, 165, 165),   // DISABLED
+    RGB(41, 41, 41),      // Quick Menu Background
+    RGB(239, 239, 239),   // Quick Menu Foreground
     RGB(170, 85, 0),     // CUSTOM
     // Fixed
     RGB(0x00, 0x00, 0x00), // BLACK

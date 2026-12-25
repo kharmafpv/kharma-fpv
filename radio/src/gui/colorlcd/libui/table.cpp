@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "table.h"
 
 #include "etx_lv_theme.h"
@@ -44,7 +46,7 @@ static void table_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
   etx_obj_add_style(obj, styles->pressed, LV_PART_ITEMS | LV_STATE_PRESSED);
 
   etx_bg_color(obj, COLOR_THEME_FOCUS_INDEX, LV_PART_ITEMS | LV_STATE_EDITED);
-  etx_txt_color(obj, COLOR_THEME_PRIMARY2_INDEX, LV_PART_ITEMS | LV_STATE_EDITED);
+  etx_txt_color(obj, COLOR_THEME_SECONDARY3_INDEX, LV_PART_ITEMS | LV_STATE_EDITED);
 }
 
 static const lv_obj_class_t table_class = {

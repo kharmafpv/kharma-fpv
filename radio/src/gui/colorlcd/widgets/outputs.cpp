@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "edgetx.h"
 #include "widget.h"
 #include <cstdint>
@@ -33,7 +35,7 @@ class ChannelValue : public Window
   ChannelValue(Widget* parent, uint8_t col, uint8_t row, coord_t colWidth,
                uint8_t channel, LcdFlags txtColor, LcdFlags barColor) :
       Window(parent,
-             {col * colWidth, row * ROW_HEIGHT, colWidth - 1 + (colWidth & 1), (ROW_HEIGHT + 1)}),
+             {(coord_t)(INSET + col * (colWidth + INSET)), (coord_t)(CARD_GAP + PAD_MEDIUM + row * ROW_HEIGHT), colWidth, ROW_HEIGHT}),
       channel(channel), txtColor(txtColor), barColor(barColor)
   {
     setWindowFlag(NO_FOCUS);
@@ -45,19 +47,26 @@ class ChannelValue : public Window
 
   void delayedInit() override
   {
-    etx_obj_add_style(lvobj, styles->border_thin, LV_PART_MAIN);
-    etx_obj_add_style(lvobj, styles->border_color[COLOR_BLACK_INDEX], LV_PART_MAIN);
-
     padAll(PAD_ZERO);
 
     lv_style_init(&style);
     lv_style_set_width(&style, lv_pct(100));
     lv_style_set_height(&style, lv_pct(100));
 
+    auto track = lv_obj_create(lvobj);
+    lv_obj_clear_flag(track, LV_OBJ_FLAG_CLICKABLE);
+    barX = width() * 26 / 100;
+    barW = width() * 50 / 100;
+    lv_obj_set_pos(track, barX, BAR_Y);
+    lv_obj_set_size(track, barW, BAR_H);
+    etx_obj_add_style(track, styles->circle, LV_PART_MAIN);
+    etx_solid_bg(track, COLOR_THEME_SECONDARY2_INDEX);
+
     bar = lv_obj_create(lvobj);
     lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_MAIN);
     lv_obj_clear_flag(bar, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_size(bar, 0, ROW_HEIGHT - 1);
+    lv_obj_set_size(bar, 0, BAR_H);
+    etx_obj_add_style(bar, styles->circle, LV_PART_MAIN);
     etx_bg_color_from_flags(bar, barColor);
 
     valueLabel = etx_label_create(lvobj, FONT_XS_INDEX);
@@ -73,13 +82,6 @@ class ChannelValue : public Window
 
     chanHasName = g_model.limitData[channel].name[0] != 0;
     setChannel();
-
-    divPoints[0] = {(lv_coord_t)(width() / 2 - 1), 0};
-    divPoints[1] = {(lv_coord_t)(width() / 2 - 1), ROW_HEIGHT - 1};
-
-    auto divLine = lv_line_create(lvobj);
-    lv_line_set_points(divLine, divPoints, 2);
-    etx_obj_add_style(divLine, styles->div_line, LV_PART_MAIN);
 
     checkEvents();
   }
@@ -120,17 +122,20 @@ class ChannelValue : public Window
       }
 
       const int lim = (g_model.extendedLimits ? (1024 * LIMIT_EXT_PERCENT / 100) : 1024);
-      uint16_t w = width() - PAD_TINY;
+      coord_t w = barW;
       int16_t scaledValue = divRoundClosest(w * limit<int16_t>(-lim, value, lim), lim * 2);
 
       if (scaledValue != lastScaledValue) {
         lastScaledValue = scaledValue;
 
-        uint16_t fillW = abs(scaledValue);
-        uint16_t x = value > 0 ? w / 2 : w / 2 - fillW + 1;
+        // A dot at the center when there is no output
+        coord_t fillW = max<coord_t>(abs(scaledValue) + BAR_H / 2, BAR_H);
+        coord_t x = barX + (scaledValue > 0 ? w / 2 - BAR_H / 2 : w / 2 + BAR_H / 2 - fillW);
+        if (x < barX) { fillW -= barX - x; x = barX; }
+        if (x + fillW > barX + w) fillW = barX + w - x;
 
-        lv_obj_set_pos(bar, x, 0);
-        lv_obj_set_size(bar, fillW, ROW_HEIGHT - 1);
+        lv_obj_set_pos(bar, x, BAR_Y);
+        lv_obj_set_size(bar, fillW, BAR_H);
       }
     }
 
@@ -144,9 +149,14 @@ class ChannelValue : public Window
   }
 
   static LAYOUT_VAL_SCALED(ROW_HEIGHT, 16)
+  static constexpr coord_t BAR_H = 8;
+  static constexpr coord_t INSET = CARD_GAP + PAD_LARGE;
+  static constexpr coord_t BAR_Y = (ROW_HEIGHT - BAR_H) / 2;
 
  protected:
   uint8_t channel;
+  coord_t barX = 0;
+  coord_t barW = 0;
   LcdFlags txtColor;
   LcdFlags barColor;
   int16_t lastValue = OUTPUT_INVALID_VALUE;
@@ -157,7 +167,6 @@ class ChannelValue : public Window
   lv_style_t style;
   lv_obj_t* valueLabel = nullptr;
   lv_obj_t* chanLabel = nullptr;
-  lv_point_t divPoints[2];
   lv_obj_t* bar = nullptr;
 };
 
@@ -198,6 +207,11 @@ class OutputsWidget : public Widget
 
     bool changed = false;
 
+    if (fill != widgetData->options[1].value.boolValue) {
+      fill = widgetData->options[1].value.boolValue;
+      changed = true;
+    }
+
     // Colors
     LcdFlags f = widgetData->options[3].value.unsignedValue;
     if (f != txtColor) { txtColor = f; changed = true; }
@@ -211,14 +225,16 @@ class OutputsWidget : public Widget
     // Get size
     if (width() != lastWidth) { lastWidth = width(); changed = true; }
     if (height() != lastHeight) { lastHeight = height(); changed = true; }
-    uint8_t n = lastHeight / ChannelValue::ROW_HEIGHT;
+    uint8_t n = (lastHeight - (CARD_GAP + PAD_MEDIUM) * 2) / ChannelValue::ROW_HEIGHT;
     if (n != rows) { rows = n; changed = true; }
     n = (lastWidth > COLS_MIN_W) ? 2 : 1;
     if (n != cols) { cols = n; changed = true; }
 
     if (changed) {
       clear();
-      coord_t colWidth = lastWidth / cols;
+      if (!widgetData->options[1].value.boolValue)
+        etx_card_create(lvobj, lastWidth, lastHeight);
+      coord_t colWidth = (lastWidth - ChannelValue::INSET * (cols + 1)) / cols;
       uint8_t chan = firstChan;
       for (uint8_t c = 0; c < cols && chan <= MAX_OUTPUT_CHANNELS; c += 1) {
         for (uint8_t r = 0; r < rows && chan <= MAX_OUTPUT_CHANNELS;
@@ -235,6 +251,7 @@ class OutputsWidget : public Widget
   coord_t lastWidth = -1;
   coord_t lastHeight = -1;
   uint8_t firstChan = 255;
+  bool fill = false;
   uint8_t cols = 0;
   uint8_t rows = 0;
   LcdFlags txtColor = 0;
@@ -251,7 +268,7 @@ const WidgetOption OutputsWidget::options[] = {
     {STR_FILL_BACKGROUND, WidgetOption::Bool, false},
     {STR_BG_COLOR, WidgetOption::Color, COLOR2FLAGS(COLOR_THEME_SECONDARY3_INDEX)},
     {STR_TEXT_COLOR, WidgetOption::Color, COLOR2FLAGS(COLOR_THEME_PRIMARY1_INDEX)},
-    {STR_COLOR, WidgetOption::Color, COLOR2FLAGS(COLOR_THEME_SECONDARY1_INDEX)},
+    {STR_COLOR, WidgetOption::Color, COLOR2FLAGS(COLOR_THEME_FOCUS_INDEX)},
     {nullptr, WidgetOption::Bool}};
 
 BaseWidgetFactory<OutputsWidget> outputsWidget("Outputs",

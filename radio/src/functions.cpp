@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 #include "edgetx.h"
 #include "switches.h"
 
@@ -131,11 +133,11 @@ PLAY_FUNCTION(playValue, mixsrc_t idx)
 void playCustomFunctionFile(const CustomFunctionData * sd, uint8_t id)
 {
   if (sd->play.name[0] != '\0') {
-    char filename[sizeof(SOUNDS_PATH) + LEN_FUNCTION_NAME + sizeof(SOUNDS_EXT)] = SOUNDS_PATH "/";
-    strncpy(filename + SOUNDS_PATH_LNG_OFS, currentLanguagePack->id, 2);
-    strncpy(filename + sizeof(SOUNDS_PATH), sd->play.name, LEN_FUNCTION_NAME);
-    filename[sizeof(SOUNDS_PATH) + LEN_FUNCTION_NAME] = '\0';
-    strcat(filename + sizeof(SOUNDS_PATH), SOUNDS_EXT);
+    char filename[sizeof("/SOUNDS//") + VOICE_NAME_MAXLEN + LEN_FUNCTION_NAME + sizeof(SOUNDS_EXT)];
+    char * name = getAudioPath(filename);
+    strncpy(name, sd->play.name, LEN_FUNCTION_NAME);
+    name[LEN_FUNCTION_NAME] = '\0';
+    strcat(name, SOUNDS_EXT);
     PLAY_FILE(filename, sd->func == FUNC_BACKGND_MUSIC ? PLAY_BACKGROUND : 0, id);
   }
 }

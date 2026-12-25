@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "hal/abnormal_reboot.h"
 #include "inactivity_timer.h"
 #include "edgetx.h"
@@ -54,7 +56,8 @@ void drawSplash()
   splashScreen = new Window(MainWindow::instance(), {0, 0, LCD_W, LCD_H});
   lv_obj_set_parent(splashScreen->getLvObj(), lv_layer_top());
 
-  etx_solid_bg(splashScreen->getLvObj(), COLOR_BLACK_INDEX);
+  lv_obj_set_style_bg_color(splashScreen->getLvObj(), lv_color_make(25, 25, 25), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(splashScreen->getLvObj(), LV_OPA_COVER, LV_PART_MAIN);
 
   auto bg = new StaticImage(splashScreen, {0, 0, LCD_W, LCD_H},
                             BITMAPS_PATH "/" SPLASH_FILE);
@@ -62,20 +65,16 @@ void drawSplash()
 
   if (!bg->hasImage()) {
     LZ4Bitmap* logo = (LZ4Bitmap*)__bmp_splash_logo;
-    coord_t x = (LANDSCAPE ? LCD_W / 3 : LCD_W / 2) - logo->width / 2;
-    coord_t y = (LANDSCAPE ? LCD_H / 2 : LCD_H * 2 / 5) - logo->height / 2;
+    coord_t x = (LCD_W - logo->width) / 2;
+    coord_t y = LCD_H * 2 / 5 - logo->height / 2;
     new StaticLZ4Image(splashScreen, x, y, logo);
 
-    coord_t w = LAYOUT_SCALE(200);
-    x = (LANDSCAPE ? LCD_W * 4 / 5 : LCD_W / 2) - w / 2;
+    coord_t w = LCD_W;
+    x = 0;
     y = LCD_H - EdgeTxStyles::STD_FONT_HEIGHT * 4;
-    new StaticText(splashScreen, {x, y, w, EdgeTxStyles::STD_FONT_HEIGHT}, ver_str.c_str(), COLOR_GREY_INDEX, CENTERED);
-    new StaticText(splashScreen, {x, y + EdgeTxStyles::STD_FONT_HEIGHT, w, EdgeTxStyles::STD_FONT_HEIGHT},
-                   nam_str.c_str(), COLOR_GREY_INDEX, CENTERED);
-#if !defined(VERSION_TAG)
-    new StaticText(splashScreen, {x, y + EdgeTxStyles::STD_FONT_HEIGHT * 2, w, EdgeTxStyles::STD_FONT_HEIGHT},
-                   git_str.c_str(), COLOR_GREY_INDEX, CENTERED);
-#endif
+    auto based = new StaticText(splashScreen, {x, y + EdgeTxStyles::STD_FONT_HEIGHT, w, EdgeTxStyles::STD_FONT_HEIGHT},
+                   "Based on EdgeTX " VERSION, COLOR_GREY_INDEX, CENTERED);
+    lv_obj_set_style_text_color(based->getLvObj(), lv_color_make(165, 165, 165), LV_PART_MAIN);
   }
 
   MainWindow::instance()->setActiveScreen();
@@ -169,10 +168,10 @@ void drawSleepBitmap()
     shutdownWindow =
         new Window(MainWindow::instance(), {0, 0, LCD_W, LCD_H});
     shutdownWindow->setWindowFlag(OPAQUE);
-    etx_solid_bg(shutdownWindow->getLvObj(), COLOR_THEME_PRIMARY1_INDEX);
+    etx_solid_bg(shutdownWindow->getLvObj(), COLOR_BLACK_INDEX);
   }
 
-  (new StaticIcon(shutdownWindow, 0, 0, ICON_SHUTDOWN, COLOR_THEME_PRIMARY2_INDEX))
+  (new StaticIcon(shutdownWindow, 0, 0, ICON_SHUTDOWN, COLOR_WHITE_INDEX))
       ->center(LCD_W, LCD_H);
 
   LvglWrapper::instance()->run();
@@ -196,7 +195,7 @@ void drawShutdownAnimation(uint32_t duration, uint32_t totalDuration,
     shutdownWindow =
         new Window(MainWindow::instance(), {0, 0, LCD_W, LCD_H});
     shutdownWindow->setWindowFlag(OPAQUE);
-    etx_solid_bg(shutdownWindow->getLvObj(), COLOR_THEME_PRIMARY1_INDEX);
+    etx_solid_bg(shutdownWindow->getLvObj(), COLOR_BLACK_INDEX);
 
     if (sdMounted() && !shutdownSplashImg) {
       shutdownSplashImg = BitmapBuffer::loadBitmap(
@@ -205,14 +204,14 @@ void drawShutdownAnimation(uint32_t duration, uint32_t totalDuration,
         shutdownSplashImg->addCanvas(shutdownWindow);
     }
 
-    (new StaticIcon(shutdownWindow, 0, 0, ICON_SHUTDOWN, COLOR_THEME_PRIMARY2_INDEX))
+    (new StaticIcon(shutdownWindow, 0, 0, ICON_SHUTDOWN, COLOR_WHITE_INDEX))
         ->center(LCD_W, LCD_H);
 
     for (int i = 0; i < 4; i += 1) {
       shutdownAnim[i] = new StaticIcon(
           shutdownWindow, LCD_W / 2 + bmp_shutdown_xo[i],
           LCD_H / 2 + bmp_shutdown_yo[i],
-          (EdgeTxIcon)(ICON_SHUTDOWN_CIRCLE0 + i), COLOR_THEME_PRIMARY2_INDEX);
+          (EdgeTxIcon)(ICON_SHUTDOWN_CIRCLE0 + i), COLOR_WHITE_INDEX);
     }
   }
 

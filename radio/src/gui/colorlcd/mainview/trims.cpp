@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "trims.h"
 
 #include "bitmaps.h"
@@ -50,27 +52,28 @@ class TrimIcon : public SliderIcon
     }
 
     bar1 = lv_line_create(lvobj);
-    etx_obj_add_style(bar1, styles->div_line_white, LV_PART_MAIN);
+    etx_obj_add_style(bar1, styles->line_color[COLOR_THEME_SECONDARY3_INDEX], LV_PART_MAIN);
     etx_obj_add_style(bar1, styles->div_line_black, LV_STATE_USER_1);
     lv_obj_set_style_line_width(bar1, lw, LV_PART_MAIN);
     lv_line_set_points(bar1, &barPoints[0], 2);
     bar2 = lv_line_create(lvobj);
-    etx_obj_add_style(bar2, styles->div_line_white, LV_PART_MAIN);
+    etx_obj_add_style(bar2, styles->line_color[COLOR_THEME_SECONDARY3_INDEX], LV_PART_MAIN);
     etx_obj_add_style(bar2, styles->div_line_black, LV_STATE_USER_1);
     lv_obj_set_style_line_width(bar2, lw, LV_PART_MAIN);
     lv_line_set_points(bar2, &barPoints[2], 2);
 
-    etx_img_color(mask, COLOR_THEME_ACTIVE_INDEX, LV_STATE_USER_1);
+    etx_bg_color(knob, COLOR_THEME_FOCUS_INDEX);
+    etx_bg_color(knob, COLOR_THEME_ACTIVE_INDEX, LV_STATE_USER_1);
   }
 
   void setState(int value)
   {
     if (value < TRIM_MIN || value > TRIM_MAX) {
-      lv_obj_add_state(mask, LV_STATE_USER_1);
+      lv_obj_add_state(knob, LV_STATE_USER_1);
       lv_obj_add_state(bar1, LV_STATE_USER_1);
       lv_obj_add_state(bar2, LV_STATE_USER_1);
     } else {
-      lv_obj_clear_state(mask, LV_STATE_USER_1);
+      lv_obj_clear_state(knob, LV_STATE_USER_1);
       lv_obj_clear_state(bar1, LV_STATE_USER_1);
       lv_obj_clear_state(bar2, LV_STATE_USER_1);
     }
@@ -97,7 +100,7 @@ MainViewTrim::MainViewTrim(Window* parent, const rect_t& rect, uint8_t idx,
     Window(parent, rect), idx(idx), isVertical(isVertical)
 {
   trimBar = lv_obj_create(lvobj);
-  etx_solid_bg(trimBar, COLOR_THEME_SECONDARY1_INDEX);
+  etx_solid_bg(trimBar, COLOR_THEME_SECONDARY2_INDEX);
   etx_obj_add_style(trimBar, styles->rounded, LV_PART_MAIN);
   if (isVertical) {
     lv_obj_set_pos(trimBar, (MainViewSlider::SLIDER_BAR_SIZE - TRIM_LINE_WIDTH) / 2,

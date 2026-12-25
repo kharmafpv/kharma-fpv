@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "button.h"
 
 #include "static.h"
@@ -23,9 +25,12 @@
 
 //-----------------------------------------------------------------------------
 
+LV_STYLE_CONST_SINGLE_INIT(button_rounded, LV_STYLE_RADIUS, EdgeTxStyles::UI_ELEMENT_HEIGHT / 2);
+
 static void button_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
 {
   etx_btn_style(obj, LV_PART_MAIN);
+  etx_obj_add_style(obj, button_rounded, LV_PART_MAIN);
 }
 
 // Must not be static - inherited by menu_button_class

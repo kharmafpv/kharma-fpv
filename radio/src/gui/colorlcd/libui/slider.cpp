@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "slider.h"
 
 #include "form.h"
@@ -106,28 +108,28 @@ void SliderBase::setColor(LcdFlags color)
 
 // Slider
 const lv_style_const_prop_t slider_knob_props[] = {
-    LV_STYLE_CONST_PAD_TOP(PAD_LARGE + 1),  LV_STYLE_CONST_PAD_BOTTOM(PAD_LARGE + 1),
-    LV_STYLE_CONST_PAD_LEFT(PAD_SMALL), LV_STYLE_CONST_PAD_RIGHT(PAD_SMALL),
-    LV_STYLE_CONST_RADIUS(PAD_SMALL),   LV_STYLE_CONST_BORDER_WIDTH(PAD_TINY),
+    LV_STYLE_CONST_PAD_TOP(PAD_MEDIUM),  LV_STYLE_CONST_PAD_BOTTOM(PAD_MEDIUM),
+    LV_STYLE_CONST_PAD_LEFT(PAD_MEDIUM), LV_STYLE_CONST_PAD_RIGHT(PAD_MEDIUM),
+    LV_STYLE_CONST_RADIUS(LV_RADIUS_CIRCLE), LV_STYLE_CONST_BORDER_WIDTH(PAD_TINY),
     LV_STYLE_PROP_INV,
 };
 LV_STYLE_CONST_MULTI_INIT(slider_knob, slider_knob_props);
 
 static void slider_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
 {
-  etx_solid_bg(obj, COLOR_THEME_SECONDARY1_INDEX);
+  etx_solid_bg(obj, COLOR_THEME_SECONDARY2_INDEX);
+  etx_solid_bg(obj, COLOR_THEME_FOCUS_INDEX, LV_PART_INDICATOR);
+  etx_obj_add_style(obj, styles->rounded, LV_PART_INDICATOR);
   etx_obj_add_style(obj, styles->rounded, LV_PART_MAIN);
-  etx_bg_color(obj, COLOR_THEME_FOCUS_INDEX, LV_PART_MAIN | LV_STATE_FOCUSED);
-  etx_bg_color(obj, COLOR_THEME_EDIT_INDEX,
-               LV_PART_MAIN | LV_STATE_FOCUSED | LV_STATE_EDITED);
 
   etx_bg_color(obj, COLOR_THEME_FOCUS_INDEX,
                LV_PART_INDICATOR | LV_STATE_FOCUSED);
   etx_bg_color(obj, COLOR_THEME_EDIT_INDEX,
                LV_PART_INDICATOR | LV_STATE_FOCUSED | LV_STATE_EDITED);
 
-  etx_solid_bg(obj, COLOR_THEME_PRIMARY2_INDEX, LV_PART_KNOB);
+  etx_solid_bg(obj, COLOR_THEME_FOCUS_INDEX, LV_PART_KNOB);
   etx_obj_add_style(obj, slider_knob, LV_PART_KNOB);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_PRIMARY2_INDEX], LV_PART_KNOB);
   etx_obj_add_style(obj, styles->border_color[COLOR_THEME_SECONDARY1_INDEX], LV_PART_MAIN);
   etx_obj_add_style(obj, styles->border_color[COLOR_THEME_FOCUS_INDEX],
                     LV_PART_KNOB | LV_STATE_FOCUSED);
@@ -211,11 +213,10 @@ LV_STYLE_CONST_MULTI_INIT(vslider_knob, vslider_knob_props);
 
 static void vslider_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
 {
-  etx_solid_bg(obj, COLOR_THEME_SECONDARY1_INDEX);
+  etx_solid_bg(obj, COLOR_THEME_SECONDARY2_INDEX);
+  etx_solid_bg(obj, COLOR_THEME_FOCUS_INDEX, LV_PART_INDICATOR);
+  etx_obj_add_style(obj, styles->rounded, LV_PART_INDICATOR);
   etx_obj_add_style(obj, styles->rounded, LV_PART_MAIN);
-  etx_bg_color(obj, COLOR_THEME_FOCUS_INDEX, LV_PART_MAIN | LV_STATE_FOCUSED);
-  etx_bg_color(obj, COLOR_THEME_EDIT_INDEX,
-               LV_PART_MAIN | LV_STATE_FOCUSED | LV_STATE_EDITED);
 
   etx_bg_color(obj, COLOR_THEME_FOCUS_INDEX,
                LV_PART_INDICATOR | LV_STATE_FOCUSED);

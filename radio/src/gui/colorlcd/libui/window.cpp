@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "window.h"
 
 #include "button.h"
@@ -609,9 +611,10 @@ SetupButtonGroup::SetupButtonGroup(Window* parent, const rect_t& rect, const cha
 
 SetupLine::SetupLine(Window* parent, coord_t y, coord_t col2, PaddingSize padding, const char* title,
                     std::function<void(Window*, coord_t, coord_t)> createEdit, coord_t lblYOffset) :
-    Window(parent, {0, y, LCD_W - padding * 2, 0})
+    Window(parent, {PAD_MEDIUM, y, LCD_W - padding * 2 - PAD_MEDIUM * 2, 0})
 {
   padAll(PAD_ZERO);
+  col2 -= PAD_MEDIUM;
   coord_t titleY = PAD_LARGE + lblYOffset;
   coord_t titleH = EdgeTxStyles::STD_FONT_HEIGHT;
   coord_t h = EdgeTxStyles::UI_ELEMENT_HEIGHT + PAD_TINY * 2 + lblYOffset * 2;
@@ -619,16 +622,21 @@ SetupLine::SetupLine(Window* parent, coord_t y, coord_t col2, PaddingSize paddin
     coord_t editY = PAD_TINY;
     coord_t lblWidth = col2 - PAD_SMALL - PAD_TINY;
     if (title) {
-      if (getTextWidth(title) >= lblWidth) {
+      if (getTextWidth(title) >= lblWidth - PAD_LARGE) {
         h += PAD_MEDIUM;
         titleY = 0;
         titleH = EdgeTxStyles::UI_ELEMENT_HEIGHT + PAD_TINY + PAD_LARGE;
         editY = PAD_SMALL + 1;
       }
-      new StaticText(this, {PAD_TINY, titleY, lblWidth, titleH}, title);
+      new StaticText(this, {PAD_LARGE + PAD_TINY, titleY, lblWidth - PAD_LARGE, titleH}, title);
     }
     setHeight(h);
+    etx_solid_bg(lvobj, COLOR_THEME_PRIMARY2_INDEX);
+    etx_obj_add_style(lvobj, styles->rounded, LV_PART_MAIN);
     createEdit(this, col2, editY);
+    // A single value goes to the right end of the line
+    if (children.size() == (title ? 2 : 1))
+      lv_obj_align(children.back()->getLvObj(), LV_ALIGN_TOP_RIGHT, -PAD_LARGE, editY);
   } else {
     setHeight(h);
     new StaticText(this, {0, titleY, 0, titleH}, title, COLOR_THEME_PRIMARY1_INDEX, FONT(BOLD));

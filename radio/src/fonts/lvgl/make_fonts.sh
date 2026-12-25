@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified by KHARMA FPV, 2026-12-25: Inter font
 
 # Exit on any error, undefined variables, or pipe failures
 set -euo pipefail
@@ -29,6 +30,10 @@ ARROWS="0x21E8=>0x80,0x21E6=>0x81,0x21E7=>0x82,0x21E9=>0x83"
 
 LATIN_FONT="Roboto/Roboto-Regular.ttf"
 LATIN_FONT_BOLD="Roboto/Roboto-Bold.ttf"
+
+# 800x480: Inter with tabular figures as default digits
+LATIN_FONT_LRG="Inter/Inter-Regular.ttf"
+LATIN_FONT_LRG_BOLD="Inter/Inter-Bold.ttf"
 
 ASCII="0x20-0x7F"
 DEGREE="0xB0"
@@ -258,12 +263,12 @@ function make_en_font_set() {
   make_en_font_no_sym "${name}_bold" "${LATIN_FONT_BOLD}" 25 "XL" "sml"
 
   # Large LCD fonts (800x480)
-  make_en_font_lz4 "${name}" "${LATIN_FONT}" 12 "XXS" "lrg"
-  make_en_font_lz4 "${name}" "${LATIN_FONT}" 18 "XS" "lrg"
-  make_en_font "${name}" "${LATIN_FONT}" 22 "STD" "lrg"
-  make_en_bold_font_lz4 "${name}_bold" "${LATIN_FONT_BOLD}" 22 "STD" "lrg"
-  make_en_font_w_extra_sym "${name}" "${LATIN_FONT}" 33 "L" "lrg"
-  make_en_font_no_sym "${name}_bold" "${LATIN_FONT_BOLD}" 44 "XL" "lrg"
+  make_en_font_lz4 "${name}" "${LATIN_FONT_LRG}" 12 "XXS" "lrg"
+  make_en_font_lz4 "${name}" "${LATIN_FONT_LRG}" 17 "XS" "lrg"
+  make_en_font "${name}" "${LATIN_FONT_LRG}" 20 "STD" "lrg"
+  make_en_bold_font_lz4 "${name}_bold" "${LATIN_FONT_LRG_BOLD}" 20 "STD" "lrg"
+  make_en_font_w_extra_sym "${name}" "${LATIN_FONT_LRG}" 30 "L" "lrg"
+  make_en_font_no_sym "${name}_bold" "${LATIN_FONT_LRG_BOLD}" 41 "XL" "lrg"
 }
 
 function make_font_set() {
@@ -326,13 +331,13 @@ main() {
     # echo "Generating LXL fonts..."
     make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 48 "LXL" "std"
     make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 38 "LXL" "sml"
-    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 66 "LXL" "lrg"
+    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_LRG_BOLD}" 62 "LXL" "lrg"
 
     # XXL fonts (no translation chars) - twice size of XL, bold
     # echo "Generating XXL fonts..."
     make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 64 "XXL" "std"
     make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 50 "XXL" "sml"
-    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 88 "XXL" "lrg"
+    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_LRG_BOLD}" 82 "XXL" "lrg"
 
     # Language fonts
     echo "Generating language font sets..."

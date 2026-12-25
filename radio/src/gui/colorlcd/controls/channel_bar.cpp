@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "channel_bar.h"
 
 #include "bitmaps.h"
@@ -38,9 +40,11 @@ ChannelBar::ChannelBar(Window* parent, const rect_t& rect, uint8_t channel,
   lv_obj_clear_flag(lvobj, LV_OBJ_FLAG_CLICKABLE);
 
   etx_solid_bg(lvobj, COLOR_THEME_PRIMARY2_INDEX);
+  lv_obj_set_style_radius(lvobj, PAD_THREE, LV_PART_MAIN);
 
   bar = lv_obj_create(lvobj);
   etx_solid_bg(bar, barColorIndex);
+  lv_obj_set_style_radius(bar, PAD_THREE, LV_PART_MAIN);
   lv_obj_set_pos(bar, width() / 2, 0);
   lv_obj_set_size(bar, 0, height());
 
@@ -222,7 +226,7 @@ ComboChannelBar::ComboChannelBar(Window* parent, const rect_t& rect,
                                  uint8_t _channel, bool isInHeader) :
     Window(parent, rect), channel(_channel)
 {
-  LcdColorIndex txtColIdx = isInHeader ? COLOR_THEME_PRIMARY2_INDEX : COLOR_THEME_SECONDARY1_INDEX;
+  LcdColorIndex txtColIdx = COLOR_THEME_SECONDARY1_INDEX;
 
   auto invMask = getBuiltinIcon(ICON_CHAN_MONITOR_INVERTED);
 

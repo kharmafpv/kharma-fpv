@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "edgetx.h"
 #include "widget.h"
 
@@ -36,11 +38,11 @@ class GaugeWidget : public Widget
   {
     // Gauge label
     sourceText = new StaticText(this, {0, 0, LV_SIZE_CONTENT, 16}, "", 
-                                COLOR_THEME_PRIMARY2_INDEX, FONT(XS));
+                                COLOR_THEME_PRIMARY1_INDEX, FONT(XS));
 
     valueText = new DynamicNumber<int16_t>(
         this, {0, 0, lv_pct(100), GUAGE_H}, [=]() { return getGuageValue(); },
-        COLOR_THEME_PRIMARY2_INDEX, FONT(XS) | CENTERED, "", "%");
+        COLOR_THEME_PRIMARY1_INDEX, FONT(XS) | CENTERED, "", "%");
     etx_obj_add_style(valueText->getLvObj(), styles->text_align_right,
                       LV_STATE_USER_1);
 

@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 /*********************
  *      INCLUDES
  *********************/
@@ -51,7 +53,7 @@ LV_STYLE_CONST_SINGLE_INIT(EdgeTxStyles::fg_opacity_cover, LV_STYLE_OPA,
                            LV_OPA_COVER);
 
 // Corner rounding (button, edit box, etc)
-LV_STYLE_CONST_SINGLE_INIT(EdgeTxStyles::rounded, LV_STYLE_RADIUS, 6);
+LV_STYLE_CONST_SINGLE_INIT(EdgeTxStyles::rounded, LV_STYLE_RADIUS, PAD_LARGE + PAD_TINY);
 
 // Toggle switch and slider knob rounding
 LV_STYLE_CONST_SINGLE_INIT(EdgeTxStyles::circle, LV_STYLE_RADIUS,
@@ -482,6 +484,15 @@ void etx_txt_color_from_flags(lv_obj_t* obj, LcdFlags colorFlags,
   }
 }
 
+void etx_widget_txt_color(lv_obj_t* obj, LcdFlags colorFlags,
+                          lv_style_selector_t selector)
+{
+  // PRIMARY2 (default text color option of some widgets) is now the card color
+  if (colorFlags == COLOR2FLAGS(COLOR_THEME_PRIMARY2_INDEX))
+    colorFlags = COLOR2FLAGS(COLOR_THEME_PRIMARY1_INDEX);
+  etx_txt_color_from_flags(obj, colorFlags, selector);
+}
+
 void etx_remove_border_color(lv_obj_t* obj, lv_style_selector_t selector)
 {
   // Remove styles
@@ -573,11 +584,16 @@ void etx_std_ctrl_colors(lv_obj_t* obj, lv_style_selector_t selector)
   etx_solid_bg(obj, COLOR_THEME_PRIMARY2_INDEX, selector);
   etx_txt_color(obj, COLOR_THEME_SECONDARY1_INDEX, selector);
 
+  etx_bg_color(obj, COLOR_THEME_FOCUS_INDEX, selector | LV_STATE_CHECKED);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_FOCUS_INDEX],
+                    selector | LV_STATE_CHECKED);
+
   etx_obj_add_style(obj, styles->border_color[COLOR_THEME_FOCUS_INDEX],
                     selector | LV_STATE_FOCUSED);
 
-  etx_bg_color(obj, COLOR_THEME_ACTIVE_INDEX, selector | LV_STATE_CHECKED);
-  etx_txt_color(obj, COLOR_THEME_PRIMARY1_INDEX, selector | LV_STATE_CHECKED);
+  etx_txt_color(obj, COLOR_THEME_SECONDARY3_INDEX, selector | LV_STATE_CHECKED);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_SECONDARY3_INDEX],
+                    selector | LV_STATE_CHECKED | LV_STATE_FOCUSED);
 
   etx_obj_add_style(obj, styles->outline_color_focus,
                     selector | LV_STATE_FOCUSED);
@@ -586,7 +602,7 @@ void etx_std_ctrl_colors(lv_obj_t* obj, lv_style_selector_t selector)
 void etx_std_settings(lv_obj_t* obj, lv_style_selector_t selector)
 {
   etx_obj_add_style(obj, styles->border, selector);
-  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_SECONDARY2_INDEX], selector);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_PRIMARY2_INDEX], selector);
   etx_obj_add_style(obj, styles->rounded, selector);
 
   etx_obj_add_style(obj, styles->outline, selector | LV_STATE_FOCUSED);
@@ -659,9 +675,12 @@ lv_obj_t* etx_create(const lv_obj_class_t* class_p, lv_obj_t* parent)
 static void textarea_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
 {
   etx_obj_add_style(obj, styles->border, LV_PART_MAIN);
-  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_SECONDARY2_INDEX], LV_PART_MAIN);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_PRIMARY2_INDEX], LV_PART_MAIN);
   etx_obj_add_style(obj, styles->rounded, LV_PART_MAIN);
   etx_std_ctrl_colors(obj, LV_PART_MAIN);
+  etx_bg_color(obj, COLOR_THEME_SECONDARY2_INDEX, LV_PART_MAIN);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_SECONDARY2_INDEX], LV_PART_MAIN);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_FOCUS_INDEX], LV_PART_MAIN | LV_STATE_FOCUSED);
   etx_obj_add_style(obj, styles->pad_textarea, LV_PART_MAIN);
 
   etx_bg_color(obj, COLOR_THEME_EDIT_INDEX, LV_PART_MAIN | LV_STATE_EDITED);
@@ -695,4 +714,17 @@ static const lv_obj_class_t textarea_class = {
 lv_obj_t* etx_textarea_create(lv_obj_t* parent)
 {
   return etx_create(&textarea_class, parent);
+}
+
+// Rounded background for main view widgets, with a small gap to its neighbours
+lv_obj_t* etx_card_create(lv_obj_t* parent, coord_t w, coord_t h)
+{
+  auto card = lv_obj_create(parent);
+  lv_obj_set_pos(card, CARD_GAP, CARD_GAP);
+  lv_obj_set_size(card, w - CARD_GAP * 2, h - CARD_GAP * 2);
+  lv_obj_clear_flag(card, LV_OBJ_FLAG_CLICKABLE);
+  etx_solid_bg(card, COLOR_THEME_PRIMARY2_INDEX);
+  lv_obj_set_style_radius(card, CARD_RADIUS, LV_PART_MAIN);
+  lv_obj_move_background(card);
+  return card;
 }

@@ -18,6 +18,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "view_text.h"
 
 #include "menu.h"
@@ -40,6 +42,7 @@ LV_STYLE_CONST_MULTI_INIT(cb_marker_checked, cb_marker_checked_props);
 static void checkbox_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
 {
   etx_std_style(obj, LV_PART_INDICATOR, PAD_TINY);
+  lv_obj_set_style_radius(obj, PAD_MEDIUM, LV_PART_INDICATOR);
 
   etx_obj_add_style(obj, cb_marker_checked,
                     LV_PART_INDICATOR | LV_STATE_CHECKED);
@@ -53,8 +56,8 @@ static const lv_obj_class_t checkbox_class = {
     .destructor_cb = nullptr,
     .user_data = nullptr,
     .event_cb = nullptr,
-    .width_def = 25,
-    .height_def = 25,
+    .width_def = LV_SIZE_CONTENT,
+    .height_def = LV_SIZE_CONTENT,
     .editable = LV_OBJ_CLASS_EDITABLE_INHERIT,
     .group_def = LV_OBJ_CLASS_GROUP_DEF_INHERIT,
     .instance_size = sizeof(lv_checkbox_t),

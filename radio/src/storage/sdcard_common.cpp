@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 #include "edgetx.h"
 #include "storage.h"
 #include "sdcard_common.h"
@@ -221,6 +223,9 @@ void storageReadAll()
     generalDefaultUILanguage();
   currentLanguagePackIdx = getLanguageId(g_eeGeneral.ttsLanguage);
   currentLanguagePack = languagePacks[currentLanguagePackIdx];
+#if defined(COLORLCD)
+  loadVoice();
+#endif
 #if defined(ALL_LANGS)
   uint8_t uiLangIdx = getLanguageId(g_eeGeneral.uiLanguage);
   currentLangStrings = langStrings[uiLangIdx];

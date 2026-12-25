@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "preview_window.h"
 
 #include "edgetx.h"
@@ -144,7 +146,7 @@ PreviewWindow::PreviewWindow(Window *window, rect_t rect,
   etx_solid_bg(lvobj, COLOR_THEME_SECONDARY3_INDEX);
 
   auto topbar = new Window(this, {0, 0, LV_PCT(100), EdgeTxStyles::MENU_HEADER_HEIGHT});
-  etx_solid_bg(topbar->getLvObj(), COLOR_THEME_SECONDARY1_INDEX);
+  etx_solid_bg(topbar->getLvObj(), COLOR_THEME_SECONDARY3_INDEX);
 
   new HeaderIcon(topbar, ICON_EDGETX);
 

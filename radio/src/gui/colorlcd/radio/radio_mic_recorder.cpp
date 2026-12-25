@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "radio_mic_recorder.h"
 
 #if defined(PDM_CLOCK)
@@ -736,9 +738,8 @@ void RadioMicRecorder::askSaveAs()
 
   new LabelDialog(baseName, LEN_FUNCTION_NAME, STR_SAVE_AS, [this](std::string newName) {
     if (newName.empty()) return;
-    char dir[sizeof(SOUNDS_PATH) + 1];
-    strcpy(dir, SOUNDS_PATH "/");
-    strncpy(dir + SOUNDS_PATH_LNG_OFS, currentLanguagePack->id, 2);
+    char dir[sizeof("/SOUNDS//") + VOICE_NAME_MAXLEN];
+    getAudioPath(dir);
     snprintf(pendingRename, sizeof(pendingRename), "%s%s.wav", dir, newName.c_str());
     if (strcmp(pendingRename, filename) == 0) { takeSaved = true; refreshUI(); return; }
     processPendingRename();
@@ -882,9 +883,8 @@ void RadioMicRecorder::checkEvents()
 
 void RadioMicRecorder::pickNextFilename()
 {
-  char dir[sizeof(SOUNDS_PATH) + 1];
-  strcpy(dir, SOUNDS_PATH "/");
-  strncpy(dir + SOUNDS_PATH_LNG_OFS, currentLanguagePack->id, 2);
+  char dir[sizeof("/SOUNDS//") + VOICE_NAME_MAXLEN];
+  getAudioPath(dir);
 
   FILINFO info;
   for (int i = 0; i < 100; i++) {

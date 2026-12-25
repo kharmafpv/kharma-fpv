@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "menu.h"
 
 #include <lvgl/lvgl.h>
@@ -233,6 +235,7 @@ class MenuBody : public TableField
     if (icon) {
       lv_draw_img_dsc_t img_dsc;
       lv_draw_img_dsc_init(&img_dsc);
+      img_dsc.recolor = dsc->label_dsc->color;
 
       lv_img_dsc_t* img = lv_canvas_get_img(icon);
       lv_area_t coords;
@@ -276,9 +279,7 @@ class MenuBody : public TableField
 static void menu_content_constructor(const lv_obj_class_t* class_p,
                                      lv_obj_t* obj)
 {
-  etx_solid_bg(obj);
-  etx_obj_add_style(obj, styles->outline, LV_PART_MAIN);
-  etx_obj_add_style(obj, styles->outline_color_normal, LV_PART_MAIN);
+  etx_solid_bg(obj, COLOR_THEME_PRIMARY2_INDEX);
 }
 
 static const lv_obj_class_t menu_content_class = {
@@ -305,20 +306,35 @@ class MenuWindowContent : public Window
       Window(parent, rect_t{}, menu_content_create)
   {
     setWindowFlag(OPAQUE);
+    etx_obj_add_style(lvobj, styles->border_thin, LV_PART_MAIN);
+    etx_border_color(lvobj, COLOR_THEME_SECONDARY2_INDEX);
 
     coord_t w = (popupWidth > MENUS_WIDTH) ? popupWidth : MENUS_WIDTH;
+    coord_t bw = w - PAD_LARGE * 2;
 
-    lv_obj_center(lvobj);
-    setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_ZERO, w, LV_SIZE_CONTENT);
+    // A sheet at the bottom of the screen: its lower corners are off screen
+    lv_obj_set_style_radius(lvobj, CARD_RADIUS, LV_PART_MAIN);
+    lv_obj_align(lvobj, LV_ALIGN_BOTTOM_MID, 0, CARD_RADIUS);
+    setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_SMALL, w, LV_SIZE_CONTENT);
+    padAll(PAD_LARGE);
+    padBottom(CARD_RADIUS + PAD_LARGE);
+    lv_obj_set_flex_align(lvobj, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
 
-    header = new StaticText(this, {0, 0, LV_PCT(100), 0}, "", 
-                            COLOR_THEME_PRIMARY2_INDEX);
-    etx_solid_bg(header->getLvObj(), COLOR_THEME_SECONDARY1_INDEX);
+    auto handle = lv_obj_create(lvobj);
+    lv_obj_set_size(handle, LAYOUT_SCALE(32), PAD_THREE + 1);
+    etx_solid_bg(handle, COLOR_THEME_ACTIVE_INDEX);
+    etx_obj_add_style(handle, styles->circle, LV_PART_MAIN);
+
+    header = new StaticText(this, {0, 0, LV_PCT(100), 0}, "",
+                            COLOR_THEME_PRIMARY1_INDEX, FONT(BOLD));
     header->padAll(PAD_SMALL);
     header->hide();
 
-    body = new MenuBody(this, rect_t{0, 0, w, LV_SIZE_CONTENT});
-    lv_obj_set_style_max_height(body->getLvObj(), LCD_H * 0.8, LV_PART_MAIN);
+    body = new MenuBody(this, rect_t{0, 0, bw, LV_SIZE_CONTENT});
+    lv_obj_set_style_max_height(body->getLvObj(), LCD_H * 0.76, LV_PART_MAIN);
+    lv_obj_set_style_border_width(body->getLvObj(), 0, LV_PART_ITEMS);
+    lv_obj_set_style_radius(body->getLvObj(), PAD_LARGE, LV_PART_ITEMS);
+    lv_obj_set_style_pad_hor(body->getLvObj(), PAD_LARGE, LV_PART_ITEMS);
   }
 
   virtual void setTitle(const std::string& text)
@@ -346,7 +362,7 @@ class MenuWindowContent : public Window
     body->addLine(icon_mask, text, onPress, isChecked, update);
   }
 
-  static LAYOUT_VAL_SCALED(MENUS_WIDTH, 200)
+  static LAYOUT_VAL_SCALED(MENUS_WIDTH, 300)
 
  protected:
   StaticText* header = nullptr;
@@ -371,13 +387,17 @@ void Menu::setToolbar(MenuToolbar* window)
 void Menu::updatePosition()
 {
   if (toolbar) {
+    // Two cards side by side in the middle of the screen
+    content->padBottom(PAD_LARGE);
+    lv_obj_set_style_radius(toolbar->getLvObj(), CARD_RADIUS, LV_PART_MAIN);
+    lv_obj_update_layout(content->getLvObj());
     coord_t cw = lv_obj_get_width(content->getLvObj());
     coord_t ch = lv_obj_get_height(content->getLvObj());
     coord_t tw = lv_obj_get_width(toolbar->getLvObj());
     coord_t th = max((coord_t)lv_obj_get_height(toolbar->getLvObj()), toolbar->height());
 
-    lv_obj_align(toolbar->getLvObj(), LV_ALIGN_CENTER, -cw / 2, 0);
-    lv_obj_align(content->getLvObj(), LV_ALIGN_CENTER, tw / 2, 0);
+    lv_obj_align(toolbar->getLvObj(), LV_ALIGN_CENTER, -(cw + PAD_LARGE) / 2, 0);
+    lv_obj_align(content->getLvObj(), LV_ALIGN_CENTER, (tw + PAD_LARGE) / 2, 0);
 
     toolbar->setHeight(max(ch, th));
     content->setHeight(max(ch, th));

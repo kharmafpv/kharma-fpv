@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "file_carosell.h"
 
 #include "translations/translations.h"
@@ -61,7 +63,7 @@ void FileCarosell::setSelected(int n)
   
   message->show(selected == -1);
   if (selected == -1)
-    message->setText(_fileNames.size() > 0 ? STR_LOADING : STR_NO_THEME_IMAGE);
+    message->setText(_fileNames.size() > 0 ? STR_LOADING : "");
 }
 
 void FileCarosell::checkEvents()

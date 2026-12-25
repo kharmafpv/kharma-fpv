@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "bitmaps.h"
@@ -143,7 +145,8 @@ class PageGroupHeaderBase : public Window
 
 #if VERSION_MAJOR == 2
   static LAYOUT_VAL_SCALED(ICON_EXTRA_H, 10)
-  static LAYOUT_VAL_SCALED(MENU_HEADER_BUTTON_WIDTH, 33)
+  static LAYOUT_VAL_SCALED(MENU_HEADER_BUTTON_WIDTH, 43)
+  static LAYOUT_VAL_SCALED(MENU_TABS_LEFT, 61)
 #endif
 
  protected:

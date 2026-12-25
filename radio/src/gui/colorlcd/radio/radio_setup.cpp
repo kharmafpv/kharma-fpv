@@ -19,7 +19,13 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #define LANGUAGE_PACKS_DEFINITION
+
+#include <algorithm>
+#include <string>
+#include <vector>
 
 #include "radio_setup.h"
 
@@ -229,6 +235,35 @@ class DateTimeWindow : public Window
 };
 
 #if defined(AUDIO)
+// Folders of /SOUNDS that hold a voice. A two letter folder (the standard sound
+// pack) is left out if there is a named voice for the same language.
+static std::vector<std::string> listVoices()
+{
+  std::vector<std::string> names, voices;
+  DIR dir;
+  FILINFO info;
+  if (f_opendir(&dir, "/SOUNDS") == FR_OK) {
+    while (f_readdir(&dir, &info) == FR_OK && info.fname[0]) {
+      if ((info.fattrib & AM_DIR) && getVoiceLanguage(info.fname) >= 0)
+        names.push_back(info.fname);
+    }
+    f_closedir(&dir);
+  }
+  for (auto& name : names) {
+    bool hidden = false;
+    if (name.size() == 2 && name != getVoice()) {
+      for (auto& other : names)
+        if (other.size() > 2 && getVoiceLanguage(other.c_str()) == getVoiceLanguage(name.c_str()))
+          hidden = true;
+    }
+    if (!hidden) voices.push_back(name);
+  }
+  if (std::find(voices.begin(), voices.end(), getVoice()) == voices.end())
+    voices.push_back(getVoice());
+  std::sort(voices.begin(), voices.end());
+  return voices;
+}
+
 static SetupLineDef soundPageSetupLines[] = {
   {
     // Beeps mode
@@ -861,30 +896,16 @@ static SetupLineDef setupLines[] = {
     // Audio language
     STR_DEF(STR_VOICE_LANGUAGE),
     [](Window* parent, coord_t x, coord_t y) {
-      auto choice =
-          new Choice(parent, {x, y, 0, 0}, 0, DIM(languagePacks) - 2,
-                    GET_VALUE(currentLanguagePackIdx), [](uint8_t newValue) {
-                      currentLanguagePackIdx = newValue;
-                      currentLanguagePack = languagePacks[currentLanguagePackIdx];
-                      strncpy(g_eeGeneral.ttsLanguage, currentLanguagePack->id, 2);
-                      SET_DIRTY();
-                    });
-#if !defined(ALL_LANGS)
-      choice->setTextHandler(
-          [](uint8_t value) { return languagePacks[value]->name; });
-#else
-      choice->setTextHandler(
-          [](uint8_t value) {
-            // TODO: language name should always be in the language of the name, not
-            //       the current UI language. Needs translation characters to be
-            //       always available for all language names in the base font.
-            //       temp solution - prepend language id to name.
-            std::string s(languagePacks[value]->id);
-            s += " - ";
-            s += languagePacks[value]->name();
-            return s;
-          });
-#endif
+      auto voices = listVoices();
+      auto choice = new Choice(
+          parent, {x, y, 0, 0}, 0, voices.size() - 1,
+          [=]() -> int {
+            for (size_t i = 0; i < voices.size(); i++)
+              if (voices[i] == getVoice()) return i;
+            return 0;
+          },
+          [=](int value) { setVoice(voices[value].c_str()); });
+      choice->setTextHandler([=](int value) { return voices[value]; });
     }
   },
 #if defined(ALL_LANGS)

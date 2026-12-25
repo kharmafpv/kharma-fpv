@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "radio_version.h"
 
 #include "fw_version.h"
@@ -407,6 +409,9 @@ void RadioVersionPage::build(Window* window)
   std::string nl("\n");
   std::string version;
 
+  version += "KHARMA FPV, based on EdgeTX " VERSION;
+  version += nl;
+  version += "github.com/kharmafpv/edgetx" + nl + nl;
   version += fw_stamp + nl;
   version += vers_stamp + nl;
   version += date_stamp + nl;

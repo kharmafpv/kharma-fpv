@@ -1,0 +1,411 @@
+/*
+ * Copyright (C) EdgeTX
+ *
+ * License GPLv2: http://www.gnu.org/licenses/gpl-2.0.html
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+// Added by KHARMA FPV, 2026-12-25: flight information on one screen
+
+#include "edgetx.h"
+#include "static.h"
+#include "widget.h"
+
+#define ETX_STATE_ALERT LV_STATE_USER_1
+#define ETX_STATE_DIM LV_STATE_USER_2
+
+class GlanceWidget : public Widget
+{
+ public:
+  GlanceWidget(const WidgetFactory* factory, Window* parent, const rect_t& rect,
+               int screenNum, int zoneNum) :
+      Widget(factory, parent, rect, screenNum, zoneNum)
+  {
+    delayLoad();
+  }
+
+  void delayedInit() override { build(); }
+
+  void update() override
+  {
+    if (loaded) build();
+  }
+
+  void checkEvents() override
+  {
+    if (!loaded) return;
+    Widget::checkEvents();
+
+    if (width() != builtW || height() != builtH) {
+      build();
+      return;
+    }
+    if (!ready) return;
+
+    tmr10ms_t now = get_tmr10ms();
+    if ((tmr10ms_t)(now - lastUpdate) < PERIOD) return;
+    lastUpdate = now;
+    refresh();
+  }
+
+  static const WidgetOption options[];
+
+ protected:
+  static constexpr tmr10ms_t PERIOD = 25;
+  static constexpr coord_t MARGIN = 20;
+  static constexpr coord_t GAP = 16;
+  static constexpr coord_t INNER = 20;
+  static constexpr coord_t SMALL_H = 108;
+  static constexpr coord_t BAR_H = 12;
+  static constexpr coord_t MIN_W = 700;
+  static constexpr coord_t MIN_H = 380;
+
+  // Large card: title, note, value, detail and a level bar
+  struct Gauge {
+    lv_obj_t* value;
+    lv_obj_t* note;
+    lv_obj_t* sub;
+    lv_obj_t* fill;
+  };
+
+  coord_t builtW = 0, builtH = 0;
+  coord_t barW = 0;
+  bool ready = false;
+  bool seen = false;
+  int cells = 0;
+  tmr10ms_t lastUpdate = 0;
+  std::string picName;
+  bool picLight = false;
+  lv_obj_t* modelName = nullptr;
+  lv_obj_t* state = nullptr;
+  lv_obj_t* radio = nullptr;
+  lv_obj_t* noPicture = nullptr;
+  StaticBitmap* picture = nullptr;
+  Gauge batt = {}, link = {};
+  lv_obj_t *timeVal = nullptr, *usedVal = nullptr, *ampVal = nullptr, *satsVal = nullptr;
+
+  lv_obj_t* text(lv_obj_t* parent, coord_t x, coord_t y, coord_t w, FontIndex font,
+                 LcdColorIndex color, lv_text_align_t align = LV_TEXT_ALIGN_LEFT)
+  {
+    auto l = etx_label_create(parent, font);
+    lv_label_set_long_mode(l, LV_LABEL_LONG_CLIP);
+    lv_obj_set_pos(l, x, y);
+    lv_obj_set_width(l, w);
+    lv_obj_set_style_text_align(l, align, LV_PART_MAIN);
+    etx_txt_color(l, color);
+    etx_txt_color(l, COLOR_THEME_DISABLED_INDEX, ETX_STATE_DIM);
+    etx_txt_color(l, COLOR_THEME_WARNING_INDEX, ETX_STATE_ALERT);
+    lv_label_set_text(l, "");
+    return l;
+  }
+
+  lv_obj_t* card(coord_t x, coord_t y, coord_t w, coord_t h, const char* title)
+  {
+    auto c = lv_obj_create(lvobj);
+    lv_obj_clear_flag(c, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_pos(c, x, y);
+    lv_obj_set_size(c, w, h);
+    lv_obj_set_style_radius(c, CARD_RADIUS, LV_PART_MAIN);
+    etx_solid_bg(c, COLOR_THEME_PRIMARY2_INDEX);
+    if (title)
+      lv_label_set_text(text(c, INNER, 12, w - INNER * 2, FONT_STD_INDEX,
+                             COLOR_THEME_DISABLED_INDEX), title);
+    return c;
+  }
+
+  lv_obj_t* pill(lv_obj_t* parent, coord_t y, coord_t w, LcdColorIndex color)
+  {
+    auto o = lv_obj_create(parent);
+    lv_obj_clear_flag(o, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_pos(o, INNER, y);
+    lv_obj_set_size(o, w, BAR_H);
+    etx_obj_add_style(o, styles->circle, LV_PART_MAIN);
+    etx_solid_bg(o, color);
+    return o;
+  }
+
+  void gauge(Gauge& g, coord_t x, coord_t y, coord_t w, coord_t h, const char* title)
+  {
+    auto c = card(x, y, w, h, title);
+    bool large = h > 200;
+    g.note = text(c, w / 2, 12, w / 2 - INNER, FONT_STD_INDEX,
+                  COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_RIGHT);
+    if (large) {
+      g.value = text(c, INNER, 54, w - INNER * 2, FONT_XXL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+      g.sub = text(c, INNER, h - 76, w - INNER * 2, FONT_STD_INDEX, COLOR_THEME_DISABLED_INDEX);
+    } else {
+      g.value = text(c, INNER, 40, w / 2 - INNER, FONT_XL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+      g.sub = text(c, w / 2 - 20, 58, w / 2 + 20 - INNER, FONT_STD_INDEX,
+                   COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_RIGHT);
+    }
+    coord_t y1 = h - BAR_H - (large ? 24 : 18);
+    pill(c, y1, barW, COLOR_THEME_SECONDARY2_INDEX);
+    g.fill = pill(c, y1, BAR_H, COLOR_THEME_FOCUS_INDEX);
+    etx_bg_color(g.fill, COLOR_THEME_WARNING_INDEX, ETX_STATE_ALERT);
+  }
+
+  lv_obj_t* small(int i, coord_t y, const char* title)
+  {
+    coord_t w = (width() - MARGIN * 2 - GAP * 3) / 4;
+    auto c = card(MARGIN + i * (w + GAP), y, w, SMALL_H, title);
+    return text(c, INNER, 44, w - INNER * 2, FONT_XL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+  }
+
+  void build()
+  {
+    clear();
+    lv_obj_clean(lvobj);
+    picture = nullptr;
+    noPicture = modelName = state = radio = nullptr;
+    picName.clear();
+    cells = 0;
+    builtW = width();
+    builtH = height();
+    ready = builtW >= MIN_W && builtH >= MIN_H;
+
+    if (!ready) {
+      auto l = text(lvobj, PAD_SMALL, PAD_SMALL, builtW - PAD_SMALL * 2,
+                    FONT_XS_INDEX, COLOR_THEME_DISABLED_INDEX);
+      lv_label_set_long_mode(l, LV_LABEL_LONG_WRAP);
+      lv_label_set_text(l, "Glance needs a full screen layout without sliders and trims");
+      return;
+    }
+
+    // App mode has no top bar: show the model, link state and time here
+    coord_t top = PAD_SMALL;
+    if (builtH >= LCD_H - PAD_LARGE) {
+      top = EdgeTxStyles::MENU_HEADER_HEIGHT + PAD_SMALL;
+      coord_t y = (EdgeTxStyles::MENU_HEADER_HEIGHT - EdgeTxStyles::STD_FONT_HEIGHT) / 2;
+      modelName = text(lvobj, 84, y, 230, FONT_BOLD_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+      state = text(lvobj, builtW / 2 - 80, y, 160, FONT_STD_INDEX,
+                   COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_CENTER);
+      radio = text(lvobj, builtW - MARGIN - 220, y, 220, FONT_STD_INDEX,
+                   COLOR_THEME_PRIMARY1_INDEX, LV_TEXT_ALIGN_RIGHT);
+    }
+
+    coord_t w = (builtW - MARGIN * 2 - GAP) / 2;
+    coord_t h = builtH - top - SMALL_H - GAP - MARGIN;
+    barW = w - INNER * 2;
+
+    if (getPersistentData()->options[3].value.boolValue) {
+      coord_t hh = (h - GAP) / 2;
+      gauge(batt, MARGIN, top, w, hh, "Battery");
+      gauge(link, MARGIN, top + hh + GAP, w, hh, "Signal");
+      auto c = card(MARGIN + w + GAP, top, w, h, nullptr);
+      coord_t iy = INNER;
+      if (!modelName) {
+        modelName = text(c, INNER, 12, w - INNER * 2, FONT_BOLD_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+        iy = 48;
+      }
+      noPicture = text(c, INNER, h / 2 - 13, w - INNER * 2, FONT_STD_INDEX,
+                       COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_CENTER);
+      picture = new StaticBitmap(this, {(coord_t)(MARGIN + w + GAP + INNER), (coord_t)(top + iy),
+                                        (coord_t)(w - INNER * 2), (coord_t)(h - iy - INNER)});
+      picture->hide();
+    } else {
+      gauge(batt, MARGIN, top, w, h, "Battery");
+      gauge(link, MARGIN + w + GAP, top, w, h, "Signal");
+    }
+
+    coord_t y = top + h + GAP;
+    timeVal = small(0, y, "Time");
+    usedVal = small(1, y, "Used mAh");
+    ampVal = small(2, y, "Current A");
+    satsVal = small(3, y, "Satellites");
+
+    if (picture) loadPicture(true);
+    refresh();
+  }
+
+  static void setText(lv_obj_t* l, const char* s, lv_state_t st = 0)
+  {
+    if (!l) return;
+    if (strcmp(lv_label_get_text(l), s)) lv_label_set_text(l, s);
+    setState(l, st);
+  }
+
+  static void setState(lv_obj_t* o, lv_state_t st)
+  {
+    lv_state_t cur = lv_obj_get_state(o) & (ETX_STATE_ALERT | ETX_STATE_DIM);
+    if (cur == st) return;
+    lv_obj_clear_state(o, ETX_STATE_ALERT | ETX_STATE_DIM);
+    if (st) lv_obj_add_state(o, st);
+  }
+
+  void setBar(Gauge& g, int percent, bool alert)
+  {
+    percent = limit<int>(0, percent, 100);
+    if (percent == 0)
+      lv_obj_add_flag(g.fill, LV_OBJ_FLAG_HIDDEN);
+    else
+      lv_obj_clear_flag(g.fill, LV_OBJ_FLAG_HIDDEN);
+    coord_t w = BAR_H + (barW - BAR_H) * percent / 100;
+    if (lv_obj_get_width(g.fill) != w) lv_obj_set_width(g.fill, w);
+    setState(g.fill, alert ? ETX_STATE_ALERT : 0);
+  }
+
+  static int findSensor(const char* label)
+  {
+    for (int i = 0; i < MAX_TELEMETRY_SENSORS; i += 1)
+      if (g_model.telemetrySensors[i].isAvailable() &&
+          strncmp(g_model.telemetrySensors[i].label, label, TELEM_LABEL_LEN) == 0)
+        return i;
+    return -1;
+  }
+
+  // Current sensor value, scaled to the requested number of decimals
+  static bool sensor(const char* label, uint8_t prec, int& value)
+  {
+    int i = findSensor(label);
+    if (i < 0) return false;
+    TelemetryItem& item = telemetryItems[i];
+    if (!item.isAvailable() || item.isOld()) return false;
+    value = item.value;
+    int p = g_model.telemetrySensors[i].prec;
+    for (; p < prec; p += 1) value *= 10;
+    for (; p > prec; p -= 1) value = divRoundClosest(value, 10);
+    return true;
+  }
+
+  // The cards are light when the White theme is active (green part of RGB565)
+  static bool isLight()
+  {
+    return ((lcdColorTable[COLOR_THEME_PRIMARY2_INDEX] >> 5) & 0x3F) >= 32;
+  }
+
+  void loadPicture(bool force)
+  {
+    char name[LEN_BITMAP_NAME + 1];
+    strAppend(name, g_model.header.bitmap, LEN_BITMAP_NAME);
+    bool light = isLight();
+    if (!force && picName == name && picLight == light) return;
+    picName = name;
+    picLight = light;
+
+    picture->clearSource();
+    if (name[0]) {
+      // Large pictures first ("-l" is for the White theme), then /IMAGES
+      std::string base(name);
+      auto dot = base.rfind('.');
+      std::string large = "/WIDGETS/Glance/img/";
+      std::string files[] = {
+          (light && dot != std::string::npos)
+              ? large + base.substr(0, dot) + "-l" + base.substr(dot) : "",
+          large + base, std::string(BITMAPS_PATH PATH_SEPARATOR) + base};
+      for (auto& f : files) {
+        if (f.empty() || !isFileAvailable(f.c_str())) continue;
+        picture->setSource(f.c_str());
+        if (picture->hasImage()) break;
+      }
+    }
+    picture->show(picture->hasImage());
+    lv_label_set_text(noPicture, picture->hasImage() ? "" : STR_NO_PICTURE);
+  }
+
+  void refresh()
+  {
+    auto opt = getPersistentData();
+    char s[48];
+    int v;
+
+    int lq = 0;
+    bool live = sensor("RQly", 0, lq) && lq > 0;
+    if (live) seen = true;
+
+    if (picture) loadPicture(false);
+    if (modelName) {
+      strAppend(s, g_model.header.name, LEN_MODEL_NAME);
+      setText(modelName, s);
+    }
+    if (state)
+      setText(state, live ? "Connected" : seen ? "Signal lost" : "No signal",
+              (!live && seen) ? ETX_STATE_ALERT : 0);
+    if (radio) {
+      struct gtm t;
+      gettime(&t);
+      snprintf(s, sizeof(s), "%d.%dV     %02d:%02d", g_vbat100mV / 10, g_vbat100mV % 10,
+               t.tm_hour, t.tm_min);
+      setText(radio, s, IS_TXBATT_WARNING() ? ETX_STATE_ALERT : 0);
+    }
+
+    int sec = timersStates[0].val;
+    snprintf(s, sizeof(s), "%s%d:%02d", sec < 0 ? "-" : "", abs(sec) / 60, abs(sec) % 60);
+    setText(timeVal, s, sec < 0 ? ETX_STATE_ALERT : 0);
+
+    if (live && sensor("RxBt", 2, v) && v > 200) {
+      int n = opt->options[0].value.signedValue;
+      if (n > 0)
+        cells = n;
+      else if (cells == 0)
+        cells = max(1, (v + 435) / 436);
+      int cell = v / cells;
+      int low = opt->options[1].value.signedValue;
+      bool critical = cell <= low - 20;
+      snprintf(s, sizeof(s), "%d.%dV", v / 100, v % 100 / 10);
+      setText(batt.value, s, critical ? ETX_STATE_ALERT : 0);
+      setText(batt.note, critical ? "Very low" : cell <= low ? "Low" : "",
+              critical ? ETX_STATE_ALERT : 0);
+      snprintf(s, sizeof(s), "%dS   %d.%02dV per cell", cells, cell / 100, cell % 100);
+      setText(batt.sub, s);
+      setBar(batt, max(1, cell - 320), critical);
+    } else {
+      if (!live) cells = 0;
+      setText(batt.value, "--", ETX_STATE_DIM);
+      setText(batt.note, "");
+      setText(batt.sub, "");
+      setBar(batt, 0, false);
+    }
+
+    if (live) {
+      int low = opt->options[2].value.signedValue;
+      bool critical = lq <= low - 20;
+      snprintf(s, sizeof(s), "%d%%", lq);
+      setText(link.value, s, critical ? ETX_STATE_ALERT : 0);
+      setText(link.note, critical ? "Very weak" : lq <= low ? "Weak" : "",
+              critical ? ETX_STATE_ALERT : 0);
+      int rssi = 0, power = 0;
+      sensor("1RSS", 0, rssi);
+      sensor("TPWR", 0, power);
+      snprintf(s, sizeof(s), "%d dBm   %d mW", rssi, power);
+      setText(link.sub, s);
+    } else {
+      setText(link.value, "--", ETX_STATE_DIM);
+      setText(link.note, (!state && seen) ? "Signal lost" : "", ETX_STATE_ALERT);
+      setText(link.sub, "");
+    }
+    setBar(link, live ? lq : 0, live && lq <= opt->options[2].value.signedValue - 20);
+
+    showNumber(usedVal, live && sensor("Capa", 0, v), v, 0);
+    showNumber(ampVal, live && sensor("Curr", 1, v), v, 1);
+    showNumber(satsVal, live && sensor("Sats", 0, v), v, 0);
+  }
+
+  static void showNumber(lv_obj_t* l, bool ok, int v, int prec)
+  {
+    char s[16] = "--";
+    if (ok) {
+      if (prec)
+        snprintf(s, sizeof(s), "%s%d.%d", v < 0 ? "-" : "", abs(v) / 10, abs(v) % 10);
+      else
+        snprintf(s, sizeof(s), "%d", v);
+    }
+    setText(l, s, ok ? 0 : ETX_STATE_DIM);
+  }
+};
+
+const WidgetOption GlanceWidget::options[] = {
+    {"Cells (0 = auto)", WidgetOption::Integer, {0}, {0}, {8}},
+    {"Low cell (0.01V)", WidgetOption::Integer, {350}, {300}, {400}},
+    {"Low signal (%)", WidgetOption::Integer, {70}, {10}, {100}},
+    {"Picture", WidgetOption::Bool, true},
+    {nullptr, WidgetOption::Bool}};
+
+BaseWidgetFactory<GlanceWidget> glanceWidget("Glance", GlanceWidget::options);

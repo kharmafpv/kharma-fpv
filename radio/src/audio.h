@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 #pragma once
 
 #include <stddef.h>
@@ -70,8 +72,16 @@ template <unsigned int NUM_BITS> class BitField
 #define INDEX_LOGICAL_SWITCH_AUDIO_FILE(index, event) (2*(index)+(event))
 #define INDEX_PHASE_AUDIO_FILE(index, event)          (2*(index)+(event))
 
+// A voice is a folder in /SOUNDS. Color radios also accept a language name and
+// a free part, for example "english-nana"; the language sets how numbers are read.
+#if defined(COLORLCD)
+constexpr uint8_t VOICE_NAME_MAXLEN = 24;
+#else
+constexpr uint8_t VOICE_NAME_MAXLEN = 2;
+#endif
+
 // max length (example: /SOUNDS/fr/123456789012/1234567890-off.wav)
-constexpr uint8_t AUDIO_MODEL_FILENAME_MAXLEN = (sizeof("/SOUNDS/fr/") - 1) + LEN_MODEL_NAME + 1 + LEN_FLIGHT_MODE_NAME + (sizeof("-off.wav") - 1);
+constexpr uint8_t AUDIO_MODEL_FILENAME_MAXLEN = (sizeof("/SOUNDS/") - 1) + VOICE_NAME_MAXLEN + 1 + LEN_MODEL_NAME + 1 + LEN_FLIGHT_MODE_NAME + (sizeof("-off.wav") - 1);
 constexpr uint8_t AUDIO_LUA_FILENAME_MAXLEN = 42; // Some scripts use long audio paths, even on 128x64 boards
 constexpr uint8_t AUDIO_FILENAME_MAXLEN = (AUDIO_LUA_FILENAME_MAXLEN > AUDIO_MODEL_FILENAME_MAXLEN ? AUDIO_LUA_FILENAME_MAXLEN : AUDIO_MODEL_FILENAME_MAXLEN);
 
@@ -621,5 +631,15 @@ char * getAudioPath(char * path);
 
 void referenceSystemAudioFiles();
 void referenceModelAudioFiles();
+
+// Writes "/SOUNDS/<voice>/" and returns the end of it
+char * getAudioPath(char * path);
+
+#if defined(COLORLCD)
+const char * getVoice();
+void setVoice(const char * name);     // use, save and play a sample
+void loadVoice();                     // after the radio settings are loaded
+int getVoiceLanguage(const char * name);  // index in languagePacks, -1 if not a voice
+#endif
 
 bool isAudioFileReferenced(uint32_t i, char * filename/*at least AUDIO_FILENAME_MAXLEN+1 long*/);

@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 #include "model_audio.h"
 
 #include "edgetx.h"
@@ -28,12 +30,11 @@ static const char* const _suffixes[] = {"-off", "-on"};
 
 char* getModelAudioPath(char* path, bool trailingSlash)
 {
-  strcpy(path, SOUNDS_PATH "/");
-  strncpy(path + SOUNDS_PATH_LNG_OFS, currentLanguagePack->id, 2);
-  char* buf = strcat_currentmodelname(path + sizeof(SOUNDS_PATH), ' ');
+  char* name = getAudioPath(path);
+  char* buf = strcat_currentmodelname(name, ' ');
 
   if (!isFileAvailable(path)) {
-    buf = strcat_currentmodelname(path + sizeof(SOUNDS_PATH), 0);
+    buf = strcat_currentmodelname(name, 0);
   }
 
   if (trailingSlash)

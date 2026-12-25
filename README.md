@@ -1,10 +1,60 @@
 # KHARMA FPV firmware for RadioMaster TX16S MK3
 
-An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) with a redesigned interface in dark and white.
+An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a redesigned interface.
+
+It keeps the menus, functions and controls of EdgeTX and replaces the way they look: rounded cards, larger
+spacing, clear line icons, and a palette of near-black, gray and white. Red is used for warnings. Flight
+information is on one built-in screen, so no Lua widget is needed for it.
+
+![Default screens, Dark theme](docs/kharma/screens.png)
+
+![White theme](docs/kharma/white.png)
+
+![Model settings and menu](docs/kharma/settings.png)
+
+*Images from the simulator.*
 
 > [!IMPORTANT]
-> This is **not** an official EdgeTX release and is not supported by the EdgeTX team.
+> This is **not** an official EdgeTX release and is not supported by the EdgeTX team or by RadioMaster.
 > Please do not report problems with this fork to EdgeTX.
+
+## Before you use it
+
+> [!WARNING]
+> **RadioMaster TX16S MK3 only.** Do not install this firmware on a TX16S, TX16S MK2 or any other radio.
+> The hardware is different, and the radio may not start.
+
+- **Based on EdgeTX 2.12.5 only.** Fixes and features of newer EdgeTX versions are not included.
+- **Back up first.** Copy the whole SD card, including `MODELS` and `RADIO`, before you install or go back.
+- **Test with the propellers removed**: switches, arming, failsafe, telemetry and voice alerts.
+- Modified firmware can fail in ways the official release does not. You use it at your own risk.
+- To go back, install the official [EdgeTX 2.12.5](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5) and
+  restore your backup.
+
+## Install
+
+Download both files from the [latest release](https://github.com/kharmafpv/edgetx/releases):
+
+| File | What it is |
+|---|---|
+| `kharma-tx16smk3-<version>.uf2` | Firmware |
+| `kharma-sdcard-<version>.zip` | SD card content: voices, model images and Lua apps |
+
+**1. Back up the SD card.** Connect the radio by USB, choose *USB Storage*, and copy everything to your computer.
+
+**2. Copy the SD card content.** Unzip the file and copy the folders inside it to the root of the SD card. Files with
+the same name are replaced; your models and settings are not in the file. If `SCRIPTS/TOOLS/elrsV3.luac` exists on
+the card, delete it. An SD card reader is much faster than the radio's USB connection.
+
+**3. Install the firmware.**
+
+1. Turn the radio off.
+2. Hold both horizontal trims inward (toward each other) and turn the radio on. The bootloader opens.
+3. Connect USB. A drive named `EDGETX_UF2` appears. If it does not, install the official EdgeTX 2.12.5 first.
+4. Copy the `.uf2` file to `EDGETX_UF2`. Do not eject the SD card drive before the copy ends.
+5. When the radio shows `Writing complete`, unplug USB. The radio restarts.
+
+**4. Check everything with the propellers removed** before you fly.
 
 ## Which version is this?
 
@@ -12,55 +62,156 @@ An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) with a redesign
 |---|---|
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
 | Base version | **EdgeTX 2.12.5** (tag [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), commit `0ebe2e98b`) |
-| Branch | `kharma-2.12.5` |
+| Branches | `main` for releases, `develop` for daily work |
 | Target radio | RadioMaster TX16S MK3 (800x480) |
 
 ### Why not the latest version?
 
-This fork is made for **2.12.5 only**. With the newer 2.12.6, switches and the screen froze during use on
+This fork supports **2.12.5 only** for now. With the newer 2.12.6, switches and the screen froze during use on
 the author's TX16S MK3. The freezes went away after returning to 2.12.5, so the work stays on that version.
 This is the experience on one radio; the cause has not been identified.
 
 ## Status
 
-Work in progress. The new interface is being built and tested in the simulator, and there is no firmware
-download yet.
+The first version runs on the author's TX16S MK3: screens, voices, and the ExpressLRS script were checked there.
+That is one radio and a short time, so do your own checks before you fly.
 
-## What changes
+## Supported versions
 
-- New look for the whole interface, with **Dark** and **White** built in
-- Volume, GPS, signal and battery status in one row next to the clock
-- Menus, screen order and controls stay the same as in EdgeTX 2.12.5
-- A default SD card set in [`sdcard`](sdcard): voice packs and model images
+| Part | Supported now | Later versions |
+|---|---|---|
+| EdgeTX | 2.12.5 | Added after testing on a radio |
+| ExpressLRS settings script (`elrsV3.lua`) | Lua r16 | One file per version in [tools/elrs-theme](tools/elrs-theme/README.md) |
+| Model Locator by RSSI | 1.12 | |
+
+Branches, release names and the steps to add a version are in [docs/kharma/VERSIONS.md](docs/kharma/VERSIONS.md).
+
+## What is different from EdgeTX
+
+Menus, page order, keys and touch gestures work as in EdgeTX 2.12.5. These things are different:
+
+| | EdgeTX 2.12.5 | This fork |
+|---|---|---|
+| Themes | Theme files on the SD card | **Dark** and **White**, built in. Theme files on the SD card are not used |
+| Screens of a new model | One empty screen | Four ready-made screens (see below) |
+| Flight information | Add widgets yourself | Built-in **Glance** widget |
+| Top bar | Widgets of your choice | Same, with voltage, volume, GPS, signal and battery in one row next to the clock by default |
+| Item menus | Window in the middle | Sheet at the bottom of the screen |
+| Startup warnings (throttle, switches) | Message in the theme colors | Red full-screen warning, two designs |
+| Voice | Language list | List of the voice folders on the SD card |
+| Logo button | EdgeTX logo | KHARMA FPV logo. It still opens the quick menu |
+
+### Change the theme
+
+Open the quick menu with the logo at the top left, then **Radio Settings** and the **Themes** tab (palette
+icon). Tap **Dark** or **White**. The whole interface changes at once and the choice is saved.
+
+### Change the warning screen
+
+On the same **Themes** page, tap **Type A** or **Type B** under *Warning screen*.
+
+![Warning screens Type A and Type B](docs/kharma/warnings.png)
+
+### Change the voice
+
+Open **Radio Settings** and scroll down to **Voice**, between *Country code* and *Text language*. The list shows
+the folders in `/SOUNDS`. The new voice says hello as soon as you select it.
+
+![Voice list and theme page](docs/kharma/voice.png)
+
+To add your own voice, make a folder named `language-voice` or `language-voice-effect`, for example
+`english-nana` or `english-nana-radio`:
+
+- Start with the English name of the language in lower case (`english`, `korean`, `german`). It decides how
+  numbers are read.
+- Use 24 characters or fewer.
+- Use the same file names as the EdgeTX sound packs.
+
+Two-letter folders such as `en` still work. They are hidden while a named voice of the same language exists. If
+the selected folder is missing, the radio uses the two-letter folder of its voice language.
+
+### Default screens
+
+New models start with these screens. Swipe left or right to change between them.
+
+1. **Glance** with the model picture
+2. Timer, channels and model picture, with sliders and trims
+3. **Glance** without the picture, with larger battery and signal values
+4. All channels
+
+Models you already have keep their own screens. To change them, open **UI Setup** in the quick menu.
+
+### Glance
+
+Glance needs a full-screen layout (`Full screen` or `App mode`) with sliders and trims off. It has these options:
+
+| Option | Meaning | Default |
+|---|---|---|
+| Cells | Number of battery cells. 0 finds it from the voltage | 0 |
+| Low cell | Low battery limit per cell, in 0.01 V | 350 (3.50 V) |
+| Low signal | Low link quality limit, in % | 70 |
+| Picture | Show the model picture | On |
+
+It reads the telemetry sensors `RxBt`, `RQly`, `1RSS`, `TPWR`, `Capa`, `Curr` and `Sats`, the names used by
+ExpressLRS and Crossfire. Run **Discover new** on the model's Telemetry page first. A value without a
+sensor shows `--`. Glance only displays values: set up your voice alarms as usual.
+
+If your SD card has a Lua widget that is also named Glance, delete `WIDGETS/Glance/main.lua`. Otherwise the
+Lua version replaces the built-in one.
 
 ## SD card content
 
-Copy the folders inside [`sdcard`](sdcard) to the root of the radio's SD card. Files with the same name are
-replaced, so make a backup first.
+The release download has everything below. The folder [`sdcard`](sdcard) in this repository has the same content
+without the effect voices, which are large.
 
-- `SOUNDS/en`: default voice, English prompts by VOICEVOX:春歌ナナ
-- `SOUNDS/jp`: English prompts by VOICEVOX:暁記ミタマ
-- `SOUNDS/ko`: Korean prompts, female voice at 1.2x speed
+- `SOUNDS`: voices, see the table
 - `IMAGES`: model images
 
-## Safety
+| Voice folder | Language and voice | Where |
+|---|---|---|
+| `en` (default), `english-nana` | English, VOICEVOX:春歌ナナ. Both folders hold the same files | Repository and release |
+| `english-mitama` | English, VOICEVOX:暁記ミタマ | Repository and release |
+| `korean-female` | Korean, female voice at 1.2x speed | Repository and release |
+| `english-nana-computer`, `english-nana-radio` | Nana with a ship computer or radio effect | Release only |
+| `english-mitama-computer`, `english-mitama-radio` | Mitama with a ship computer or radio effect | Release only |
+| `english-bella-computer`, `english-bella-radio` | English, Kokoro voice Bella with the same effects | Release only |
 
-Modified firmware can fail in ways the official release does not. Back up your models and settings, and test
-everything **with the propellers removed** before you fly: switches, failsafe, arming, and voice alerts.
-You use this firmware at your own risk. To go back, install the official
-[EdgeTX 2.12.5](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5).
+The Nana and Mitama voices speak English with a Japanese accent.
+
+Copying thousands of small sound files over the radio's USB connection is slow: about 270 MB took half an hour.
+You can leave out the voices you do not want.
+
+## Apps
+
+Two Lua apps have a matching design. They follow the Dark and White themes.
+
+![ExpressLRS and Model Locator](docs/kharma/apps.png)
+
+- **ExpressLRS settings** (Lua r16). Touch works on the row you tap, and commands such as Bind need two taps. See
+  [tools/elrs-theme](tools/elrs-theme/README.md).
+- **Model Locator by RSSI** 1.12. The changed file is [app.lua](tools/locator-theme/app.lua). It needs the original
+  tool from the EdgeTX SD card content.
+
+Other Lua tools keep their own look.
 
 ## License
 
 Like EdgeTX, this firmware is licensed under the **GNU General Public License, version 2**. See
 [LICENSE](LICENSE). It comes with no warranty. The copyright notices of EdgeTX and of the projects it is based
-on (OpenTX, th9x, er9x, gruvin9x) are kept in the source files. Changes made in this fork are recorded in the
-commit history of the `kharma-2.12.5` branch.
+on (OpenTX, th9x, er9x, gruvin9x) are kept in the source files. If you share a build of this firmware, you must
+also offer its source code under the same license. Files changed by this fork carry a "Modified by KHARMA FPV"
+note with the date. The icons in `radio/src/bitmaps/800x480` were also replaced in December 2026.
 
-Some SD card files have their own terms and are **not** covered by the GPL:
+These parts have their own terms:
 
-- Voice packs: see [sdcard/SOUNDS/CREDITS.md](sdcard/SOUNDS/CREDITS.md)
-- Logos and emblems: see [sdcard/IMAGES/README.md](sdcard/IMAGES/README.md)
+| Part | License |
+|---|---|
+| [Inter](https://github.com/rsms/inter) font (interface text) | [SIL Open Font License 1.1](radio/src/fonts/Inter/OFL.txt) |
+| [Antonio](https://fonts.google.com/specimen/Antonio) font (logo and warning screens) | [SIL Open Font License 1.1](radio/src/fonts/Antonio/OFL.txt) |
+| [Lucide](https://lucide.dev) icons | [ISC License](docs/kharma/licenses/Lucide-ISC.txt) |
+| ExpressLRS script and Model Locator | GPLv2, changes are marked in the files |
+| Voice packs | **Not GPL**, see [sdcard/SOUNDS/CREDITS.md](sdcard/SOUNDS/CREDITS.md) |
+| Model logos and emblems | **Not GPL**, property of their owners, see [sdcard/IMAGES/README.md](sdcard/IMAGES/README.md) |
 
 ## Acknowledgements
 

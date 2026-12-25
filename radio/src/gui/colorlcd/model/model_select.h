@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "listbox.h"
@@ -39,14 +41,14 @@ class ModelLabelsWindow : public Page
   static constexpr coord_t LAYOUT_BTN_XO = NEW_BTN_W + PAD_LARGE * 2 + EdgeTxStyles::UI_ELEMENT_HEIGHT;
   static LAYOUT_VAL_SCALED(LAYOUT_BTN_YO, 6)
   static constexpr coord_t MDLS_Y = PAD_BORDER;
-  static constexpr coord_t LABELS_X = PAD_BORDER;
+  static constexpr coord_t LABELS_X = PAD_LARGE;
   static LAYOUT_ORIENTATION(MDLS_H, LCD_H - EdgeTxStyles::MENU_HEADER_HEIGHT - PAD_SMALL * 2, LAYOUT_SCALE(219))
   static LAYOUT_ORIENTATION(LABELS_Y, PAD_SMALL, MDLS_Y + MDLS_H + PAD_SMALL)
   static LAYOUT_ORIENTATION(LABELS_WIDTH, LCD_W * 131 / 480, LCD_W - PAD_SMALL * 2)
   static LAYOUT_ORIENTATION(LABELS_HEIGHT, LCD_H - EdgeTxStyles::MENU_HEADER_HEIGHT - EdgeTxStyles::UI_ELEMENT_HEIGHT - PAD_SMALL * 2 - PAD_MEDIUM, LAYOUT_SCALE(166))
   static LAYOUT_ORIENTATION(SORT_BUTTON_W, LABELS_WIDTH, LAYOUT_SCALE(120))
-  static LAYOUT_ORIENTATION(MDLS_X, LABELS_WIDTH + PAD_BORDER, PAD_SMALL)
-  static LAYOUT_ORIENTATION(MDLS_W, LCD_W - LABELS_WIDTH - PAD_BORDER, LCD_W - PAD_MEDIUM)
+  static LAYOUT_ORIENTATION(MDLS_X, LABELS_WIDTH + PAD_LARGE * 2, PAD_SMALL)
+  static LAYOUT_ORIENTATION(MDLS_W, LCD_W - LABELS_WIDTH - PAD_LARGE * 2, LCD_W - PAD_MEDIUM)
 
  protected:
   ModelsSortBy sort = DEFAULT_MODEL_SORT;

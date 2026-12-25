@@ -19,9 +19,12 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "dialog.h"
+#include "warning_screen.h"
 
 class StaticText;
 
@@ -40,6 +43,11 @@ class FullScreenDialog : public Window
 #endif
 
   void setMessage(const char* text);
+
+#if LCD_W == 800 && LCD_H == 480
+  // Show each word of the message as a block
+  void showMessageAsChips();
+#endif
 
   void onEvent(event_t event) override;
   void onCancel() override;
@@ -86,4 +94,13 @@ class FullScreenDialog : public Window
   StaticText* messageLabel = nullptr;
 
   void build();
+
+#if LCD_W == 800 && LCD_H == 480
+  WarningStyle style = WARNING_STYLE_A;
+  bool chips = false;
+  std::string drawnChips;
+
+  void buildAlert();
+  static void drawAlert(lv_event_t* e);
+#endif
 };

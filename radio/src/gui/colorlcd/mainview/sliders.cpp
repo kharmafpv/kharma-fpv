@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "sliders.h"
 
 #include "bitmaps.h"
@@ -31,18 +33,13 @@ SliderIcon::SliderIcon(Window* parent) :
 {
   setWindowFlag(NO_FOCUS);
 
-  auto icon = getBuiltinIcon(ICON_TRIM_SHADOW);
-  shadow = lv_canvas_create(lvobj);
-  lv_canvas_set_buffer(shadow, (void*)icon->data, icon->width, icon->height, LV_IMG_CF_ALPHA_8BIT);
-  etx_img_color(shadow, COLOR_THEME_PRIMARY1_INDEX);
-
-  icon = getBuiltinIcon(ICON_TRIM);
-  mask = lv_canvas_create(lvobj);
-  lv_canvas_set_buffer(mask, (void*)icon->data, icon->width, icon->height, LV_IMG_CF_ALPHA_8BIT);
-  etx_img_color(mask, COLOR_THEME_FOCUS_INDEX);
+  knob = lv_obj_create(lvobj);
+  lv_obj_set_pos(knob, 1, 1);
+  lv_obj_set_size(knob, MainViewSlider::SLIDER_ICON_SIZE, MainViewSlider::SLIDER_ICON_SIZE);
+  lv_obj_clear_flag(knob, LV_OBJ_FLAG_CLICKABLE);
+  etx_solid_bg(knob, COLOR_THEME_SECONDARY1_INDEX);
+  etx_obj_add_style(knob, styles->circle, LV_PART_MAIN);
 }
-
-std::vector<MaskBitmap*> MainViewSlider::tickMasks;
 
 MainViewSlider::MainViewSlider(Window* parent, const rect_t& rect, uint8_t idx,
                                bool isVertical) :
@@ -50,105 +47,37 @@ MainViewSlider::MainViewSlider(Window* parent, const rect_t& rect, uint8_t idx,
 {
   potIdx = adcGetInputOffset(ADC_INPUT_FLEX) + idx;
 
-  auto mask = getTicksMask();
+  coord_t ofs = (SLIDER_BAR_SIZE - TRACK_W) / 2;
+  length = (isVertical ? height() : width()) - SLIDER_BAR_SIZE + 1;
 
-  if (mask) {
-    maskCanvas = lv_canvas_create(lvobj);
-    etx_img_color(maskCanvas, COLOR_THEME_SECONDARY1_INDEX);
-    lv_canvas_set_buffer(maskCanvas, mask->data, mask->width, mask->height, LV_IMG_CF_ALPHA_8BIT);
-
+  track = lv_obj_create(lvobj);
+  etx_solid_bg(track, COLOR_THEME_SECONDARY2_INDEX);
+  fill = lv_obj_create(lvobj);
+  etx_solid_bg(fill, COLOR_THEME_FOCUS_INDEX);
+  for (auto o : {track, fill}) {
+    etx_obj_add_style(o, styles->circle, LV_PART_MAIN);
     if (isVertical) {
-      lv_obj_set_pos(maskCanvas, PAD_TINY, SLIDER_BAR_SIZE / 2);
+      lv_obj_set_pos(o, ofs, SLIDER_BAR_SIZE / 2);
+      lv_obj_set_size(o, TRACK_W, length);
     } else {
-      lv_obj_set_pos(maskCanvas, SLIDER_BAR_SIZE / 2, PAD_TINY);
+      lv_obj_set_pos(o, SLIDER_BAR_SIZE / 2, ofs);
+      lv_obj_set_size(o, length, TRACK_W);
     }
   }
-
-  sliderIcon = new SliderIcon(this);
 
   setPos();
 }
 
-MaskBitmap* MainViewSlider::getTicksMask()
-{
-  coord_t l, x, y, w, h;
-
-  // Mask size
-  if (isVertical) {
-    h = height() - SLIDER_BAR_SIZE + 1;
-    if ((h & 1) == 0) h += 1;
-    w = MASK_SHORT_DIM;
-  } else {
-    w = width() - SLIDER_BAR_SIZE + 1;
-    if ((w & 1) == 0) w += 1;
-    h = MASK_SHORT_DIM;
-  }
-
-  for (auto mask : tickMasks) {
-    // TRACE("Found Mask %d %d",w,h);
-    if (mask->width == w && mask->height == h) return mask;
-  }
-
-  MaskBitmap* mask =(MaskBitmap*)malloc(w * h + sizeof(uint16_t) * 2);
-  if (!mask) {
-    TRACE("Could not create Slider mask");
-    return nullptr;
-  }
-
-  mask->width = w;
-  mask->height = h;
-  memset(mask->data, 0, w * h);
-
-  if (isVertical) {
-    // Create vertical mask for tick lines
-    int sliderTicksCount = h / SLIDER_TICK_SPACING;
-    y = 0;
-    for (uint8_t i = 0; i <= sliderTicksCount; i++) {
-      if (i == 0 || i == sliderTicksCount / 2 || i == sliderTicksCount) {
-        x = 0;
-        l = w;
-      } else {
-        x = PAD_TINY;
-        l = w - PAD_TINY * 2;
-      }
-      memset(&mask->data[y * w + x], 0xFF, l);
-      y += SLIDER_TICK_SPACING;
-    }
-  } else {
-    // Create horizontal mask for tick lines
-    int sliderTicksCount = w / SLIDER_TICK_SPACING;
-    x = 0;
-    for (uint8_t i = 0; i <= sliderTicksCount; i++) {
-      if (i == 0 || i == sliderTicksCount / 2 || i == sliderTicksCount) {
-        y = 0;
-        l = h;
-      } else {
-        y = PAD_TINY;
-        l = h - PAD_TINY * 2;
-      }
-      for (uint8_t n = y; n < y + l; n += 1)
-        mask->data[n * w + x] = 0xFF;
-      x += SLIDER_TICK_SPACING;
-    }
-  }
-
-  // TRACE("Created Mask %d %d",w,h);
-  tickMasks.emplace_back(mask);
-
-  return mask;
-}
-
 void MainViewSlider::setPos()
 {
-  coord_t x = 0, y = 0;
+  // Never shorter than a dot, so the lowest position stays visible
+  coord_t l = TRACK_W + divRoundClosest((length - TRACK_W) * limit<int>(0, value + RESX, 2 * RESX), 2 * RESX);
   if (isVertical) {
-    y = divRoundClosest((height() - SLIDER_BAR_SIZE) * (-value + RESX),
-                        2 * RESX);
+    lv_obj_set_pos(fill, (SLIDER_BAR_SIZE - TRACK_W) / 2, SLIDER_BAR_SIZE / 2 + length - l);
+    lv_obj_set_height(fill, l);
   } else {
-    x = divRoundClosest((width() - SLIDER_BAR_SIZE) * (value + RESX),
-                        2 * RESX);
+    lv_obj_set_width(fill, l);
   }
-  lv_obj_set_pos(sliderIcon->getLvObj(), x, y);
 }
 
 void MainViewSlider::checkEvents()

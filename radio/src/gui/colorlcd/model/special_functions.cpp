@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "special_functions.h"
 
 #include "filechoice.h"
@@ -426,8 +428,7 @@ void FunctionEditPage::updateSpecialFunctionOneWindow()
           func == FUNC_PLAY_SCRIPT || func == FUNC_RGB_LED
               ? (func == FUNC_PLAY_SCRIPT ? SCRIPTS_FUNCS_PATH
                                           : SCRIPTS_RGB_PATH)
-              : std::string(SOUNDS_PATH, SOUNDS_PATH_LNG_OFS) +
-                    std::string(currentLanguagePack->id, 2),
+              : std::string("/SOUNDS/") + getVoice(),
           (func == FUNC_PLAY_SCRIPT || func == FUNC_RGB_LED) ? SCRIPTS_EXT
                                                              : SOUNDS_EXT,
           sizeof(cfn->play.name),

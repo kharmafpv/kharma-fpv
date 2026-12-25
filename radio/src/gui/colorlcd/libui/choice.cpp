@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "choice.h"
 
 #include "menu.h"
@@ -25,6 +27,9 @@
 static void choice_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
 {
   etx_std_style(obj, LV_PART_MAIN, PAD_TINY);
+  etx_bg_color(obj, COLOR_THEME_SECONDARY2_INDEX, LV_PART_MAIN);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_SECONDARY2_INDEX], LV_PART_MAIN);
+  etx_obj_add_style(obj, styles->border_color[COLOR_THEME_FOCUS_INDEX], LV_PART_MAIN | LV_STATE_FOCUSED);
   lv_obj_set_style_pad_hor(obj, PAD_MEDIUM, LV_PART_MAIN);
 }
 

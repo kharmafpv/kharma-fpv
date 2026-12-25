@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include <lvgl/lvgl.h>
@@ -114,7 +116,8 @@ enum LcdColorIndex {
 // Indexed colors
 //
 extern uint16_t lcdColorTable[];
-extern const uint16_t defaultColors[];
+extern const uint16_t defaultColors[];  // Dark
+extern const uint16_t whiteColors[];
 
 #define COLOR(index)                                              \
   ((uint32_t)                                                     \

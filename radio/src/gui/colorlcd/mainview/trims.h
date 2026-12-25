@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "static.h"
@@ -55,7 +57,7 @@ class MainViewTrim : public Window
   coord_t sx();
   coord_t sy();
 
-  static LAYOUT_VAL_SCALED(TRIM_LINE_WIDTH, 8)
+  static LAYOUT_VAL_SCALED(TRIM_LINE_WIDTH, 4)
 };
 
 class MainViewHorizontalTrim : public MainViewTrim

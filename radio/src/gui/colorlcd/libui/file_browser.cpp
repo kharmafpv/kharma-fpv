@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "file_browser.h"
 #include "lib_file.h"
 #include "fonts.h"
@@ -156,6 +158,12 @@ FileBrowser::FileBrowser(Window* parent, const rect_t& rect, const char* dir) :
 
   setAutoEdit();
 
+  // Rounded rows on the page background
+  lv_obj_set_style_bg_opa(lvobj, LV_OPA_TRANSP, LV_PART_MAIN);
+  lv_obj_set_style_border_width(lvobj, 0, LV_PART_ITEMS);
+  lv_obj_set_style_radius(lvobj, PAD_LARGE, LV_PART_ITEMS);
+  lv_obj_set_style_pad_hor(lvobj, PAD_LARGE + PAD_MEDIUM, LV_PART_ITEMS);
+
   setLongPressHandler([=]() {
     int row = getSelected();
     bool is_dir = lv_table_has_cell_ctrl(lvobj, row, 0, CELL_CTRL_DIR);
@@ -215,6 +223,12 @@ void FileBrowser::onDrawBegin(uint16_t row, uint16_t col, lv_obj_draw_part_dsc_t
 {
   lv_coord_t cell_left = lv_obj_get_style_pad_left(lvobj, LV_PART_ITEMS);
   dsc->label_dsc->ofs_x = getFontHeight(FONT(STD)) + cell_left;
+
+  // Space between the rows
+  dsc->draw_area->x1 += PAD_MEDIUM;
+  dsc->draw_area->x2 -= PAD_MEDIUM;
+  dsc->draw_area->y1 += PAD_TINY;
+  dsc->draw_area->y2 -= PAD_TINY;
 }
 
 void FileBrowser::onDrawEnd(uint16_t row, uint16_t col, lv_obj_draw_part_dsc_t* dsc)

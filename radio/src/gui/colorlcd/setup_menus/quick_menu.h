@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "window.h"
@@ -93,10 +95,10 @@ class QuickMenu : public NavWindow
   static LAYOUT_ORIENTATION(QM_MAIN_ROWS, 2, 4)
   static constexpr int QM_MAIN_W = GRP_W(QM_MAIN_COLS);
   static constexpr int QM_MAIN_H = GRP_H(QM_MAIN_ROWS);
-  static constexpr coord_t QM_W = QM_MAIN_W + PAD_LARGE * 2;
-  static constexpr coord_t QM_H = QM_MAIN_H + EdgeTxStyles::UI_ELEMENT_HEIGHT + PAD_MEDIUM * 2;
+  static constexpr coord_t QM_W = QM_MAIN_W + PAD_LARGE * 4;
+  static constexpr coord_t QM_MAIN_Y = EdgeTxStyles::MENU_HEADER_HEIGHT + PAD_LARGE * 2;
+  static constexpr coord_t QM_H = QM_MAIN_Y + QM_MAIN_H + PAD_LARGE;
   static constexpr coord_t QM_MAIN_X = (QM_W - QM_MAIN_W) / 2;
-  static constexpr coord_t QM_MAIN_Y = EdgeTxStyles::UI_ELEMENT_HEIGHT + PAD_OUTLINE;
   static constexpr int FIRST_SEARCH_IDX = 0;
 #else
   static LAYOUT_ORIENTATION(QM_MAIN_COLS, 6, 1)

@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "quick_menu.h"
 
 #include "model_select.h"
@@ -229,15 +231,15 @@ QuickMenu::QuickMenu() :
 
   Window* w = new Window(this, {QM_X, QM_Y, QM_W, QM_H});
 
-  etx_obj_add_style(w->getLvObj(), styles->bg_opacity_90, LV_PART_MAIN);
-  etx_bg_color(w->getLvObj(), COLOR_THEME_QM_BG_INDEX);
+  // Dim the screen behind the menu
+  lv_obj_set_style_bg_color(lvobj, lv_color_black(), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(lvobj, LV_OPA_60, LV_PART_MAIN);
 
-  auto sep = lv_obj_create(w->getLvObj());
-  etx_solid_bg(sep, COLOR_THEME_QM_FG_INDEX);
-  lv_obj_set_size(sep, QM_W, PAD_THREE);
+  etx_solid_bg(w->getLvObj(), COLOR_THEME_QM_BG_INDEX);
+  lv_obj_set_style_radius(w->getLvObj(), CARD_RADIUS, LV_PART_MAIN);
 
   auto mask = getBuiltinIcon(ICON_TOP_LOGO);
-  new StaticIcon(w, (QM_W - mask->width) / 2, 0, ICON_TOP_LOGO, COLOR_THEME_QM_FG_INDEX);
+  new StaticIcon(w, (QM_W - mask->width) / 2, PAD_LARGE, ICON_TOP_LOGO, COLOR_THEME_QM_FG_INDEX);
 
   new ButtonBase(
     w, {0, 0, QM_W, EdgeTxStyles::UI_ELEMENT_HEIGHT},

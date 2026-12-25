@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "model_curves.h"
 
 #include "curveedit.h"
@@ -43,18 +45,18 @@ class CurveButton : public Button
     }
     title = new StaticText(this, {PAD_SMALL, -1, width() - PAD_MEDIUM * 2, EdgeTxStyles::STD_FONT_HEIGHT}, buf, 
                            COLOR_THEME_SECONDARY1_INDEX, CENTERED | FONT(BOLD));
-    etx_txt_color(title->getLvObj(), COLOR_THEME_PRIMARY2_INDEX,
+    etx_txt_color(title->getLvObj(), COLOR_THEME_SECONDARY3_INDEX,
                   LV_PART_MAIN | LV_STATE_USER_1);
-    etx_solid_bg(title->getLvObj(), COLOR_THEME_SECONDARY2_INDEX);
+    etx_solid_bg(title->getLvObj(), COLOR_THEME_PRIMARY2_INDEX);
     etx_solid_bg(title->getLvObj(), COLOR_THEME_FOCUS_INDEX,
                  LV_PART_MAIN | LV_STATE_USER_1);
 
     hdrLeft = new StaticIcon(this, 0, 0, ICON_ROUND_TITLE_LEFT,
-                             COLOR_THEME_SECONDARY2_INDEX);
+                             COLOR_THEME_PRIMARY2_INDEX);
     auto mask = getBuiltinIcon(ICON_ROUND_TITLE_RIGHT);
     hdrRight = new StaticIcon(this, width() - mask->width - PAD_BORDER * 2, 0,
                               ICON_ROUND_TITLE_RIGHT,
-                              COLOR_THEME_SECONDARY2_INDEX);
+                              COLOR_THEME_PRIMARY2_INDEX);
 
     // Preview
     preview = new CurveRenderer(
@@ -92,8 +94,8 @@ class CurveButton : public Button
       hdrRight->setColor(COLOR_THEME_FOCUS_INDEX);
     } else {
       lv_obj_clear_state(title->getLvObj(), LV_STATE_USER_1);
-      hdrLeft->setColor(COLOR_THEME_SECONDARY2_INDEX);
-      hdrRight->setColor(COLOR_THEME_SECONDARY2_INDEX);
+      hdrLeft->setColor(COLOR_THEME_PRIMARY2_INDEX);
+      hdrRight->setColor(COLOR_THEME_PRIMARY2_INDEX);
     }
   }
 };

@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "dialog.h"
 
 #include "edgetx.h"
@@ -32,7 +34,7 @@ class BaseDialogForm : public Window
   BaseDialogForm(Window* parent, lv_coord_t width, bool flexLayout) : Window(parent, rect_t{})
   {
     etx_scrollbar(lvobj);
-    padAll(PAD_TINY);
+    padAll(PAD_LARGE);
     if (flexLayout)
       setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_ZERO, width, LV_SIZE_CONTENT);
   }
@@ -50,12 +52,15 @@ BaseDialog::BaseDialog(const char* title,
   content->setWindowFlag(OPAQUE);
   content->padAll(PAD_ZERO);
   content->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_ZERO, width, LV_SIZE_CONTENT);
-  etx_solid_bg(content->getLvObj());
+  etx_solid_bg(content->getLvObj(), COLOR_THEME_PRIMARY2_INDEX);
+  etx_obj_add_style(content->getLvObj(), styles->border_thin, LV_PART_MAIN);
+  etx_border_color(content->getLvObj(), COLOR_THEME_SECONDARY2_INDEX);
+  lv_obj_set_style_radius(content->getLvObj(), CARD_RADIUS, LV_PART_MAIN);
+  lv_obj_set_style_clip_corner(content->getLvObj(), true, LV_PART_MAIN);
   lv_obj_center(content->getLvObj());
 
-  header = new StaticText(content, {0, 0, LV_PCT(100), 0}, title ? title : "", COLOR_THEME_PRIMARY2_INDEX);
-  etx_solid_bg(header->getLvObj(), COLOR_THEME_SECONDARY1_INDEX);
-  header->padAll(PAD_SMALL);
+  header = new StaticText(content, {0, 0, LV_PCT(100), 0}, title ? title : "", COLOR_THEME_PRIMARY1_INDEX, FONT(BOLD) | CENTERED);
+  header->padAll(PAD_LARGE);
   header->show(title != nullptr);
 
   form = new BaseDialogForm(content, width, flexLayout);
@@ -146,20 +151,27 @@ ConfirmDialog::ConfirmDialog(const char* title,
 
   auto box = new Window(form, rect_t{});
   box->padAll(PAD_TINY);
-  box->setFlexLayout(LV_FLEX_FLOW_ROW, 40, LV_PCT(100), LV_SIZE_CONTENT);
+  box->padTop(PAD_LARGE * 2);
+  box->setFlexLayout(LV_FLEX_FLOW_ROW, PAD_LARGE, LV_PCT(100), LV_SIZE_CONTENT);
   lv_obj_set_flex_align(box->getLvObj(), LV_FLEX_ALIGN_CENTER,
                         LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_SPACE_BETWEEN);
 
-  new TextButton(box, rect_t{0, 0, 96, 0}, STR_NO, [=]() -> int8_t {
+  auto no = new TextButton(box, rect_t{0, 0, LV_PCT(48), 0}, STR_NO, [=]() -> int8_t {
     onCancel();
     return 0;
   });
 
-  new TextButton(box, rect_t{0, 0, 96, 0}, STR_YES, [=]() -> int8_t {
+  auto yes = new TextButton(box, rect_t{0, 0, LV_PCT(48), 0}, STR_YES, [=]() -> int8_t {
     this->deleteLater();
     this->confirmHandler();
     return 0;
   });
+
+  // The buttons must stand out from the dialog. Deleting a model is red.
+  bool del = title && !strcmp(title, STR_DELETE_MODEL);
+  etx_bg_color(no->getLvObj(), COLOR_THEME_SECONDARY2_INDEX);
+  etx_bg_color(yes->getLvObj(), del ? COLOR_THEME_WARNING_INDEX : COLOR_THEME_SECONDARY2_INDEX);
+  if (del) etx_txt_color(yes->getLvObj(), COLOR_WHITE_INDEX);
 }
 
 void ConfirmDialog::onCancel()
@@ -184,11 +196,13 @@ LabelDialog::LabelDialog(const char *label, int length, const char* title,
   form->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_ZERO, LCD_W * 0.8,
                       LV_SIZE_CONTENT);
   etx_solid_bg(form->getLvObj());
+  etx_obj_add_style(form->getLvObj(), styles->border_thin, LV_PART_MAIN);
+  etx_border_color(form->getLvObj(), COLOR_THEME_SECONDARY2_INDEX);
+  etx_obj_add_style(form->getLvObj(), styles->rounded, LV_PART_MAIN);
   lv_obj_center(form->getLvObj());
 
   auto hdr = new StaticText(form, {0, 0, LV_PCT(100), 0}, title,
-                            COLOR_THEME_PRIMARY2_INDEX);
-  etx_solid_bg(hdr->getLvObj(), COLOR_THEME_SECONDARY1_INDEX);
+                            COLOR_THEME_PRIMARY1_INDEX);
   hdr->padAll(PAD_MEDIUM);
 
   auto box = new Window(form, rect_t{});

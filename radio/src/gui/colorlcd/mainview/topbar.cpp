@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "topbar.h"
 
 #include "layer.h"
@@ -133,7 +135,7 @@ TopBar::TopBar(Window * parent) :
   WidgetsContainer(parent, {0, 0, LCD_W, EdgeTxStyles::MENU_HEADER_HEIGHT}, MAX_TOPBAR_ZONES)
 {
   setWindowFlag(NO_FOCUS);
-  etx_solid_bg(lvobj, COLOR_THEME_SECONDARY1_INDEX);
+  etx_solid_bg(lvobj, COLOR_THEME_SECONDARY3_INDEX);
 
   headerIcon = new HeaderIcon(parent, ICON_EDGETX, [=]() { ViewMain::instance()->openMenu(); });
 }

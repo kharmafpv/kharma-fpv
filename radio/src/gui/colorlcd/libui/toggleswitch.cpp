@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "toggleswitch.h"
 
 #include "etx_lv_theme.h"
@@ -36,14 +38,21 @@ static void switch_constructor(const lv_obj_class_t* class_p, lv_obj_t* obj)
   etx_std_style(obj, LV_PART_MAIN, PAD_ZERO);
   etx_obj_add_style(obj, styles->circle, LV_PART_MAIN);
   etx_obj_add_style(obj, anim_fast, LV_PART_MAIN);
+  etx_bg_color(obj, COLOR_THEME_SECONDARY2_INDEX, LV_PART_MAIN);
+  etx_border_color(obj, COLOR_THEME_SECONDARY2_INDEX, LV_PART_MAIN);
 
   etx_std_style(obj, LV_PART_INDICATOR, PAD_ZERO);
   etx_obj_add_style(obj, styles->circle, LV_PART_INDICATOR);
+  etx_bg_color(obj, COLOR_THEME_SECONDARY2_INDEX, LV_PART_INDICATOR);
+  etx_border_color(obj, COLOR_THEME_SECONDARY2_INDEX, LV_PART_INDICATOR);
+  etx_bg_color(obj, COLOR_THEME_FOCUS_INDEX, LV_PART_INDICATOR | LV_STATE_CHECKED);
+  etx_border_color(obj, COLOR_THEME_FOCUS_INDEX, LV_PART_INDICATOR | LV_STATE_CHECKED);
 
   etx_obj_add_style(obj, styles->bg_opacity_cover, LV_PART_KNOB);
   etx_obj_add_style(obj, styles->circle, LV_PART_KNOB);
   etx_obj_add_style(obj, switch_knob, LV_PART_KNOB);
-  etx_bg_color(obj, COLOR_THEME_SECONDARY1_INDEX, LV_PART_KNOB);
+  etx_bg_color(obj, COLOR_WHITE_INDEX, LV_PART_KNOB);
+  etx_bg_color(obj, COLOR_THEME_SECONDARY3_INDEX, LV_PART_KNOB | LV_STATE_CHECKED);
 
   etx_obj_add_style(obj, styles->disabled, LV_PART_KNOB | LV_STATE_DISABLED);
 }

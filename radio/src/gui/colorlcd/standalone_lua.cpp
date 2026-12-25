@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "standalone_lua.h"
 
 #include "view_main.h"
@@ -142,8 +144,8 @@ StandaloneLuaWindow::StandaloneLuaWindow(bool useLvgl, int initFn, int runFn) :
     lv_obj_t* lbl = etx_label_create(lvobj, FONT_XL_INDEX);
     lv_obj_set_pos(lbl, 0, 0);
     lv_obj_set_size(lbl, LCD_W, LCD_H);
-    etx_solid_bg(lbl, COLOR_THEME_PRIMARY1_INDEX);
-    etx_txt_color(lbl, COLOR_THEME_PRIMARY2_INDEX);
+    etx_solid_bg(lbl, COLOR_THEME_SECONDARY3_INDEX);
+    etx_txt_color(lbl, COLOR_THEME_PRIMARY1_INDEX);
     lv_obj_set_style_text_align(lbl, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_set_style_pad_top(lbl, (LCD_H - EdgeTxStyles::STD_FONT_HEIGHT) / 2, LV_PART_MAIN);
     lv_label_set_text(lbl, STR_LOADING);
@@ -332,10 +334,10 @@ void StandaloneLuaWindow::popupPaint(BitmapBuffer* dc, coord_t x, coord_t y, coo
   // title bar
   dc->drawText(x + PAD_SMALL,
                y + (POPUP_HEADER_HEIGHT - getFontHeight(FONT(STD))) / 2, text,
-               COLOR_THEME_PRIMARY2);
+               COLOR_THEME_SECONDARY3);
 
   dc->drawSolidFilledRect(x, y + POPUP_HEADER_HEIGHT, w,
-                          h - POPUP_HEADER_HEIGHT, COLOR_THEME_SECONDARY3);
+                          h - POPUP_HEADER_HEIGHT, COLOR_THEME_PRIMARY2);
 
   dc->drawText(x + PAD_SMALL, y + POPUP_HEADER_HEIGHT + EdgeTxStyles::STD_FONT_HEIGHT, info,
                COLOR_THEME_SECONDARY1);
@@ -348,7 +350,7 @@ bool StandaloneLuaWindow::displayPopup(event_t event, uint8_t type,
   if (useLvgl) return true;
 
   // transparent background
-  lcdBuffer->drawFilledRect(0, 0, LCD_W, LCD_H, SOLID, COLOR_THEME_PRIMARY1,
+  lcdBuffer->drawFilledRect(0, 0, LCD_W, LCD_H, SOLID, COLOR_THEME_SECONDARY3,
                             OPACITY(5));
 
   popupPaint(lcdBuffer, POPUP_X, POPUP_Y, LCD_W - POPUP_X * 2, LCD_H - POPUP_Y * 2, text, info);
@@ -394,8 +396,8 @@ void StandaloneLuaWindow::showError(bool firstCall, const char* title, const cha
     errorTitle = etx_label_create(errorModal, FONT_L_INDEX);
     lv_obj_set_pos(errorTitle, ERR_TTL_X, ERR_TTL_Y);
     lv_obj_set_size(errorTitle, LCD_W - ERR_TTL_X * 2, EdgeTxStyles::UI_ELEMENT_HEIGHT);
-    etx_txt_color(errorTitle, COLOR_THEME_PRIMARY2_INDEX);
-    etx_solid_bg(errorTitle, COLOR_THEME_SECONDARY1_INDEX);
+    etx_txt_color(errorTitle, COLOR_THEME_PRIMARY1_INDEX);
+    etx_solid_bg(errorTitle, COLOR_THEME_SECONDARY3_INDEX);
     etx_obj_add_style(errorTitle, styles->text_align_center, LV_PART_MAIN);
     errorMsg = etx_label_create(errorModal);
     lv_obj_set_pos(errorMsg, ERR_TTL_X, ERR_MSG_Y);

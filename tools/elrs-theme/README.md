@@ -1,0 +1,38 @@
+# ExpressLRS settings script theme
+
+Applies the KHARMA FPV look to the ExpressLRS settings script (`elrsV3.lua`). Only the drawing and touch code
+changes. The tool stops if a function that talks to the module would change.
+
+Touch works on the row you tap (the original script runs the selected row wherever you tap):
+
+- Tap a value, then `<` and `>` to change it and `Save` to send it. A tap on another row leaves without saving.
+- Commands such as Bind need two taps, so they do not start by accident.
+- Drag up or down to scroll, swipe left to go back. The button at the top left goes back, or closes the script in the first list.
+- The wheel and the buttons work as before.
+
+```
+python3 elrs_theme.py <original elrsV3.lua> <output file>
+```
+
+Copy the output to `/SCRIPTS/TOOLS/elrsV3.lua` on the SD card and delete `elrsV3.luac` next to it.
+Updating the script from ExpressLRS brings the original look back; run the tool again if the new version is
+supported.
+
+## Supported versions
+
+| Script version | File | Notes |
+|---|---|---|
+| Lua r16 | `versions/r16.py` | Unmodified script only, checked by SHA-256 |
+
+## Add a version
+
+1. Copy the newest file in `versions/` to `versions/rNN.py` and set `SHA256` to the hash of the original script
+   (LF line ends).
+2. Run the tool. It stops at each part of the script that no longer matches; update that part.
+3. Compare the commands sent to the module with the original script for the same key presses: change a value,
+   run a command, confirm and cancel.
+4. Test on the radio and add the version to the table here and in the main [README](../../README.md).
+
+The shared drawing functions are in `ui.lua`. A change there affects every version, so test all of them.
+
+The ExpressLRS script is licensed under GPLv2, and so are the output and this tool.

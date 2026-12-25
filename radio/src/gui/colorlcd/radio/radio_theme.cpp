@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "radio_theme.h"
 
 #include "file_carosell.h"
@@ -28,6 +30,7 @@
 #include "page.h"
 #include "preview_window.h"
 #include "etx_lv_theme.h"
+#include "fullscreen_dialog.h"
 
 class ThemeColorPreview : public Window
 {
@@ -592,11 +595,16 @@ void ThemeSetupPage::setupListbox(Window *window, rect_t r,
   listBox->setAutoEdit();
   listBox->setSelected(currentTheme);
   listBox->setActiveItem(tp->getThemeIndex());
-  listBox->setLongPressHandler([=]() {
+  // Built in themes only - pressing one activates it
+  auto activate = [=]() {
     setSelected(tp);
-    displayThemeMenu(window, tp);
-  });
-  listBox->setPressHandler([=]() { setSelected(tp); });
+    auto idx = listBox->getSelected();
+    tp->applyTheme(idx);
+    tp->setDefaultTheme(idx);
+    listBox->setActiveItem(idx);
+  };
+  listBox->setLongPressHandler(activate);
+  listBox->setPressHandler(activate);
 }
 
 void ThemeSetupPage::build(Window *window)
@@ -653,6 +661,29 @@ void ThemeSetupPage::build(Window *window)
   rw->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_ZERO, r.w);
 
   r.h -= 2 * EdgeTxStyles::STD_FONT_HEIGHT;
+
+#if LCD_W == 800 && LCD_H == 480
+  // Alert screen design: press to select and see it
+  constexpr coord_t WARN_H = EdgeTxStyles::UI_ELEMENT_HEIGHT;
+  new StaticText(rw, {0, 0, r.w, EdgeTxStyles::STD_FONT_HEIGHT}, "Warning screen");
+  auto row = new Window(rw, {0, 0, r.w, WARN_H + PAD_MEDIUM * 2});
+  auto current = loadWarningStyle();
+  static TextButton* buttons[2];
+  for (int i = 0; i < 2; i++) {
+    coord_t w = (r.w - PAD_MEDIUM * 3) / 2;
+    buttons[i] = new TextButton(
+        row, {PAD_MEDIUM + i * (w + PAD_MEDIUM), PAD_MEDIUM, w, WARN_H},
+        i ? "Type B" : "Type A", [=]() -> uint8_t {
+          saveWarningStyle(WarningStyle(i));
+          buttons[1 - i]->check(false);
+          new FullScreenDialog(WARNING_TYPE_ALERT, "PREVIEW", i ? "Type B" : "Type A",
+                               STR_PRESS_ANY_KEY_TO_SKIP);
+          return 1;
+        });
+    buttons[i]->check(i == current);
+  }
+  r.h -= EdgeTxStyles::STD_FONT_HEIGHT + WARN_H + PAD_MEDIUM * 2;
+#endif
 
   // setup FileCarosell()
   auto fileNames = theme != nullptr ? theme->getThemeImageFileNames()

@@ -19,13 +19,12 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "dataconstants.h"
 #include "window.h"
-#include <vector>
-
-class MaskBitmap;
 
 class SliderIcon : public Window
 {
@@ -33,8 +32,7 @@ class SliderIcon : public Window
   SliderIcon(Window* parent);
 
  protected:
-  lv_obj_t* mask = nullptr;
-  lv_obj_t* shadow = nullptr;
+  lv_obj_t* knob = nullptr;
 };
 
 class MainViewSlider : public Window
@@ -50,25 +48,21 @@ class MainViewSlider : public Window
 #endif
   static LAYOUT_VAL_SCALED_ODD(SLIDER_ICON_SIZE, 15)
   static constexpr coord_t SLIDER_BAR_SIZE = SLIDER_ICON_SIZE + 2;
-  static LAYOUT_VAL_SCALED(SLIDER_TICK_SPACING, 4)
   static constexpr coord_t HORIZONTAL_SLIDERS_WIDTH = SLIDER_SIZE + SLIDER_BAR_SIZE;
   static constexpr coord_t VERTICAL_SLIDERS_HEIGHT = SLIDER_SIZE + SLIDER_BAR_SIZE;
-  static constexpr coord_t MASK_SHORT_DIM = SLIDER_ICON_SIZE - PAD_TINY;
-  static constexpr coord_t MASK_LONG_DIM = SLIDER_SIZE + 1;
+  static LAYOUT_VAL_SCALED_ODD(TRACK_W, 9)
 
  protected:
   uint8_t potIdx;
   int16_t value = 0;
   bool isVertical;
-  lv_obj_t* maskCanvas = nullptr;
-  SliderIcon* sliderIcon = nullptr;
-  static std::vector<MaskBitmap*> tickMasks;
+  coord_t length;
+  lv_obj_t* track = nullptr;
+  lv_obj_t* fill = nullptr;
 
   void setPos();
 
   void checkEvents() override;
-
-  MaskBitmap* getTicksMask();
 };
 
 class MainViewHorizontalSlider : public MainViewSlider

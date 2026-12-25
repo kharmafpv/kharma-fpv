@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "page.h"
 
 #include "theme_manager.h"
@@ -33,14 +35,14 @@ PageHeader::PageHeader(Window* parent, EdgeTxIcon icon) :
 {
   setWindowFlag(NO_FOCUS | OPAQUE);
 
-  etx_solid_bg(lvobj, COLOR_THEME_SECONDARY1_INDEX);
+  etx_solid_bg(lvobj, COLOR_THEME_SECONDARY3_INDEX);
 
   new HeaderIcon(this, icon);
 
   title = new StaticText(this,
                          {PAGE_TITLE_LEFT, PAGE_TITLE_TOP,
                           LCD_W - PAGE_TITLE_LEFT, EdgeTxStyles::STD_FONT_HEIGHT},
-                         "", COLOR_THEME_PRIMARY2_INDEX);
+                         "", COLOR_THEME_PRIMARY1_INDEX);
 }
 
 PageHeader::PageHeader(Window* parent, const char* iconFile) :
@@ -48,14 +50,14 @@ PageHeader::PageHeader(Window* parent, const char* iconFile) :
 {
   setWindowFlag(NO_FOCUS | OPAQUE);
 
-  etx_solid_bg(lvobj, COLOR_THEME_SECONDARY1_INDEX);
+  etx_solid_bg(lvobj, COLOR_THEME_SECONDARY3_INDEX);
 
   new HeaderIcon(this, iconFile);
 
   title = new StaticText(this,
                          {PAGE_TITLE_LEFT, PAGE_TITLE_TOP,
                           LCD_W - PAGE_TITLE_LEFT, EdgeTxStyles::STD_FONT_HEIGHT},
-                         "", COLOR_THEME_PRIMARY2_INDEX);
+                         "", COLOR_THEME_PRIMARY1_INDEX);
 }
 
 StaticText* PageHeader::setTitle2(std::string txt)
@@ -64,7 +66,7 @@ StaticText* PageHeader::setTitle2(std::string txt)
     title2 = new StaticText(this,
                             {PAGE_TITLE_LEFT, PAGE_TITLE_TOP + EdgeTxStyles::STD_FONT_HEIGHT,
                              LCD_W - PAGE_TITLE_LEFT, EdgeTxStyles::STD_FONT_HEIGHT},
-                            "", COLOR_THEME_PRIMARY2_INDEX);
+                            "", COLOR_THEME_PRIMARY1_INDEX);
   }
   title2->setText(std::move(txt));
   return title2;

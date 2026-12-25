@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "hal/usb_driver.h"
 #include "edgetx.h"
 #include "theme_manager.h"
@@ -35,6 +37,7 @@ class TopBarWidget : public Widget
   }
 };
 
+// Radio status in one row, right aligned next to the date and time
 class RadioInfoWidget : public TopBarWidget
 {
  public:
@@ -42,72 +45,63 @@ class RadioInfoWidget : public TopBarWidget
                   int screenNum, int zoneNum) :
       TopBarWidget(factory, parent, rect, screenNum, zoneNum)
   {
-    // Logs
-    logsIcon = new StaticIcon(this, W_LOG_X, PAD_THREE, ICON_DOT,
-                              COLOR_THEME_PRIMARY2_INDEX);
-    logsIcon->hide();
-
-    usbIcon =
-        new StaticIcon(this, W_USB_X, W_USB_Y, ICON_TOPMENU_USB,
-                       COLOR_THEME_PRIMARY2_INDEX);
-    usbIcon->hide();
+    logsIcon = new StaticIcon(this, 0, 0, ICON_DOT, COLOR_THEME_WARNING_INDEX);
+    usbIcon = new StaticIcon(this, 0, 0, ICON_TOPMENU_USB,
+                             COLOR_THEME_PRIMARY1_INDEX);
 
 #if defined(AUDIO)
-    audioScale = new StaticIcon(this, W_AUDIO_SCALE_X, PAD_TINY,
-                                ICON_TOPMENU_VOLUME_SCALE,
-                                COLOR_THEME_PRIMARY3_INDEX);
-
     for (int i = 0; i < 5; i += 1) {
-      audioVol[i] = new StaticIcon(
-          this, W_AUDIO_X, PAD_TINY,
-         (EdgeTxIcon)(ICON_TOPMENU_VOLUME_0 + i),
-          COLOR_THEME_PRIMARY2_INDEX);
-      audioVol[i]->hide();
+      audioVol[i] = new StaticIcon(this, 0, 0,
+                                   (EdgeTxIcon)(ICON_TOPMENU_VOLUME_0 + i),
+                                   COLOR_THEME_PRIMARY1_INDEX);
+      audioVol[i]->show(i == 0);
     }
-    audioVol[0]->show();
-#endif
-
-    batteryIcon = new StaticIcon(this, W_AUDIO_X, W_BATT_Y,
-                                 ICON_TOPMENU_TXBATT,
-                                 COLOR_THEME_PRIMARY2_INDEX);
-#if defined(USB_CHARGER)
-    batteryChargeIcon = new StaticIcon(
-        this, W_BATT_CHG_X, W_BATT_CHG_Y,
-        ICON_TOPMENU_TXBATT_CHARGE, COLOR_THEME_PRIMARY2_INDEX);
-    batteryChargeIcon->hide();
 #endif
 
 #if defined(EXTERNAL_ANTENNA)
-    extAntenna = new StaticIcon(this, W_RSSI_X - PAD_SMALL, 1,
-                                ICON_TOPMENU_ANTENNA,
-                                COLOR_THEME_PRIMARY2_INDEX);
-    extAntenna->hide();
+    extAntenna = new StaticIcon(this, 0, 0, ICON_TOPMENU_ANTENNA,
+                                COLOR_THEME_PRIMARY1_INDEX);
 #endif
 
-    batteryFill = lv_obj_create(lvobj);
-    lv_obj_set_pos(batteryFill, W_AUDIO_X + 1, W_BATT_Y + 1);
-    lv_obj_set_size(batteryFill, W_BATT_FILL_W, W_BATT_FILL_H);
-    lv_obj_set_style_bg_opa(batteryFill, LV_OPA_COVER, LV_PART_MAIN);
-    update();
+    // GPS satellites, from telemetry
+    gpsIcon = new StaticIcon(this, 0, 0, ICON_TOPMENU_GPS,
+                             COLOR_THEME_PRIMARY3_INDEX);
+    gpsSats = etx_label_create(lvobj);
+    lv_label_set_long_mode(gpsSats, LV_LABEL_LONG_CLIP);
+    lv_obj_set_size(gpsSats, W_SATS, EdgeTxStyles::STD_FONT_HEIGHT);
+    etx_txt_color(gpsSats, COLOR_THEME_PRIMARY3_INDEX);
+    etx_txt_color(gpsSats, COLOR_THEME_PRIMARY1_INDEX, LV_STATE_USER_1);
+    lv_label_set_text(gpsSats, "-");
 
-    // RSSI bars
-    LAYOUT_VAL_SCALED(RSSI_BH, 31)
-    const uint8_t rssiBarsHeight[] = {
-      (RSSI_BH * 5 + 15) / 31,
-      (RSSI_BH * 10 + 15) / 31,
-      (RSSI_BH * 15 + 15) / 31,
-      (RSSI_BH * 21 + 15) / 31,
-      RSSI_BH};
-    for (unsigned int i = 0; i < DIM(rssiBarsHeight); i++) {
-      uint8_t height = rssiBarsHeight[i];
+    // Signal strength
+    for (int i = 0; i < RSSI_BARS; i += 1) {
       rssiBars[i] = lv_obj_create(lvobj);
-      lv_obj_set_pos(rssiBars[i], W_RSSI_X + i * W_RSSI_BAR_SZ,
-                     W_RSSI_BAR_H - height);
-      lv_obj_set_size(rssiBars[i], W_RSSI_BAR_W, height);
+      lv_obj_set_size(rssiBars[i], W_RSSI_BAR, H_ROW * (i + 2) / (RSSI_BARS + 1));
+      lv_obj_set_style_radius(rssiBars[i], 2, LV_PART_MAIN);
       etx_solid_bg(rssiBars[i], COLOR_THEME_PRIMARY3_INDEX);
-      etx_bg_color(rssiBars[i], COLOR_THEME_PRIMARY2_INDEX, LV_STATE_USER_1);
+      etx_bg_color(rssiBars[i], COLOR_THEME_PRIMARY1_INDEX, LV_STATE_USER_1);
     }
 
+    // Battery
+#if defined(USB_CHARGER)
+    batteryChargeIcon = new StaticIcon(this, 0, 0, ICON_TOPMENU_TXBATT_CHARGE,
+                                       COLOR_THEME_PRIMARY1_INDEX);
+#endif
+    battery = lv_obj_create(lvobj);
+    lv_obj_set_size(battery, W_BATT_FILL + BATT_EDGE * 2, H_BATT);
+    etx_obj_add_style(battery, styles->border, LV_PART_MAIN);
+    etx_border_color(battery, COLOR_THEME_PRIMARY1_INDEX);
+    lv_obj_set_style_radius(battery, 6, LV_PART_MAIN);
+    batteryTip = lv_obj_create(lvobj);
+    lv_obj_set_size(batteryTip, W_BATT_TIP, H_BATT / 2 - 2);
+    lv_obj_set_style_radius(batteryTip, 1, LV_PART_MAIN);
+    etx_solid_bg(batteryTip, COLOR_THEME_PRIMARY1_INDEX);
+    batteryFill = lv_obj_create(lvobj);
+    lv_obj_set_size(batteryFill, 0, H_BATT - BATT_EDGE * 2);
+    lv_obj_set_style_radius(batteryFill, 2, LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(batteryFill, LV_OPA_COVER, LV_PART_MAIN);
+
+    update();
     checkEvents();
   }
 
@@ -119,20 +113,22 @@ class RadioInfoWidget : public TopBarWidget
     etx_bg_color_from_flags(batteryFill, widgetData->options[2].value.unsignedValue, LV_PART_MAIN);
     etx_bg_color_from_flags(batteryFill, widgetData->options[1].value.unsignedValue, LV_STATE_USER_1);
     etx_bg_color_from_flags(batteryFill, widgetData->options[0].value.unsignedValue, LV_STATE_USER_2);
+
+    layout();
   }
 
   void checkEvents() override
   {
     TopBarWidget::checkEvents();
 
-    usbIcon->show(usbPlugged());
-    if (getSelectedUsbMode() == USB_UNSELECTED_MODE)
-      usbIcon->setColor(COLOR_THEME_PRIMARY3_INDEX);
-    else
-      usbIcon->setColor(COLOR_THEME_PRIMARY2_INDEX);
+    uint8_t show = 0;
 
-    logsIcon->show(!usbPlugged() && isFunctionActive(FUNCTION_LOGS) &&
-                   BLINK_ON_PHASE);
+    if (usbPlugged()) show |= SHOW_USB;
+    usbIcon->setColor((getSelectedUsbMode() == USB_UNSELECTED_MODE)
+                          ? COLOR_THEME_PRIMARY3_INDEX
+                          : COLOR_THEME_PRIMARY1_INDEX);
+
+    if (!usbPlugged() && isFunctionActive(FUNCTION_LOGS)) show |= SHOW_LOGS;
 
 #if defined(AUDIO)
     /* Audio volume */
@@ -146,42 +142,66 @@ class RadioInfoWidget : public TopBarWidget
     else if (requiredSpeakerVolume < 19)
       vol = 3;
     if (vol != lastVol) {
-      audioVol[vol]->show();
       audioVol[lastVol]->hide();
+      audioVol[vol]->show();
       lastVol = vol;
     }
 #endif
 
 #if defined(USB_CHARGER)
-    batteryChargeIcon->show(usbChargerLed());
+    if (usbChargerLed()) show |= SHOW_CHARGE;
 #endif
 
 #if defined(EXTERNAL_ANTENNA)
-    extAntenna->show(isExternalAntennaEnabled());
+    if (isExternalAntennaEnabled()) show |= SHOW_ANTENNA;
 #endif
 
+    // GPS satellites
+    int sensor = findSatsSensor();
+    int sats = -1;
+    if (sensor >= 0) {
+      show |= SHOW_GPS;
+      TelemetryItem& item = telemetryItems[sensor];
+      if (item.isAvailable() && !item.isOld()) sats = item.value;
+    }
+    if (sats != lastSats) {
+      lastSats = sats;
+      if (sats >= 0) {
+        lv_label_set_text_fmt(gpsSats, "%d", sats);
+        lv_obj_add_state(gpsSats, LV_STATE_USER_1);
+      } else {
+        lv_label_set_text(gpsSats, "-");
+        lv_obj_clear_state(gpsSats, LV_STATE_USER_1);
+      }
+      gpsIcon->setColor(sats >= 0 ? COLOR_THEME_PRIMARY1_INDEX
+                                  : COLOR_THEME_PRIMARY3_INDEX);
+    }
+
+    if (show != shown) {
+      shown = show;
+      layout();
+    }
+
+    logsIcon->show((show & SHOW_LOGS) && BLINK_ON_PHASE);
+
     // Battery level
-    uint8_t bars = GET_TXBATT_BARS(W_BATT_FILL_W);
+    uint8_t bars = GET_TXBATT_BARS(W_BATT_FILL);
     if (bars != lastBatt) {
       lastBatt = bars;
-      lv_obj_set_size(batteryFill, bars, W_BATT_FILL_H);
-      if (bars >= W_BATT_FILL_GRN) {
-        lv_obj_clear_state(batteryFill, LV_STATE_USER_1 | LV_STATE_USER_2);
-      } else if (bars >= W_BATT_FILL_ORA) {
-        lv_obj_add_state(batteryFill, LV_STATE_USER_1);
-        lv_obj_clear_state(batteryFill, LV_STATE_USER_2);
-      } else {
-        lv_obj_clear_state(batteryFill, LV_STATE_USER_1);
+      lv_obj_set_width(batteryFill, bars);
+      lv_obj_clear_state(batteryFill, LV_STATE_USER_1 | LV_STATE_USER_2);
+      if (bars < W_BATT_FILL / 4)
         lv_obj_add_state(batteryFill, LV_STATE_USER_2);
-      }
+      else if (bars < W_BATT_FILL * 3 / 5)
+        lv_obj_add_state(batteryFill, LV_STATE_USER_1);
     }
 
     // RSSI
-    const uint8_t rssiBarsValue[] = {30, 40, 50, 60, 80};
+    const uint8_t rssiBarsValue[RSSI_BARS] = {30, 40, 50, 60, 80};
     uint8_t rssi = TELEMETRY_RSSI();
     if (rssi != lastRSSI) {
       lastRSSI = rssi;
-      for (unsigned int i = 0; i < DIM(rssiBarsValue); i++) {
+      for (int i = 0; i < RSSI_BARS; i += 1) {
         if (rssi >= rssiBarsValue[i])
           lv_obj_add_state(rssiBars[i], LV_STATE_USER_1);
         else
@@ -192,42 +212,115 @@ class RadioInfoWidget : public TopBarWidget
 
   static const WidgetOption options[];
 
-  static constexpr coord_t W_AUDIO_X = 0;
-  static LAYOUT_VAL_SCALED(W_AUDIO_SCALE_X, 15)
-  static LAYOUT_VAL_SCALED(W_USB_X, 32)
-  static LAYOUT_VAL_SCALED(W_USB_Y, 5)
-  static constexpr coord_t W_LOG_X = W_USB_X;
-  static LAYOUT_VAL_SCALED(W_RSSI_X, 40)
-  static LAYOUT_VAL_SCALED(W_RSSI_BAR_W, 4)
-  static LAYOUT_VAL_SCALED(W_RSSI_BAR_H, 35)
-  static LAYOUT_VAL_SCALED(W_RSSI_BAR_SZ, 6)
-  static LAYOUT_VAL_SCALED(W_BATT_Y, 25)
-  static LAYOUT_VAL_SCALED(W_BATT_FILL_W, 20)
-  static LAYOUT_VAL_SCALED(W_BATT_FILL_H, 10)
-  static LAYOUT_VAL_SCALED(W_BATT_FILL_GRN, 12)
-  static LAYOUT_VAL_SCALED(W_BATT_FILL_ORA, 5)
-  static LAYOUT_VAL_SCALED(W_BATT_CHG_X, 25)
-  static LAYOUT_VAL_SCALED(W_BATT_CHG_Y, 23)
+  static constexpr int RSSI_BARS = 5;
+  static constexpr coord_t BATT_EDGE = 4;
+  static LAYOUT_VAL_SCALED(H_ROW, 16)
+  static LAYOUT_VAL_SCALED(H_BATT, 14)
+  static LAYOUT_VAL_SCALED(W_BATT_FILL, 20)
+  static LAYOUT_VAL_SCALED(W_BATT_TIP, 2)
+  static LAYOUT_VAL_SCALED(W_RSSI_BAR, 3)
+  static LAYOUT_VAL_SCALED(W_RSSI_STEP, 5)
+  static LAYOUT_VAL_SCALED(W_SATS, 19)
+  static LAYOUT_VAL_SCALED(GAP, 9)
 
  protected:
+  enum {
+    SHOW_USB = 1,
+    SHOW_LOGS = 2,
+    SHOW_CHARGE = 4,
+    SHOW_ANTENNA = 8,
+    SHOW_GPS = 16,
+  };
+
+  uint8_t shown = 0;
   uint8_t lastVol = 0;
-  uint8_t lastBatt = 0;
+  uint8_t lastBatt = 255;
   uint8_t lastRSSI = 0;
+  int lastSats = -1;
   StaticIcon* logsIcon;
   StaticIcon* usbIcon;
 #if defined(AUDIO)
-  StaticIcon* audioScale;
   StaticIcon* audioVol[5];
-#endif
-  StaticIcon* batteryIcon;
-  lv_obj_t* batteryFill = nullptr;
-  lv_obj_t* rssiBars[5] = {nullptr};
-#if defined(USB_CHARGER)
-  StaticIcon* batteryChargeIcon;
 #endif
 #if defined(EXTERNAL_ANTENNA)
   StaticIcon* extAntenna;
 #endif
+  StaticIcon* gpsIcon;
+  lv_obj_t* gpsSats = nullptr;
+  lv_obj_t* rssiBars[RSSI_BARS] = {nullptr};
+#if defined(USB_CHARGER)
+  StaticIcon* batteryChargeIcon;
+#endif
+  lv_obj_t* battery = nullptr;
+  lv_obj_t* batteryTip = nullptr;
+  lv_obj_t* batteryFill = nullptr;
+
+  static int findSatsSensor()
+  {
+    for (int i = 0; i < MAX_TELEMETRY_SENSORS; i += 1) {
+      if (g_model.telemetrySensors[i].isAvailable() &&
+          strncmp(g_model.telemetrySensors[i].label, "Sats", TELEM_LABEL_LEN) == 0)
+        return i;
+    }
+    return -1;
+  }
+
+  // Place an icon to the left of x. Returns the new left edge.
+  coord_t placeIcon(StaticIcon* icon, bool visible, coord_t x)
+  {
+    icon->show(visible);
+    if (!visible) return x;
+    x -= icon->width();
+    icon->setPos(x, (height() - icon->height()) / 2);
+    return x - GAP;
+  }
+
+  // Place everything in one row, from right to left
+  void layout()
+  {
+    coord_t x = width() - W_BATT_TIP;
+    coord_t y = (height() - H_BATT) / 2;
+
+    lv_obj_set_pos(batteryTip, x, y + (H_BATT - (H_BATT / 2 - 2)) / 2);
+    x -= W_BATT_FILL + BATT_EDGE * 2 + 1;
+    lv_obj_set_pos(battery, x, y);
+    lv_obj_set_pos(batteryFill, x + BATT_EDGE, y + BATT_EDGE);
+    x -= GAP;
+#if defined(USB_CHARGER)
+    x = placeIcon(batteryChargeIcon, shown & SHOW_CHARGE, x + GAP - PAD_TINY);
+    if (!(shown & SHOW_CHARGE)) x -= GAP - PAD_TINY;
+#endif
+
+    x -= W_RSSI_STEP * (RSSI_BARS - 1) + W_RSSI_BAR;
+    for (int i = 0; i < RSSI_BARS; i += 1) {
+      coord_t h = H_ROW * (i + 2) / (RSSI_BARS + 1);
+      lv_obj_set_pos(rssiBars[i], x + i * W_RSSI_STEP, (height() + H_ROW) / 2 - h);
+    }
+    x -= GAP;
+#if defined(EXTERNAL_ANTENNA)
+    x = placeIcon(extAntenna, shown & SHOW_ANTENNA, x);
+#endif
+
+    if (shown & SHOW_GPS) {
+      x -= W_SATS;
+      lv_obj_set_pos(gpsSats, x, (height() - EdgeTxStyles::STD_FONT_HEIGHT) / 2);
+      lv_obj_clear_flag(gpsSats, LV_OBJ_FLAG_HIDDEN);
+      x -= PAD_TINY;
+    } else {
+      lv_obj_add_flag(gpsSats, LV_OBJ_FLAG_HIDDEN);
+    }
+    x = placeIcon(gpsIcon, shown & SHOW_GPS, x);
+
+#if defined(AUDIO)
+    x -= audioVol[0]->width();
+    for (int i = 0; i < 5; i += 1)
+      audioVol[i]->setPos(x, (height() - audioVol[i]->height()) / 2);
+    x -= GAP;
+#endif
+
+    x = placeIcon(usbIcon, shown & SHOW_USB, x);
+    placeIcon(logsIcon, shown & SHOW_LOGS, x);
+  }
 };
 
 const WidgetOption RadioInfoWidget::options[] = {
@@ -295,7 +388,7 @@ class InternalGPSWidget : public TopBarWidget
 
     numSats = new DynamicNumber<uint16_t>(
         this, {0, 1, width(), SATS_H}, [=] { return gpsData.numSat; },
-        COLOR_THEME_PRIMARY2_INDEX, CENTERED | FONT(XS));
+        COLOR_THEME_PRIMARY1_INDEX, CENTERED | FONT(XS));
   }
 
   void checkEvents() override
@@ -308,7 +401,7 @@ class InternalGPSWidget : public TopBarWidget
     icon->show(hasGPS);
 
     if (gpsData.fix)
-      icon->setColor(COLOR_THEME_PRIMARY2_INDEX);
+      icon->setColor(COLOR_THEME_PRIMARY1_INDEX);
     else
       icon->setColor(COLOR_THEME_PRIMARY3_INDEX);
   }

@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "screen_setup.h"
 
 #include <algorithm>
@@ -51,6 +53,7 @@ class LayoutChoice : public Button
   {
     padAll(PAD_ZERO);
     canvas = lv_canvas_create(lvobj);
+    etx_img_color(canvas, COLOR_THEME_SECONDARY1_INDEX);
     lv_obj_center(canvas);
     update();
   }

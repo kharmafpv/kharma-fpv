@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 #include "edgetx.h"
 #include "os/sleep.h"
 #include "timers_driver.h"
@@ -174,8 +176,28 @@ void postModelLoad(bool alarms)
     for (int i = 0; i < MAX_TOPBAR_ZONES; i += 1)
       g_model.topbarWidgetWidth[i] = 1;
 
+#if LCD_W >= 800
+    // Radio voltage and status in one row, next to the date and time
+    auto topbar = g_model.getTopbarData();
+    constexpr int V = MAX_TOPBAR_ZONES - 4;
+    bool empty = true;
+    for (int i = 0; i < MAX_TOPBAR_ZONES; i += 1)
+      if (topbar->hasWidget(i)) empty = false;
+    if (empty) {
+      topbar->setWidgetName(V, "Value");
+      topbar->getWidgetData(V)->setType(0, WOV_Source);
+      topbar->getWidgetData(V)->setUnsignedValue(0, MIXSRC_TX_VOLTAGE);
+      topbar->setWidgetName(V + 1, "Radio Info");
+      topbar->setWidgetName(V + 2, "Date Time");
+      g_model.topbarWidgetWidth[V + 1] = 2;
+      g_model.topbarWidgetWidth[V + 3] = 0;
+      storageDirty(EE_MODEL);
+    }
+#endif
+
     // Load 'date time' widget if slot is empty
-    if (!g_model.getTopbarData()->hasWidget(MAX_TOPBAR_ZONES-1)) {
+    if (g_model.topbarWidgetWidth[MAX_TOPBAR_ZONES-1] &&
+        !g_model.getTopbarData()->hasWidget(MAX_TOPBAR_ZONES-1)) {
       g_model.getTopbarData()->setWidgetName(MAX_TOPBAR_ZONES-1, "Date Time");
       storageDirty(EE_MODEL);
     }

@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "edgetx.h"
 #include "widget.h"
 
@@ -82,7 +84,9 @@ class ValueWidget : public Widget
     // Calculate font size and text position based on text width and window size
     int fontSize = 0;
     int w = getTextWidth(text.c_str(), 0, FONT(XL));
-    if ((height() >= H_CHK) && (w + valueX + 1 <= width())) {
+    if (oneLine) {
+      lv_obj_set_pos(value, valueX, valueY);
+    } else if ((height() >= H_CHK) && (w + valueX + 1 <= width())) {
       fontSize = ETX_STATE_XL_FONT;
     } else {
       w = getTextWidth(text.c_str(), 0, FONT(L));
@@ -210,6 +214,7 @@ class ValueWidget : public Widget
   lv_obj_t* labelShadow;
   lv_obj_t* value;
   lv_obj_t* valueShadow;
+  bool oneLine = false;
   LcdFlags valueFlags = 0;
   lv_coord_t valueX = 0;
   lv_coord_t valueY = VAL_Y1;
@@ -229,14 +234,20 @@ class ValueWidget : public Widget
     mixsrc_t field = widgetData->options[0].value.unsignedValue;
 
     // get color from options[1]
-    etx_txt_color_from_flags(label, widgetData->options[1].value.unsignedValue);
-    etx_txt_color_from_flags(value, widgetData->options[1].value.unsignedValue);
+    etx_widget_txt_color(label, widgetData->options[1].value.unsignedValue);
+    etx_widget_txt_color(value, widgetData->options[1].value.unsignedValue);
 
     // get label alignment from options[3]
     LcdFlags lblAlign = widgetData->options[3].value.unsignedValue;
 
     // get value alignment from options[4]
     LcdFlags valAlign = widgetData->options[4].value.unsignedValue;
+
+    // Top bar: keep next to the radio status icons on the right
+    if (screenNum < 0) {
+      if (lblAlign == ALIGN_LEFT) lblAlign = ALIGN_RIGHT;
+      if (valAlign == ALIGN_LEFT) valAlign = ALIGN_RIGHT;
+    }
 
     lv_coord_t labelX = 0;
     lv_coord_t labelY = 0;
@@ -266,7 +277,15 @@ class ValueWidget : public Widget
                                                          : LV_TEXT_ALIGN_LEFT);
 
     // Set label text
-    char* labelTxt = getSourceString(field);
+    const char* labelTxt = getSourceString(field);
+    oneLine = screenNum < 0 && field == MIXSRC_TX_VOLTAGE;
+    if (oneLine) {
+      // Radio battery in the top bar: only the voltage, in line with the icons
+      labelTxt = "";
+      valueX = -PAD_LARGE;
+      valueY = (height() - EdgeTxStyles::STD_FONT_HEIGHT) / 2 - PAD_THREE;
+      etx_font(value, FONT_BOLD_INDEX);
+    }
     lv_label_set_text(label, labelTxt);
     lv_label_set_text(labelShadow, labelTxt);
 
@@ -289,7 +308,7 @@ class ValueWidget : public Widget
 
 const WidgetOption ValueWidget::options[] = {
     {STR_SOURCE, WidgetOption::Source, MIXSRC_FIRST_STICK},
-    {STR_COLOR, WidgetOption::Color, COLOR2FLAGS(COLOR_THEME_PRIMARY2_INDEX)},
+    {STR_COLOR, WidgetOption::Color, COLOR2FLAGS(COLOR_THEME_PRIMARY1_INDEX)},
     {STR_SHADOW, WidgetOption::Bool, false},
     {STR_ALIGN_LABEL, WidgetOption::Align, ALIGN_LEFT},
     {STR_ALIGN_VALUE, WidgetOption::Align, ALIGN_LEFT},

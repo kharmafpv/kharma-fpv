@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "page.h"
@@ -41,7 +43,7 @@ class RadioMicRecorder : public Page
   enum class TrimMode : uint8_t { NONE, START, END };
 
   static constexpr uint32_t COUNTDOWN_SECONDS = 5;
-  static constexpr int PATH_MAX_LEN = sizeof(SOUNDS_PATH) + 14; // "/lang/rec_00.wav\0"
+  static constexpr int PATH_MAX_LEN = sizeof("/SOUNDS/") + VOICE_NAME_MAXLEN + 14; // "/rec_00.wav\0"
 
   State state = State::IDLE;
   tmr10ms_t stateStart = 0;

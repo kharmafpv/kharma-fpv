@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "model_select.h"
 
 #include "edgetx.h"
@@ -39,11 +41,12 @@ struct ModelButtonLayout {
   uint16_t columns;
 };
 
-static constexpr coord_t L0_W = (ModelLabelsWindow::MDLS_W - PAD_OUTLINE * 3) / 2;
+static constexpr coord_t MDL_GAP = PAD_LARGE;
+static constexpr coord_t L0_W = (ModelLabelsWindow::MDLS_W - PAD_LARGE - PAD_OUTLINE * 2 - MDL_GAP) / 2;
 static constexpr coord_t L0_H = L0_W * 11 / 20;
-static constexpr coord_t L1_W = (ModelLabelsWindow::MDLS_W - PAD_OUTLINE * 4) / 3;
+static constexpr coord_t L1_W = (ModelLabelsWindow::MDLS_W - PAD_LARGE - PAD_OUTLINE * 2 - MDL_GAP * 2) / 3;
 static constexpr coord_t L1_H = L1_W * 11 / 20;
-static constexpr coord_t L3_W = ModelLabelsWindow::MDLS_W - PAD_OUTLINE * 2;
+static constexpr coord_t L3_W = ModelLabelsWindow::MDLS_W - PAD_LARGE - PAD_OUTLINE * 2;
 
 ModelButtonLayout modelLayouts[] = {
     {L0_W, L0_H, true, FONT(STD), 2},
@@ -63,6 +66,11 @@ class ModelButton : public Button
       m_setSelected(std::move(setSelected))
   {
     padAll(PAD_ZERO);
+    lv_obj_set_style_radius(lvobj, hasImage() ? (coord_t)CARD_RADIUS : EdgeTxStyles::UI_ELEMENT_HEIGHT / 2, LV_PART_MAIN);
+
+    // The active model keeps its card color, so that the picture stays visible
+    if (hasImage())
+      etx_bg_color(lvobj, COLOR_THEME_PRIMARY2_INDEX, LV_STATE_CHECKED);
 
     lv_obj_clear_flag(lvobj, LV_OBJ_FLAG_CLICK_FOCUSABLE);
 
@@ -84,9 +92,8 @@ class ModelButton : public Button
       coord_t fh = getFontHeight(font) - ((font == FONT(STD)) ? PAD_SMALL : (font == FONT(XS)) ? PAD_THREE : 1);
       coord_t fo = (font == FONT(STD)) ? -PAD_THREE : (font == FONT(XS)) ? -PAD_THREE : -1;
 
-      modelName = new StaticText(this, {PAD_TINY, PAD_TINY, w, fh}, modelCell->modelName,
+      modelName = new StaticText(this, {PAD_TINY, (coord_t)(height() - fh - PAD_LARGE), w, fh}, modelCell->modelName,
                                  COLOR_THEME_SECONDARY1_INDEX, CENTERED | font);
-      etx_bg_color(modelName->getLvObj(), COLOR_THEME_ACTIVE_INDEX, LV_STATE_USER_1);
       etx_bg_color(modelName->getLvObj(), COLOR_THEME_PRIMARY2_INDEX, LV_PART_MAIN);
       etx_obj_add_style(modelName->getLvObj(), styles->bg_opacity_75, LV_PART_MAIN);
       modelName->padTop(fo);
@@ -118,6 +125,8 @@ class ModelButton : public Button
     }
   }
 
+  bool hasImage() const { return modelLayouts[layout].hasImage; }
+
   bool loadImage()
   {
     if (loaded && !imgLoaded) {
@@ -129,7 +138,7 @@ class ModelButton : public Button
       if (modelLayouts[layout].hasImage) {
         if (modelCell->modelBitmap[0]) {
           GET_FILENAME(filename, BITMAPS_PATH, modelCell->modelBitmap, "");
-          auto bitmap = new StaticBitmap(this, {PAD_TINY, PAD_TINY, w, h}, filename);
+          auto bitmap = new StaticBitmap(this, {PAD_TINY, PAD_MEDIUM, w, (coord_t)(h - PAD_LARGE - EdgeTxStyles::STD_FONT_HEIGHT)}, filename);
           lv_obj_move_background(bitmap->getLvObj());
           bitmap->show(bitmap->hasImage());
           if (bitmap->hasImage()) {
@@ -171,7 +180,8 @@ class ModelButton : public Button
     bool chk = (modelCell == modelslist.getCurrentModel());
     if (chk != checked()) {
       check(chk);
-      if (chk)
+      etx_font(modelName->getLvObj(), chk ? FONT_BOLD_INDEX : FONT_STD_INDEX, LV_STATE_USER_1);
+      if (chk && hasImage() && modelLayouts[layout].font == FONT(STD))
         lv_obj_add_state(modelName->getLvObj(), LV_STATE_USER_1);
       else
         lv_obj_clear_state(modelName->getLvObj(), LV_STATE_USER_1);
@@ -224,8 +234,8 @@ class ModelsPageBody : public Window
     coord_t h = modelLayouts[g_eeGeneral.modelSelectLayout].height;
 
     for (auto &model : models) {
-      coord_t x = (n % cols) * (w + PAD_TINY);
-      coord_t y = (n / cols) * (h + PAD_TINY);
+      coord_t x = (n % cols) * (w + MDL_GAP);
+      coord_t y = (n / cols) * (h + MDL_GAP);
       n += 1;
 
       ModelButton* button = nullptr;

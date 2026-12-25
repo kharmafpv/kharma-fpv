@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include <memory>
 
 #include "edgetx.h"
@@ -42,6 +44,8 @@ class ModelBitmapWidget : public Widget
 
   void delayedInit() override
   {
+    card = etx_card_create(lvobj, width(), height());
+
     label = new StaticText(this, rect_t{}, "");
     label->hide();
 
@@ -80,7 +84,7 @@ class ModelBitmapWidget : public Widget
 
     // set font colour from options[0], if use theme color option off
     if (widgetData->options[4].value.boolValue) {
-      etx_txt_color(label->getLvObj(), COLOR_THEME_SECONDARY1_INDEX,
+      etx_txt_color(label->getLvObj(), COLOR_THEME_PRIMARY1_INDEX,
                     LV_PART_MAIN);
     } else {
       etx_txt_color_from_flags(label->getLvObj(), widgetData->options[0].value.unsignedValue);
@@ -101,12 +105,19 @@ class ModelBitmapWidget : public Widget
     else
       lv_obj_clear_state(lvobj, ETX_STATE_BG_FILL);
 
-    coord_t w = width();
-    coord_t h = height() - (isLarge ? LARGE_IMG_H : 0);
+    if (widgetData->options[2].value.boolValue || screenNum < 0)
+      lv_obj_add_flag(card, LV_OBJ_FLAG_HIDDEN);
+    else
+      lv_obj_clear_flag(card, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_size(card, width() - CARD_GAP * 2, height() - CARD_GAP * 2);
+
+    coord_t xo = isLarge ? CARD_GAP + PAD_LARGE : 0;
+    coord_t w = width() - xo * 2;
+    coord_t h = height() - (isLarge ? LARGE_IMG_H + CARD_GAP + PAD_LARGE : 0);
     bool sizeChg = (w != image->width()) || (h != image->height());
 
     if (sizeChg)
-      image->setRect({0, isLarge ? LARGE_IMG_H : 0, w, h});
+      image->setRect({xo, isLarge ? LARGE_IMG_H : 0, w, h});
 
     if (!image->hasImage() || deps_hash != getHash() || sizeChg) {
       if (g_model.header.bitmap[0]) {
@@ -132,6 +143,7 @@ class ModelBitmapWidget : public Widget
  protected:
   bool isLarge = false;
   uint32_t deps_hash = 0;
+  lv_obj_t* card = nullptr;
   StaticText* label = nullptr;
   StaticBitmap* image = nullptr;
 
@@ -139,14 +151,14 @@ class ModelBitmapWidget : public Widget
 
   static LAYOUT_VAL_SCALED(LARGE_W, 120)
   static LAYOUT_VAL_SCALED(LARGE_H, 96)
-  static LAYOUT_VAL_SCALED(LARGE_LBL_X, 5)
-  static LAYOUT_VAL_SCALED(LARGE_LBL_Y, 5)
-  static LAYOUT_VAL_SCALED(LARGE_IMG_H, 38)
+  static LAYOUT_VAL_SCALED(LARGE_LBL_X, 19)
+  static LAYOUT_VAL_SCALED(LARGE_LBL_Y, 14)
+  static LAYOUT_VAL_SCALED(LARGE_IMG_H, 52)
 };
 
 const WidgetOption ModelBitmapWidget::options[] = {
     {STR_COLOR, WidgetOption::Color, COLOR2FLAGS(COLOR_THEME_SECONDARY1_INDEX)},
-    {STR_SIZE, WidgetOption::TextSize, FONT_STD_INDEX},
+    {STR_SIZE, WidgetOption::TextSize, FONT_L_INDEX},
     {STR_FILL_BACKGROUND, WidgetOption::Bool, false},
     {STR_BG_COLOR, WidgetOption::Color, COLOR2FLAGS(COLOR_THEME_SECONDARY3_INDEX)},
     {STR_USE_THEME_COLOR, WidgetOption::Bool, true},

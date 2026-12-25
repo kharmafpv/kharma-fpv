@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "edgetx.h"
 #include "topbar.h"
 #include "view_main.h"
@@ -125,23 +127,43 @@ void LayoutFactory::deleteTopBarWidgets()
 
 void LayoutFactory::loadDefaultLayout()
 {
-  auto& screen = customScreens[0];
+  if (customScreens[0] != nullptr) return;
 
-  if (screen == nullptr && defaultLayout != nullptr) {
-    g_model.setScreenLayoutId(0, defaultLayout->getId());
+#if LCD_W >= 800
+  // 1: Glance with picture, 2: timer, channels and model,
+  // 3: Glance without picture, 4: all channels
+  static const struct {
+    const char* layout;
+    bool decoration;
+    const char* widgets[3];
+  } screens[] = {
+      {"Layout1x1", false, {"Glance"}},
+      {"Layout2P1", true, {"ModelBmp", "Timer", "Outputs"}},
+      {"Layout1x1", false, {"Glance"}},
+      {"Layout1x1", true, {"Outputs"}},
+  };
 
-    auto viewMain = ViewMain::instance();
-    screen = defaultLayout->create(viewMain, 0);
-    //
-    // TODO:
-    // -> attach a few default widgets
-    //    - ModelBmp
-    //    - Timer
-    //    - ???
-    //
+  for (unsigned n = 0; n < DIM(screens); n += 1) {
+    auto layout = getLayoutFactory(screens[n].layout);
+    if (!layout) return;
+    auto screen = layout->createCustomScreen(n);
     if (!screen) return;
-    viewMain->addMainView(screen, 0);
+    if (!screens[n].decoration) {
+      // Top bar only: no flight mode, sliders and trims
+      auto data = g_model.getScreenLayoutData(n);
+      for (int i = 1; i <= 3; i += 1) data->options[i].value.boolValue = false;
+      screen->show(true);
+    }
+    for (int i = 0; i < 3 && screens[n].widgets[i]; i += 1)
+      screen->createWidget(i, WidgetFactory::getWidgetFactory(screens[n].widgets[i]));
   }
+  // Screen 3: large battery and signal cards in place of the picture
+  g_model.getWidgetData(2, 0)->setBoolValue(3, false);
+  if (auto w = customScreens[2]->getWidget(0)) w->update();
+  g_model.view = 0;
+#else
+  if (defaultLayout) defaultLayout->createCustomScreen(0);
+#endif
 }
 
 //

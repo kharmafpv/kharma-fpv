@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "mainwindow.h"
 
 #include "board.h"
@@ -41,6 +43,8 @@ MainWindow::MainWindow() : Window(nullptr, {0, 0, LCD_W, LCD_H})
   setWindowFlag(OPAQUE);
 
   etx_solid_bg(lvobj);
+  // Text without its own color inherits this (black by default)
+  etx_txt_color(lvobj, COLOR_THEME_PRIMARY1_INDEX);
 }
 
 void MainWindow::emptyTrash()
@@ -110,15 +114,8 @@ void MainWindow::setBackgroundImage(const char* fileName)
 
   backgroundImageFileName = fileName;
 
-  // Try to load bitmap. If this fails backgroundBitmap will be NULL and default
-  // will be loaded in update() method
   backgroundBitmap =
       BitmapBuffer::loadBitmap(backgroundImageFileName.c_str(), BMP_RGB565);
-
-  if (!backgroundBitmap) {
-    backgroundBitmap = BitmapBuffer::loadBitmap(
-        THEMES_PATH "/EdgeTX/background.png", BMP_RGB565);
-  }
 
   if (backgroundBitmap) {
     lv_obj_move_background(backgroundBitmap->addCanvas(this));

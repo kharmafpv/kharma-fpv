@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 /*********************
@@ -89,6 +91,8 @@ enum PaddingSize {
   PAD_TABLE_H = PAD_SMALL,
   PAD_OUTLINE = PAD_TINY,
   PAD_BORDER = 2,
+  CARD_GAP = LAYOUT_SCALE(6),
+  CARD_RADIUS = LAYOUT_SCALE(16),
 };
 
 #define LAYOUT_VAL_SCALED(name, value) \
@@ -137,6 +141,7 @@ void useMainStyle();
 
 lv_obj_t* etx_create(const lv_obj_class_t* class_p, lv_obj_t* parent);
 lv_obj_t* etx_textarea_create(lv_obj_t* parent);
+lv_obj_t* etx_card_create(lv_obj_t* parent, coord_t w, coord_t h);
 lv_obj_t* window_create(lv_obj_t* parent);
 
 void etx_std_style(lv_obj_t* obj, lv_style_selector_t selector = LV_PART_MAIN,
@@ -170,6 +175,9 @@ void etx_txt_color(lv_obj_t* obj, LcdColorIndex colorIdx,
                    lv_style_selector_t selector = LV_PART_MAIN);
 void etx_txt_color_from_flags(lv_obj_t* obj, LcdFlags colorFlags,
                               lv_style_selector_t selector = LV_PART_MAIN);
+
+void etx_widget_txt_color(lv_obj_t* obj, LcdFlags colorFlags,
+                          lv_style_selector_t selector = LV_PART_MAIN);
 
 void etx_remove_border_color(lv_obj_t* obj, lv_style_selector_t selector = LV_PART_MAIN);
 void etx_border_color(lv_obj_t* obj, LcdColorIndex colorIdx,

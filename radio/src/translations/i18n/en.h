@@ -20,6 +20,8 @@
  *
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 /*
  * Formatting octal codes available in TR_ strings:
  *  \037\x           -sets LCD x-coord (x value in octal)
@@ -994,7 +996,7 @@
 #define TR_USBMODE                     "USB mode"
 #define TR_USB_CHARGE                  "Charge while radio on"
 #define TR_JACK_MODE                   "Jack mode"
-#define TR_VOICE_LANGUAGE              "Voice language"
+#define TR_VOICE_LANGUAGE              "Voice"
 #define TR_TEXT_LANGUAGE               "Text language"
 #define TR_UNITS_SYSTEM                "Units"
 #define TR_UNITS_PPM                   "PPM Units"

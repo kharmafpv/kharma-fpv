@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 #include <math.h>
 
 #include "os/sleep.h"
@@ -213,11 +215,100 @@ BitField<(MAX_FLIGHT_MODES * 2/*on, off*/)> sdAvailableFlightmodeAudioFiles;
 BitField<MAX_SWITCH_POSITIONS> sdAvailableSwitchAudioFiles;
 BitField<(MAX_LOGICAL_SWITCHES * 2/*on, off*/)> sdAvailableLogicalSwitchAudioFiles;
 
+#if defined(COLORLCD)
+#define VOICE_FILE RADIO_PATH PATH_SEPARATOR "voice.txt"
+
+static char currentVoice[VOICE_NAME_MAXLEN + 1] = "";
+
+const char * getVoice()
+{
+  return currentVoice[0] ? currentVoice : currentLanguagePack->id;
+}
+
+int getVoiceLanguage(const char * name)
+{
+  static const struct { const char * name; const char * id; } languages[] = {
+    {"chinese", "cn"}, {"czech", "cz"}, {"danish", "da"}, {"german", "de"},
+    {"english", "en"}, {"spanish", "es"}, {"finnish", "fi"}, {"french", "fr"},
+    {"hebrew", "he"}, {"hungarian", "hu"}, {"italian", "it"}, {"japanese", "jp"},
+    {"korean", "ko"}, {"dutch", "nl"}, {"polish", "pl"}, {"portuguese", "pt"},
+    {"russian", "ru"}, {"swedish", "se"}, {"slovak", "sk"}, {"taiwanese", "tw"},
+    {"ukrainian", "ua"},
+  };
+
+  size_t len = strlen(name);
+  if (len > VOICE_NAME_MAXLEN) return -1;
+  for (auto & language : languages) {
+    size_t n = strlen(language.name);
+    if (!strcasecmp(name, language.id) ||
+        (!strncasecmp(name, language.name, n) && (name[n] == '-' || name[n] == '\0')))
+      return getLanguageId(language.id);
+  }
+  return -1;
+}
+
+static bool useVoice(const char * name)
+{
+  char path[sizeof("/SOUNDS/") + VOICE_NAME_MAXLEN] = "/SOUNDS/";
+  FILINFO info;
+  int language = getVoiceLanguage(name);
+  if (language < 0) return false;
+  strcat(path, name);
+  if (f_stat(path, &info) != FR_OK || !(info.fattrib & AM_DIR)) return false;
+
+  strcpy(currentVoice, name);
+  currentLanguagePackIdx = language;
+  currentLanguagePack = languagePacks[language];
+  return true;
+}
+
+void loadVoice()
+{
+  char name[VOICE_NAME_MAXLEN + 1] = "";
+  FIL file;
+  UINT n = 0;
+  currentVoice[0] = '\0';
+  if (f_open(&file, VOICE_FILE, FA_READ) != FR_OK) return;
+  if (f_read(&file, name, VOICE_NAME_MAXLEN, &n) != FR_OK) n = 0;
+  f_close(&file);
+  name[n] = '\0';
+  name[strcspn(name, "\r\n")] = '\0';
+  useVoice(name);  // the folder is gone: keep the language of the radio settings
+}
+
+void setVoice(const char * name)
+{
+  FIL file;
+  UINT n;
+  if (!useVoice(name)) return;
+  strncpy(g_eeGeneral.ttsLanguage, currentLanguagePack->id, 2);
+  storageDirty(EE_GENERAL);
+  if (f_open(&file, VOICE_FILE, FA_CREATE_ALWAYS | FA_WRITE) == FR_OK) {
+    f_write(&file, currentVoice, strlen(currentVoice), &n);
+    f_close(&file);
+  }
+  referenceSystemAudioFiles();
+  referenceModelAudioFiles();
+
+  char path[AUDIO_FILENAME_MAXLEN + 1];
+  strcpy(getAudioPath(path), SYSTEM_SUBDIR "/hello" SOUNDS_EXT);
+  audioQueue.stopAll();
+  if (isFileAvailable(path)) audioQueue.playFile(path);
+}
+#endif
+
 char * getAudioPath(char * path)
 {
+#if defined(COLORLCD)
+  strcpy(path, "/SOUNDS/");
+  strcat(path, getVoice());
+  strcat(path, "/");
+  return path + strlen(path);
+#else
   strcpy(path, SOUNDS_PATH "/");
   strncpy(path+SOUNDS_PATH_LNG_OFS, currentLanguagePack->id, 2);
   return path + sizeof(SOUNDS_PATH);
+#endif
 }
 
 char * strAppendSystemAudioPath(char * path)

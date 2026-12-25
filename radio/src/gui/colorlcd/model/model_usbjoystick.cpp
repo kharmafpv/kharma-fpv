@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "model_usbjoystick.h"
 
 #include "button_matrix.h"
@@ -350,7 +352,7 @@ class USBChannelEditWindow : public Page
     line->padBottom(PAD_ZERO);
     collisionText =
         new StaticText(line, rect_t{}, "",
-                       COLOR_THEME_PRIMARY2_INDEX, FONT(BOLD) | CENTERED);
+                       COLOR_WHITE_INDEX, FONT(BOLD) | CENTERED);
     etx_bg_color(collisionText->getLvObj(), COLOR_THEME_WARNING_INDEX);
     lv_obj_set_grid_cell(collisionText->getLvObj(), LV_GRID_ALIGN_STRETCH, 0,
                          USBCH_COLS, LV_GRID_ALIGN_CENTER, 0, 1);

@@ -16,6 +16,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "menutoolbar.h"
 
 #include "menu.h"
@@ -70,13 +72,13 @@ MenuToolbar::MenuToolbar(Choice* choice, Menu* menu, const int columns) :
 {
   setWindowFlag(OPAQUE);
 
-  padAll(PAD_SMALL);
+  padAll(PAD_MEDIUM);
 
-  etx_solid_bg(lvobj);
+  etx_solid_bg(lvobj, COLOR_THEME_PRIMARY2_INDEX);
   etx_obj_add_style(lvobj, styles->outline, LV_PART_MAIN);
   etx_obj_add_style(lvobj, styles->outline_color_normal, LV_PART_MAIN);
 
-  setWidth((MENUS_TOOLBAR_BUTTON_WIDTH + PAD_SMALL) * columns + PAD_SMALL);
+  setWidth((MENUS_TOOLBAR_BUTTON_WIDTH + PAD_SMALL) * columns - PAD_SMALL + PAD_MEDIUM * 2);
 
   addButton(STR_SELECT_MENU_ALL, choice->getMin(), choice->getMax(), nullptr,
             nullptr, true);

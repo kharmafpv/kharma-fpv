@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "fullscreen_dialog.h"
 
 #include "LvglWrapper.h"
@@ -40,7 +42,7 @@ FullScreenDialog::FullScreenDialog(
     confirmHandler(confirmHandler)
 {
   setWindowFlag(OPAQUE);
-  etx_solid_bg(lvobj, (type == WARNING_TYPE_ALERT) ? COLOR_THEME_WARNING_INDEX : COLOR_THEME_SECONDARY1_INDEX);
+  etx_solid_bg(lvobj, (type == WARNING_TYPE_ALERT) ? COLOR_THEME_WARNING_INDEX : COLOR_THEME_SECONDARY3_INDEX);
 
   // In case alert raised while splash screen is showing.
   cancelSplash();
@@ -52,8 +54,67 @@ FullScreenDialog::FullScreenDialog(
   build();
 }
 
+#if LCD_W == 800 && LCD_H == 480
+void FullScreenDialog::drawAlert(lv_event_t* e)
+{
+  auto dlg = (FullScreenDialog*)lv_event_get_user_data(e);
+  auto ctx = lv_event_get_draw_ctx(e);
+  drawWarningBackground(ctx, dlg->style, dlg->title.c_str(), !dlg->action.empty());
+  if (dlg->chips) drawWarningChips(ctx, dlg->style, dlg->messageLabel->getText());
+}
+
+void FullScreenDialog::showMessageAsChips()
+{
+  chips = true;
+  messageLabel->hide();
+}
+
+void FullScreenDialog::buildAlert()
+{
+  style = loadWarningStyle();
+  lv_obj_add_event_cb(lvobj, drawAlert, LV_EVENT_DRAW_MAIN_END, this);
+
+  const WarningLayout& layout = warningLayout(style);
+  auto& m = layout.message;
+  coord_t w = lv_area_get_width(&m), h = lv_area_get_height(&m);
+
+  // Large text if it fits
+  lv_point_t size;
+  lv_txt_get_size(&size, message.c_str(), getFont(FONT(L)), 0, 0, w, LV_TEXT_FLAG_NONE);
+  messageLabel = new StaticText(this, {m.x1, m.y1, w, h}, message.c_str(), COLOR_WHITE_INDEX,
+                                (size.y <= h ? FONT(L) : FONT(STD)) | (layout.centered ? CENTERED : 0));
+  lv_obj_set_style_pad_top(messageLabel->getLvObj(), PAD_LARGE, LV_PART_MAIN);
+
+  if (!action.empty()) {
+    auto& b = layout.button;
+    auto btn = new TextButton(
+        this, {b.x1, b.y1, lv_area_get_width(&b), lv_area_get_height(&b)}, action.c_str(),
+        [=]() {
+          closeDialog();
+          return 0;
+        });
+    for (auto state : {LV_STATE_DEFAULT, LV_STATE_FOCUSED, LV_STATE_PRESSED}) {
+      auto obj = btn->getLvObj();
+      lv_obj_set_style_bg_opa(obj, LV_OPA_TRANSP, state);
+      lv_obj_set_style_radius(obj, 0, state);
+      lv_obj_set_style_outline_width(obj, 0, state);
+      lv_obj_set_style_border_width(obj, 2, state);
+      lv_obj_set_style_border_color(obj, warningRed(), state);
+      lv_obj_set_style_text_color(obj, lv_color_white(), state);
+    }
+  }
+}
+#endif
+
 void FullScreenDialog::build()
 {
+#if LCD_W == 800 && LCD_H == 480
+  if (type == WARNING_TYPE_ALERT && !title.empty()) {
+    buildAlert();
+    return;
+  }
+#endif
+
   auto div = new Window(this, {0, ALERT_FRAME_TOP, LCD_W, ALERT_FRAME_HEIGHT});
   div->setWindowFlag(NO_FOCUS);
   etx_solid_bg(div->getLvObj(), COLOR_THEME_PRIMARY2_INDEX);
@@ -145,6 +206,12 @@ void FullScreenDialog::onCancel() { deleteLater(); }
 void FullScreenDialog::checkEvents()
 {
   Window::checkEvents();
+#if LCD_W == 800 && LCD_H == 480
+  if (chips && drawnChips != messageLabel->getText()) {
+    drawnChips = messageLabel->getText();
+    lv_obj_invalidate(lvobj);
+  }
+#endif
   if (closeCondition && closeCondition()) {
     deleteLater();
   }

@@ -18,6 +18,8 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
+
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
 #include "theme_manager.h"
 
 #include "hal/abnormal_reboot.h"
@@ -277,6 +279,12 @@ void ThemeFile::applyTheme()
   applyColors();
   applyBackground();
   styles->applyColors();
+
+  // Shared styles have changed: refresh every object, not only the parts
+  // that are redrawn anyway
+  lv_obj_report_style_change(nullptr);
+  lv_obj_invalidate(lv_scr_act());
+  lv_obj_invalidate(lv_layer_top());
 }
 
 // avoid leaking memory
@@ -340,8 +348,8 @@ void ThemePersistance::scanForThemes()
 
 void ThemePersistance::refresh()
 {
-  if (!UNEXPECTED_SHUTDOWN())
-    scanForThemes();
+  // Only the built in Dark and White themes are used
+  clearThemes();
   insertDefaultTheme();
 }
 
@@ -476,25 +484,22 @@ void ThemePersistance::setDefaultTheme(int index)
   }
 }
 
-class DefaultEdgeTxTheme : public ThemeFile
+class BuiltinTheme : public ThemeFile
 {
  public:
-  DefaultEdgeTxTheme() : ThemeFile(THEMES_PATH "/EdgeTX/", false)
+  BuiltinTheme(const char* name, const uint16_t* colors) : ThemeFile("", false)
   {
-    setName("EdgeTX Default");
-    setAuthor("EdgeTX Team");
-    setInfo("Default EdgeTX Color Scheme");
+    setName(name);
 
-    // initialize the default color table
     for (uint8_t i = COLOR_THEME_PRIMARY1_INDEX; i < THEME_COLOR_COUNT - 1; i += 1)
-      colorList.emplace_back(ColorEntry{(LcdColorIndex)i, defaultColors[i]});
+      colorList.emplace_back(ColorEntry{(LcdColorIndex)i, colors[i]});
   }
 };
 
 void ThemePersistance::insertDefaultTheme()
 {
-  auto themeFile = new DefaultEdgeTxTheme();
-  themes.insert(themes.begin(), themeFile);
+  themes.emplace_back(new BuiltinTheme("Dark", defaultColors));
+  themes.emplace_back(new BuiltinTheme("White", whiteColors));
 }
 
 HeaderDateTime::HeaderDateTime(Window* parent, coord_t x, coord_t y) :
@@ -504,13 +509,13 @@ HeaderDateTime::HeaderDateTime(Window* parent, coord_t x, coord_t y) :
   lv_obj_set_pos(date, 0, 0);
   lv_obj_set_size(date, HDR_DATE_WIDTH, HDR_DATE_HEIGHT);
   lv_obj_set_style_text_align(date, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
-  etx_txt_color(date, COLOR_THEME_PRIMARY2_INDEX);
+  etx_txt_color(date, COLOR_THEME_PRIMARY1_INDEX);
 
   time = etx_label_create(lvobj, FONT_XS_INDEX);
   lv_obj_set_pos(time, 0, HDR_DATE_LINE2);
   lv_obj_set_size(time, HDR_DATE_WIDTH, HDR_DATE_HEIGHT);
   lv_obj_set_style_text_align(time, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
-  etx_txt_color(time, COLOR_THEME_PRIMARY2_INDEX);
+  etx_txt_color(time, COLOR_THEME_PRIMARY1_INDEX);
 
   lv_obj_add_flag(lvobj, LV_OBJ_FLAG_EVENT_BUBBLE);
   lv_obj_clear_flag(lvobj, LV_OBJ_FLAG_CLICKABLE);
@@ -543,15 +548,15 @@ void HeaderDateTime::checkEvents()
 
 void HeaderDateTime::setColor(LcdFlags color)
 {
-  etx_txt_color_from_flags(date, color);
-  etx_txt_color_from_flags(time, color);
+  etx_widget_txt_color(date, color);
+  etx_widget_txt_color(time, color);
 }
 
 HeaderIcon::HeaderIcon(Window* parent, EdgeTxIcon icon, std::function<void()> action) :
-  StaticIcon(parent, 0, 0, ICON_TOPLEFT_BG, COLOR_THEME_FOCUS_INDEX),
+  StaticIcon(parent, 0, 0, ICON_TOPLEFT_BG, COLOR_THEME_SECONDARY3_INDEX),
   action(std::move(action))
 {
-  this->icon = new StaticIcon(this, 0, 0, icon, COLOR_THEME_PRIMARY2_INDEX);
+  this->icon = new StaticIcon(this, 0, 0, icon, COLOR_THEME_PRIMARY1_INDEX);
   this->icon->center(width() - PAD_SMALL, height());
 #if defined(HARDWARE_TOUCH)
   if (this->action) {
@@ -562,10 +567,10 @@ HeaderIcon::HeaderIcon(Window* parent, EdgeTxIcon icon, std::function<void()> ac
 }
 
 HeaderIcon::HeaderIcon(Window* parent, const char* iconFile, std::function<void()> action) :
-  StaticIcon(parent, 0, 0, ICON_TOPLEFT_BG, COLOR_THEME_FOCUS_INDEX),
+  StaticIcon(parent, 0, 0, ICON_TOPLEFT_BG, COLOR_THEME_SECONDARY3_INDEX),
   action(std::move(action))
 {
-  this->icon = new StaticIcon(this, 0, 0, iconFile, COLOR_THEME_PRIMARY2_INDEX);
+  this->icon = new StaticIcon(this, 0, 0, iconFile, COLOR_THEME_PRIMARY1_INDEX);
   this->icon->center(width(), height());
 #if defined(HARDWARE_TOUCH)
   if (this->action) {
@@ -593,9 +598,9 @@ UsbSDConnected::UsbSDConnected() :
 {
   setWindowFlag(OPAQUE);
 
-  etx_solid_bg(lvobj, COLOR_THEME_PRIMARY1_INDEX);
+  etx_solid_bg(lvobj, COLOR_THEME_SECONDARY3_INDEX);
   new HeaderDateTime(this, LCD_W - TopBar::HDR_DATE_XO, PAD_MEDIUM);
 
-  auto icon = new StaticIcon(this, 0, 0, ICON_USB_PLUGGED, COLOR_THEME_PRIMARY2_INDEX);
+  auto icon = new StaticIcon(this, 0, 0, ICON_USB_PLUGGED, COLOR_THEME_PRIMARY1_INDEX);
   lv_obj_center(icon->getLvObj());
 }
