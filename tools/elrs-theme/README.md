@@ -31,7 +31,7 @@ supported.
 2. Run the tool. It stops at each part of the script that no longer matches; update that part.
 3. Compare the commands sent to the module with the original script for the same key presses: change a value,
    run a command, confirm and cancel.
-4. Test on the radio and add the version to the table here and in the main [README](../../README.md).
+4. Test on the radio and add the version to the table here and in the [guide](../../docs/kharma/GUIDE.md).
 
 The shared drawing functions are in `ui.lua`. A change there affects every version, so test all of them.
 

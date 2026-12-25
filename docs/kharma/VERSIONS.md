@@ -42,7 +42,7 @@ file names and the version page on the radio use it.
    what users have to do.
 3. Build each radio with `tools/kharma-build.sh <new folder> <radio>` (`tx16smk3`, `gx15`, `tx16s`), install the TX16S MK3
    file on a radio and check it. Check the screens of the other radios in the simulator.
-4. Change the version and the links in the download table at the top of both README files.
+4. Change the version and the links in the download table at the top of both README files, and the version in both guides (`GUIDE.md`, `GUIDE.ko.md`).
 5. Commit, merge into `main`, tag `kharma-v<version>`, and build the release files from that commit.
 6. The release notes come from the changelog and start with the download links. Say what was tested on a radio and what was not:
    the GX15 and TX16S MK2 files are marked **untested** until someone has checked them on the radio.
@@ -54,7 +54,7 @@ file names and the version page on the radio use it.
 3. Build the simulator and run the EdgeTX tests. Seven `Lcd_colorlcd` tests compare the original EdgeTX colors
    and fail because of the new palette; everything else must pass.
 4. Check all screens in both themes, then test on the radio with the propellers removed.
-5. Add the version to the table in the main [README](../../README.md).
+5. Add the version to the table in the [guide](GUIDE.md).
 
 ## Add an ExpressLRS script version
 
