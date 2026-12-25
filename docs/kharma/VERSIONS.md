@@ -42,8 +42,9 @@ file names and the version page on the radio use it.
    what users have to do.
 3. Build each radio with `tools/kharma-build.sh <new folder> <radio>` (`tx16smk3`, `gx15`, `tx16s`), install the TX16S MK3
    file on a radio and check it. Check the screens of the other radios in the simulator.
-4. Commit, merge into `main`, tag `kharma-v<version>`, and build the release files from that commit.
-5. The release notes come from the changelog. Say what was tested on a radio and what was not:
+4. Change the version and the links in the download table at the top of both README files.
+5. Commit, merge into `main`, tag `kharma-v<version>`, and build the release files from that commit.
+6. The release notes come from the changelog and start with the download links. Say what was tested on a radio and what was not:
    the GX15 and TX16S MK2 files are marked **untested** until someone has checked them on the radio.
 
 ## Add an EdgeTX version

@@ -9,6 +9,18 @@ spacing, clear line icons, and a palette of near-black, gray and white. Red is u
 information is on one built-in screen, so no Lua widget is needed for it. Nine voices are included, and you select them
 by name.
 
+## Download (0.3.0)
+
+| Radio | File | Status |
+|---|---|---|
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16smk3-0.3.0.uf2) | Checked on a radio |
+| RadioMaster GX15 | [**kharma-gx15-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-gx15-0.3.0.uf2) | **Untested** |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16s-0.3.0.bin) | **Untested** |
+| All radios: SD card content (voices, images, apps) | [**kharma-sdcard-0.3.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-sdcard-0.3.0.zip) (357 MB) | |
+
+Use only the file for your radio. Then read [Before you use it](#before-you-use-it) and [Install](#install).
+Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
+
 ![Default screens, Dark theme](docs/kharma/screens.png)
 
 ![White theme](docs/kharma/white.png)

@@ -8,6 +8,18 @@ EdgeTX의 메뉴, 기능, 조작 방법은 그대로 두고 모양만 바꿨습�
 검은색에 가까운 회색과 흰색만 쓰고, 빨간색은 경고에만 씁니다. 비행 정보는 펌웨어에 들어 있는 화면 하나로 볼 수 있어
 Lua 위젯이 필요 없습니다. 음성 9가지가 들어 있고 이름으로 고릅니다.
 
+## 다운로드 (0.3.0)
+
+| 조종기 | 받을 파일 | 상태 |
+|---|---|---|
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16smk3-0.3.0.uf2) | 조종기에서 확인 |
+| RadioMaster GX15 | [**kharma-gx15-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-gx15-0.3.0.uf2) | **시험하지 않은 버전** |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16s-0.3.0.bin) | **시험하지 않은 버전** |
+| 모든 조종기: SD카드 내용(음성, 이미지, 앱) | [**kharma-sdcard-0.3.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-sdcard-0.3.0.zip) (357 MB) | |
+
+자기 조종기의 파일만 쓰세요. 받은 다음에는 [사용하기 전에](#사용하기-전에)와 [설치](#설치)를 읽어 주세요.
+이전 버전과 체크섬은 [배포 페이지](https://github.com/kharmafpv/kharma-fpv/releases)에 있습니다.
+
 ![기본 화면, Dark 테마](docs/kharma/screens.png)
 
 ![White 테마](docs/kharma/white.png)
