@@ -46,6 +46,8 @@ COMPARE="0x2265"
 # LV_SYMBOL_CHARGE, LV_SYMBOL_NEW_LINE, LV_SYMBOL_SD_CARD, LV_SYMBOL_CLOSE
 # LV_SYMBOL_FILE, LV_SYMBOL_OK, LV_SYMBOL_WIFI, LV_SYMBOL_USB
 BL_SYMBOLS="61671,63650,63426,61453,61787,61452,61931,62087"
+BL_LRG_CHARS="32,37,40,41,43,45,46,48-57,65-91,93,95,97-122"
+BL_LRG_BOLD_CHARS="32,37,48-57,66,67,68,70,77,82,83,85,87,97,99-103,105,108-112,114,115,116,119,121"
 
 check_dependencies() {
     # Check if lv_font_conv is available
@@ -325,7 +327,15 @@ main() {
     # echo "Generating bootloader fonts..."
     make_bootloader_font "bl" "Roboto/Roboto-Regular-BL.ttf" 16 "std" # 480x272, 480x320, 320x480
     make_bootloader_font "bl" "Roboto/Roboto-Regular-BL.ttf" 14 "sml" # 320x240
-    make_bootloader_font "bl" "Roboto/Roboto-Regular-BL.ttf" 24 "lrg" # 800x480
+    # 800x480: Inter with smooth edges. The bootloader has 64 KB for code and
+    # fonts, so these only have the characters it shows, without kerning.
+    # lv_font_bl_icons.c is not made here.
+    lv_font_conv --no-prefilter --bpp 2 --size 20 --no-compress \
+                 --font "../Inter/Inter-Regular.ttf" -r "${BL_LRG_CHARS}" \
+                 --format lvgl -o "lrg/lv_font_bl.c" --no-kerning
+    lv_font_conv --no-prefilter --bpp 2 --size 28 --no-compress \
+                 --font "../Inter/Inter-Bold.ttf" -r "${BL_LRG_BOLD_CHARS}" \
+                 --format lvgl -o "lrg/lv_font_bl_bold.c" --no-kerning
 
     # LXL fonts (no translation chars) - twice size of L, bold
     # echo "Generating LXL fonts..."

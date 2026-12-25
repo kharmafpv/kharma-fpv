@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "bitmapbuffer.h"
@@ -111,6 +113,7 @@ enum EdgeTxIcon {
   ICON_BUSY,
 
   ICON_USB_PLUGGED,
+  ICON_SD_CARD,
 
   ICON_TIMER_BG,
   ICON_TIMER,

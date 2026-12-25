@@ -69,6 +69,13 @@ ChannelBar::ChannelBar(Window* parent, const rect_t& rect, uint8_t channel,
   checkEvents();
 }
 
+void ChannelBar::setThin(LcdColorIndex barColorIndex)
+{
+  lv_obj_add_flag(valText, LV_OBJ_FLAG_HIDDEN);
+  etx_bg_color(lvobj, COLOR_THEME_SECONDARY2_INDEX);
+  etx_bg_color(bar, barColorIndex);
+}
+
 void ChannelBar::checkEvents()
 {
   Window::checkEvents();

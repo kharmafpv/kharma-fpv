@@ -14,6 +14,8 @@ Lua 위젯이 필요 없습니다. 음성 9가지가 들어 있고 이름으로 
 
 ![모델 설정과 메뉴](docs/kharma/settings.png)
 
+![켤 때, 끌 때, USB 연결, 부트로더, 채널 모니터, 통계](docs/kharma/system.png)
+
 *시뮬레이터 화면입니다.*
 
 > [!IMPORTANT]
@@ -41,6 +43,8 @@ Lua 위젯이 필요 없습니다. 음성 9가지가 들어 있고 이름으로 
 | `kharma-tx16smk3-<버전>.uf2` | 펌웨어 |
 | `kharma-sdcard-<버전>.zip` | SD카드에 넣을 음성, 모델 이미지, Lua 앱 |
 
+이미 KHARMA FPV를 쓰고 있다면 [변경 이력](docs/kharma/CHANGELOG.ko.md)에서 어떤 부품이 바뀌었는지 확인하세요.
+
 **1. SD카드를 백업합니다.** 조종기를 USB로 연결하고 *USB Storage*를 고른 뒤 전체를 컴퓨터에 복사합니다.
 
 **2. SD카드 내용을 넣습니다.** 압축을 풀고 안에 있는 폴더를 SD카드 맨 위에 복사합니다. 이름이 같은 파일은 바뀝니다.
@@ -62,6 +66,7 @@ SD카드 리더기가 훨씬 빠릅니다.
 | | |
 |---|---|
 | 원본 | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
+| KHARMA FPV 버전 | **0.2.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
 | 기반 버전 | **EdgeTX 2.12.5** (태그 [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), 커밋 `0ebe2e98b`) |
 | 브랜치 | 배포 `main`, 개발 `develop` |
 | 지원 조종기 | RadioMaster TX16S MK3 (800x480) |
@@ -73,18 +78,19 @@ SD카드 리더기가 훨씬 빠릅니다.
 
 ### 현재 상태
 
-첫 버전을 제작자의 TX16S MK3에서 쓰고 있으며 화면, 음성, ExpressLRS 설정 화면을 확인했습니다. 조종기 한 대에서
-짧은 시간 시험한 것이니, 비행하기 전에 직접 확인하세요.
+제작자의 TX16S MK3에서 쓰고 있으며 화면, 음성, ExpressLRS 설정 화면을 확인했습니다. 조종기 한 대에서 짧은 시간
+시험한 것이니, 비행하기 전에 직접 확인하세요. *No SD card*와 *Emergency mode* 화면은 컴퓨터에서만 확인했습니다.
 
 ### 지원하는 버전
 
 | 항목 | 지원 | 다음 버전 |
 |---|---|---|
 | EdgeTX | 2.12.5 | 조종기에서 시험한 뒤 추가 |
-| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r16, ExpressLRS 3.6.4 모듈(FCC915)에서 시험 | 버전마다 파일 하나씩 추가: [tools/elrs-theme](tools/elrs-theme/README.md) (영문) |
+| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r16, ExpressLRS 3.6.4 내장 듀얼밴드 모듈에서 시험 | 버전마다 파일 하나씩 추가: [tools/elrs-theme](tools/elrs-theme/README.md) (영문) |
 | Model Locator by RSSI | 1.12 | |
 
 브랜치와 배포 이름, 버전을 추가하는 방법은 [docs/kharma/VERSIONS.md](docs/kharma/VERSIONS.md)(영문)에 있습니다.
+배포마다 바뀐 점은 [변경 이력](docs/kharma/CHANGELOG.ko.md)에 있습니다.
 
 ## EdgeTX와 다른 점
 
@@ -98,6 +104,10 @@ SD카드 리더기가 훨씬 빠릅니다.
 | 상단 표시줄 | 원하는 위젯 | 같음. 기본값은 시계 옆에 전압, 음량, GPS, 신호, 배터리를 한 줄로 표시 |
 | 항목 메뉴 | 화면 가운데 창 | 화면 아래에서 올라오는 창 |
 | 시작 경고(스로틀, 스위치) | 테마 색의 안내 | 화면 전체를 채우는 빨간 경고, 두 가지 모양 |
+| 켤 때 | 로고 | 로고와, 로고 표시 시간에 맞춰 차오르는 막대 |
+| 채널 모니터 | 출력과 믹서를 두 가지 색 막대로 표시 | 채널마다 카드 하나. 흰 막대는 출력, 회색 막대는 믹서 |
+| 통계 | 표와 스로틀 그래프 | 시간, 타이머 3개, 스로틀 그래프를 카드로 표시 |
+| 모델 목록 | 쓰는 모델에 테두리 | 쓰는 모델에 체크 표시, 고른 모델에 테두리 |
 | 음성 | 언어 목록 | 음성 9가지를 폴더 이름으로 선택([음성](#음성) 참고) |
 | 로고 버튼 | EdgeTX 로고 | KHARMA FPV 로고. 누르면 똑같이 빠른 메뉴가 열림 |
 
@@ -187,6 +197,7 @@ Lua 위젯이 나옵니다.
 - `SOUNDS`: 음성
 - `IMAGES`: 모델 이미지
 - `SCRIPTS`: ExpressLRS 설정 화면과 Model Locator
+- `kharma-versions.txt`: 위 부품들의 버전. 버전 화면에 나옵니다
 
 조종기의 USB로 작은 음성 파일 수천 개를 복사하면 느립니다. 약 270MB에 30분이 걸렸습니다. 쓰지 않을 음성은 빼고
 넣어도 됩니다.
@@ -210,14 +221,14 @@ EdgeTX와 그 바탕이 된 프로젝트(OpenTX, th9x, er9x, gruvin9x)의 저작
 빌드를 나눌 때는 같은 라이선스로 소스 코드도 제공해야 합니다. 이 포크에서 고친 파일에는 "Modified by KHARMA FPV"와
 날짜를 적었고, `radio/src/bitmaps/800x480`의 아이콘도 2026년 12월에 바꿨습니다.
 
-아래 항목에는 별도의 조건이 있습니다.
+아래 항목에는 별도의 조건이 있습니다. 출처와 전문은 [docs/kharma/licenses](docs/kharma/licenses/README.md)(영문)에 있습니다.
 
 | 항목 | 라이선스 |
 |---|---|
 | [Inter](https://github.com/rsms/inter) 글꼴(화면 글자) | [SIL Open Font License 1.1](radio/src/fonts/Inter/OFL.txt) |
 | [Antonio](https://fonts.google.com/specimen/Antonio) 글꼴(로고, 경고 화면) | [SIL Open Font License 1.1](radio/src/fonts/Antonio/OFL.txt) |
 | [Lucide](https://lucide.dev) 아이콘 | [ISC License](docs/kharma/licenses/Lucide-ISC.txt) |
-| ExpressLRS 설정 화면, Model Locator | GPLv2, 고친 내용은 파일에 표시 |
+| ExpressLRS 설정 화면, Model Locator | GPLv2, 고친 내용은 파일에 표시. ExpressLRS 프로젝트 자체는 GPLv3 |
 | 음성 | 음성마다 다름. 나나와 미타마는 **GPL이 아니며**, 미타마는 비상업 용도만 가능. [CREDITS.md](sdcard/SOUNDS/CREDITS.md) 참고 |
 | 모델 로고와 문양 | **GPL이 아님.** 각 소유자의 자산. [sdcard/IMAGES/README.md](sdcard/IMAGES/README.md) 참고 |
 

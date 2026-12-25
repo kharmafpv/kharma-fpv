@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include "edgetx.h"
@@ -29,6 +31,9 @@ class ChannelBar : public Window
   ChannelBar(Window* parent, const rect_t& rect, uint8_t channel,
              std::function<int16_t()> getValue, LcdColorIndex barColorIndex,
              LcdColorIndex textColorIndex = COLOR_THEME_SECONDARY1_INDEX);
+
+  // Thin bar without a value, for the channel monitor
+  void setThin(LcdColorIndex barColorIndex);
 
   static LAYOUT_VAL_SCALED(BAR_HEIGHT, 13)
 

@@ -19,7 +19,10 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "board.h"
+#include "strhelpers.h"
 #include "fw_version.h"
 #include "lcd.h"
 #include "etx_lv_theme.h"
@@ -72,6 +75,8 @@ void blExit(void)
   lcdRefreshWait();
 }
 
+#if !defined(FIRMWARE_FORMAT_UF2) || LCD_W != 800
+
 static void bootloaderDrawTitle(const char* text)
 {
   lcd.drawText(LCD_W / 2, TITLE_Y1, text, CENTERED | BL_FOREGROUND);
@@ -97,6 +102,8 @@ static void bootloaderDrawBackground()
 {
   lcd.clear(BL_BACKGROUND);
 }
+
+#endif
 
 bool bootloaderRadioMenu(uint32_t menuItem, event_t event)
 {
@@ -147,7 +154,141 @@ bool bootloaderRadioMenu(uint32_t menuItem, event_t event)
 #endif
 }
 
-#if defined(FIRMWARE_FORMAT_UF2)
+#if defined(FIRMWARE_FORMAT_UF2) && LCD_W == 800
+
+// KHARMA FPV design. Only text and filled shapes are used here, so that the
+// bootloader needs no other drawing code than before.
+
+// Shades of grey, from 0 to 255
+static constexpr uint8_t G_BG = 25, G_CARD = 41, G_TRACK = 66, G_TEXT = 239;
+
+#define GREY(g)     COLOR2FLAGS(RGB(g, g, g))
+#define BL_BG       GREY(G_BG)
+#define BL_TEXT     GREY(G_TEXT)
+#define BL_TEXT2    GREY(165)
+#define BL_LOGO     "A"  // in lv_font_bl_icons
+#define BL_USB_SIGN "B"
+
+static constexpr coord_t CARD_X = 60, CARD_Y = 116, CARD_W = 680, CARD_H = 300;
+static constexpr coord_t DISC_D = 88, USB_SIGN_H = 44;
+static constexpr coord_t BAR_X = CARD_X + 50, BAR_Y = 262, BAR_W = CARD_W - 100, BAR_H = 14;
+
+void bootloaderInitScreen()
+{
+  lcdInitDisplayDriver();
+  backlightEnable(BACKLIGHT_LEVEL_MAX);
+}
+
+// LVGL is built without rounded corners here, and the bootloader has no room
+// for pictures of them: draw the rows one by one, with smooth ends
+static void drawRounded(coord_t x, coord_t y, coord_t w, coord_t h, coord_t r,
+                        uint8_t color, uint8_t background)
+{
+  lcd.drawSolidFilledRect(x, y + r, w, h - r * 2, GREY(color));
+
+  for (coord_t row = 0; row < r; row += 1) {
+    coord_t y2 = y + h - 1 - row;
+    coord_t col = 0;
+    for (; col < r; col += 1) {
+      // How many of the 4 x 4 points in this pixel are in the circle
+      int in = 0;
+      for (int i = 0; i < 16; i += 1) {
+        int dx = (r - col) * 8 - 1 - (i % 4) * 2;
+        int dy = (r - row) * 8 - 1 - (i / 4) * 2;
+        if (dx * dx + dy * dy <= r * r * 64) in += 1;
+      }
+      if (in == 16) break;
+      if (in > 0) {
+        uint8_t g = background + (color - background) * in / 16;
+        for (coord_t px : {(coord_t)(x + col), (coord_t)(x + w - 1 - col)}) {
+          lcd.drawSolidFilledRect(px, row + y, 1, 1, GREY(g));
+          lcd.drawSolidFilledRect(px, y2, 1, 1, GREY(g));
+        }
+      }
+    }
+    if (w > col * 2) {
+      lcd.drawSolidFilledRect(x + col, y + row, w - col * 2, 1, GREY(color));
+      lcd.drawSolidFilledRect(x + col, y2, w - col * 2, 1, GREY(color));
+    }
+  }
+}
+
+static void bootloaderDrawFrame(bool readVersion)
+{
+  // The flash memory must not be read while it is written
+  static char version[48] = "";
+  if (readVersion) {
+    const char* v = getFirmwareVersion();
+    if (v) {
+      // Leave out the name of the radio
+      constexpr char prefix[] = "edgetx-" FLAVOUR "-";
+      constexpr char kharma[] = "kharma-";
+      if (!strncmp(v, prefix, sizeof(prefix) - 1)) v += sizeof(prefix) - 1;
+      char* s = strAppend(version, "Firmware ");
+      if (!strncmp(v, kharma, sizeof(kharma) - 1)) {
+        v += sizeof(kharma) - 1;
+        s = strAppend(s, "KHARMA FPV ");
+      }
+      strAppend(s, v, sizeof(version) - 21);
+    } else {
+      strAppend(version, TR_BL_NO_VERSION);
+    }
+  }
+
+  lcd.clear(BL_BG);
+  lcd.drawText(16, 16, BL_LOGO, FONT(XXL) | BL_TEXT);
+  lcd.drawText(92, 14, "Bootloader", FONT(BOLD) | BL_TEXT);
+  lcd.drawText(92, 52, version, BL_TEXT2);
+  drawRounded(CARD_X, CARD_Y, CARD_W, CARD_H, 24, G_CARD, G_BG);
+}
+
+static void bootloaderDrawMessage(const char* title, const char* text)
+{
+  constexpr coord_t y = CARD_Y + 36;
+  drawRounded((LCD_W - DISC_D) / 2, y, DISC_D, DISC_D, DISC_D / 2, G_TEXT, G_CARD);
+  lcd.drawText(LCD_W / 2, y + (DISC_D - USB_SIGN_H) / 2, BL_USB_SIGN, FONT(XXL) | CENTERED | BL_BG);
+  lcd.drawText(LCD_W / 2, y + DISC_D + 24, title, FONT(BOLD) | CENTERED | BL_TEXT);
+  lcd.drawText(LCD_W / 2, y + DISC_D + 70, text, CENTERED | BL_TEXT2);
+}
+
+void bootloaderDrawDFUScreen()
+{
+  bootloaderDrawFrame(true);
+  bootloaderDrawMessage("DFU mode", "Connected to the computer");
+}
+
+void bootloaderDrawScreen(BootloaderState st, int opt, const char* str)
+{
+  bootloaderDrawFrame(st == ST_START || st == ST_USB);
+
+  if (st == ST_START) {
+    bootloaderDrawMessage("Connect USB", "Use a USB cable to connect the radio to a computer");
+    lcd.drawText(LCD_W / 2, 430, "Hold " BL_EXIT_KEY " to exit", CENTERED | BL_TEXT2);
+  } else if (st == ST_USB) {
+    bootloaderDrawMessage("Ready to install", "Copy the .uf2 file to the EDGETX_UF2 drive");
+    lcd.drawText(LCD_W / 2, 430, "Do not eject the SD card drive while copying", CENTERED | BL_TEXT2);
+  } else if (st == ST_FLASHING || st == ST_FLASH_DONE) {
+    bool done = (st == ST_FLASH_DONE);
+    if (done || opt > 100) opt = 100;
+    if (opt < 0) opt = 0;
+
+    lcd.drawText(BAR_X, BAR_Y - 60, done ? "Writing complete" : "Writing firmware", FONT(BOLD) | BL_TEXT);
+    char pct[8];
+    strAppend(strAppendUnsigned(pct, opt), "%");
+    lcd.drawText(BAR_X + BAR_W, BAR_Y - 60, pct, FONT(BOLD) | RIGHT | BL_TEXT);
+
+    drawRounded(BAR_X, BAR_Y, BAR_W, BAR_H, BAR_H / 2, G_TRACK, G_CARD);
+    coord_t w = BAR_W * opt / 100;
+    if (w > 0)
+      drawRounded(BAR_X, BAR_Y, w < BAR_H ? BAR_H : w, BAR_H, BAR_H / 2, G_TEXT, G_CARD);
+
+    lcd.drawText(BAR_X, BAR_Y + 38,
+                 done ? "Unplug USB to restart the radio" : "Do not turn off the radio or unplug USB",
+                 done ? BL_TEXT : BL_TEXT2);
+  }
+}
+
+#elif defined(FIRMWARE_FORMAT_UF2)
 
 void bootloaderInitScreen()
 {

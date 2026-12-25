@@ -19,7 +19,13 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
+
+#include "bitmaps.h"
+
+class Window;
 
 void drawFatalErrorScreen(const char* message);
 void runFatalErrorScreen(const char* message);
@@ -29,3 +35,10 @@ void drawSleepBitmap();
 void drawShutdownAnimation(uint32_t duration, uint32_t totalDuration,
                            const char* message);
 void cancelShutdownAnimation();
+
+// Move the bar on the splash screen
+void updateSplash();
+
+// Logo and a card with a picture and a message, on a full screen window
+void buildInfoScreen(Window* parent, EdgeTxIcon icon, const char* title,
+                     const char* line1, const char* line2);

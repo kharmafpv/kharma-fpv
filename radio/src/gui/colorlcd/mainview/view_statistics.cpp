@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "view_statistics.h"
 #include "os/task.h"
 
@@ -28,10 +30,6 @@
 #include "mixer_scheduler.h"
 #include "lua/lua_states.h"
 #include "quick_menu.h"
-
-static const lv_coord_t col_dsc[] = {LV_GRID_FR(1), LV_GRID_FR(1),
-                                     LV_GRID_FR(1), LV_GRID_FR(1),
-                                     LV_GRID_TEMPLATE_LAST};
 
 #if LANDSCAPE
 static const lv_coord_t dbg_4col_dsc[] = {LV_GRID_FR(2), LV_GRID_FR(3),
@@ -49,9 +47,7 @@ static const lv_coord_t row_dsc[] = {LV_GRID_CONTENT, LV_GRID_TEMPLATE_LAST};
 static LAYOUT_ORIENTATION(DBG_COL_CNT, 4, 3)
 static LAYOUT_ORIENTATION(DBG_B_WIDTH, (LCD_W - 20) / 4, (LCD_W - 20) / 2)
 static LAYOUT_VAL_SCALED(DBG_B_HEIGHT, 20)
-static LAYOUT_ORIENTATION(CV_SCALE, 3, 4)
-#define CV_WIDTH MAXTRACE
-#define CV_HEIGHT (CV_SCALE * EdgeTxStyles::UI_ELEMENT_HEIGHT + PAD_SMALL + 1)
+static constexpr coord_t CV_MAX = 32;  // Highest value in the throttle trace
 static LAYOUT_VAL_SCALED(RST_BTN_H, 24)
 
 template <class T>
@@ -79,23 +75,13 @@ class ThrottleCurveWindow : public Window
  public:
   ThrottleCurveWindow(Window* parent, const rect_t& rect) : Window(parent, rect)
   {
-    lv_coord_t x, h = height();
-    int i;
+    setWindowFlag(NO_FOCUS);
 
-    axis[0] = {0, 0};
-    axis[1] = {0, (lv_coord_t)(h - PAD_THREE)};
-    axis[2] = {(lv_coord_t)width(), (lv_coord_t)(h - PAD_THREE)};
+    axis[0] = {0, (lv_coord_t)(height() - 1)};
+    axis[1] = {(lv_coord_t)width(), (lv_coord_t)(height() - 1)};
     auto axisLine = lv_line_create(lvobj);
-    etx_obj_add_style(axisLine, styles->div_line_black, LV_PART_MAIN);
-    lv_line_set_points(axisLine, axis, 3);
-
-    for (x = 0, i = 0; x < width(); x += 6, i += 2) {
-      ticks[i] = {x, (lv_coord_t)(h - PAD_SMALL - 1)};
-      ticks[i + 1] = {x, h};
-      auto tick = lv_line_create(lvobj);
-      lv_line_set_points(tick, &ticks[i], 2);
-      etx_obj_add_style(tick, styles->div_line_black, LV_PART_MAIN);
-    }
+    etx_obj_add_style(axisLine, styles->div_line, LV_PART_MAIN);
+    lv_line_set_points(axisLine, axis, 2);
 
     line = lv_line_create(lvobj);
     etx_obj_add_style(line, styles->graph_line, LV_PART_MAIN);
@@ -109,28 +95,42 @@ class ThrottleCurveWindow : public Window
     if (previousTraceWr != traceWr) {
       previousTraceWr = traceWr;
 
-      graphSize = 0;
-      uint16_t traceRd = traceWr > width() ? traceWr % width() : 0;
-      for (lv_coord_t x = 0; x < width() && traceRd < traceWr; x += 1) {
-        uint8_t h = s_traceBuf[traceRd];
-        lv_coord_t y = height() - PAD_THREE - CV_SCALE * h;
-        graph[x] = {x, y};
-        graphSize += 1;
-        traceRd += 1;
-        if (traceRd >= width()) traceRd = 0;
+      // The newest values that fit, oldest first
+      int size = min<int>(min<int>(traceWr, MAXTRACE), width());
+      for (int x = 0; x < size; x += 1) {
+        uint8_t val = s_traceBuf[(traceWr - size + x) % MAXTRACE];
+        graph[x] = {(lv_coord_t)x, (lv_coord_t)((height() - PAD_THREE) * (CV_MAX - min<int>(val, CV_MAX)) / CV_MAX)};
       }
-      lv_line_set_points(line, graph, graphSize);
+      lv_line_set_points(line, graph, size);
     }
   }
 
  protected:
   unsigned previousTraceWr = 0;
   lv_point_t graph[MAXTRACE];
-  lv_point_t axis[3];
-  lv_point_t ticks[((MAXTRACE + 3) / 6) * 2];
+  lv_point_t axis[2];
   lv_obj_t* line = nullptr;
-  int16_t graphSize = 0;
 };
+
+static LAYOUT_VAL_SCALED(STAT_CARD_H, 48)
+
+static Window* statCard(Window* parent, const rect_t& rect, const char* title,
+                        std::function<std::string()> value = nullptr)
+{
+  auto card = new Window(parent, rect);
+  card->setWindowFlag(NO_FOCUS);
+  etx_solid_bg(card->getLvObj(), COLOR_THEME_PRIMARY2_INDEX);
+  lv_obj_set_style_radius(card->getLvObj(), PAD_LARGE, LV_PART_MAIN);
+
+  coord_t w = rect.w - PAD_LARGE * 2;
+  new StaticText(card, {PAD_LARGE, PAD_SMALL, w, LV_SIZE_CONTENT}, title,
+                 COLOR_THEME_DISABLED_INDEX, FONT(XS));
+  if (value)
+    new DynamicText(card, {PAD_LARGE, (coord_t)(rect.h - EdgeTxStyles::STD_FONT_HEIGHT - PAD_SMALL),
+                           w, EdgeTxStyles::STD_FONT_HEIGHT},
+                    value, COLOR_THEME_PRIMARY1_INDEX, FONT(BOLD));
+  return card;
+}
 
 StatisticsViewPage::StatisticsViewPage(PageDef& pageDef) :
     PageGroupItem(pageDef)
@@ -139,75 +139,57 @@ StatisticsViewPage::StatisticsViewPage(PageDef& pageDef) :
 
 void StatisticsViewPage::build(Window* window)
 {
-  window->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_ZERO);
-  window->padLeft(PAD_SMALL);
-  window->padRight(PAD_SMALL);
+  window->padAll(PAD_ZERO);
 
-  FlexGridLayout grid(col_dsc, row_dsc, PAD_ZERO);
+  constexpr coord_t GAP = PAD_MEDIUM;
+  constexpr coord_t FULL_W = LCD_W - PAD_MEDIUM * 2;
+  coord_t y = 0;
 
-  auto line = window->newLine(grid);
-  line->padAll(PAD_ZERO);
-
-  // Session data
-  new StaticText(line, rect_t{}, STR_SESSION);
-  new DynamicText(
-      line, rect_t{}, [] { return getTimerString(sessionTimer); });
-
-  // Battery data
-  new StaticText(line, rect_t{}, STR_BATT_LABEL);
-  new DynamicText(
-      line, rect_t{},
-      [] { return getTimerString(g_eeGeneral.globalTimer + sessionTimer); });
-
-  line = window->newLine(grid);
-  line->padAll(PAD_ZERO);
-
-  // Throttle
-  new StaticText(line, rect_t{}, STR_THROTTLE_LABEL);
-  new DynamicText(
-      line, rect_t{}, [] { return getTimerString(s_timeCumThr); });
-
-  // Throttle %  data
-  new StaticText(line, rect_t{}, STR_THROTTLE_PERCENT_LABEL);
-  new DynamicText(
-      line, rect_t{}, [] { return getTimerString(s_timeCum16ThrP / 16); });
-
-  line = window->newLine(grid);
-  line->padAll(PAD_ZERO);
+  // Session, battery and throttle times
+  constexpr int COLS = LANDSCAPE ? 4 : 2;
+  coord_t w = (FULL_W - GAP * (COLS - 1)) / COLS;
+  auto cell = [&](int i, const char* title, std::function<std::string()> value) {
+    statCard(window, {(coord_t)(PAD_MEDIUM + (i % COLS) * (w + GAP)),
+                      (coord_t)(y + (i / COLS) * (STAT_CARD_H + GAP)), w, STAT_CARD_H},
+             title, std::move(value));
+  };
+  cell(0, STR_SESSION, [] { return getTimerString(sessionTimer); });
+  cell(1, STR_BATT_LABEL,
+       [] { return getTimerString(g_eeGeneral.globalTimer + sessionTimer); });
+  cell(2, STR_THROTTLE_LABEL, [] { return getTimerString(s_timeCumThr); });
+  cell(3, STR_THROTTLE_PERCENT_LABEL,
+       [] { return getTimerString(s_timeCum16ThrP / 16); });
+  y += (4 / COLS) * (STAT_CARD_H + GAP);
 
   // Timers
-  new StaticText(line, rect_t{}, STR_TIMER_LABEL);
-  for (int i = 0; i < TIMERS; i += 1)
-    new DynamicText(
-        line, rect_t{}, [=] { return getTimerString(timersStates[i].val); });
-
-  line = window->newLine(grid);
-  line->padAll(PAD_ZERO);
-  line->padTop(3);
+  w = (FULL_W - GAP * (TIMERS - 1)) / TIMERS;
+  for (int i = 0; i < TIMERS; i += 1) {
+    std::string title = std::string(STR_TIMER_LABEL) + " " + std::to_string(i + 1);
+    statCard(window, {(coord_t)(PAD_MEDIUM + i * (w + GAP)), y, w, STAT_CARD_H},
+             title.c_str(), [=] { return getTimerString(timersStates[i].val); });
+  }
+  y += STAT_CARD_H + GAP;
 
   // Throttle curve
-  auto curve = new ThrottleCurveWindow(line, {0, 0, CV_WIDTH, CV_HEIGHT});
-
-  lv_obj_set_grid_cell(curve->getLvObj(), LV_GRID_ALIGN_CENTER, 0, 4,
-                       LV_GRID_ALIGN_CENTER, 0, 1);
-
-  line = window->newLine(grid);
-  line->padAll(PAD_SMALL);
+  constexpr coord_t BTN_H = EdgeTxStyles::UI_ELEMENT_HEIGHT;
+  constexpr coord_t TITLE_H = EdgeTxStyles::STD_FONT_HEIGHT;
+  coord_t h = max<coord_t>(window->height() - y - GAP * 2 - BTN_H, LAYOUT_SCALE(80));
+  auto card = statCard(window, {PAD_MEDIUM, y, FULL_W, h}, STR_THROTTLE_LABEL);
+  new ThrottleCurveWindow(card, {PAD_LARGE, TITLE_H + PAD_SMALL, FULL_W - PAD_LARGE * 2,
+                                 (coord_t)(h - TITLE_H - PAD_SMALL - PAD_LARGE)});
+  y += h + GAP;
 
   // Reset
-  auto btn = new TextButton(line, rect_t{0, 0, 0, RST_BTN_H}, STR_MENUTORESET,
-                            [=]() -> uint8_t {
-                              g_eeGeneral.globalTimer = 0;
-                              storageDirty(EE_GENERAL);
-                              sessionTimer = 0;
-                              s_timeCumThr = 0;
-                              s_timeCum16ThrP = 0;
-                              s_traceWr = 0;
-                              return 0;
-                            });
-
-  lv_obj_set_grid_cell(btn->getLvObj(), LV_GRID_ALIGN_STRETCH, 0, 4,
-                       LV_GRID_ALIGN_START, 0, 1);
+  new TextButton(window, rect_t{PAD_MEDIUM, y, FULL_W, BTN_H}, STR_RESET,
+                 [=]() -> uint8_t {
+                   g_eeGeneral.globalTimer = 0;
+                   storageDirty(EE_GENERAL);
+                   sessionTimer = 0;
+                   s_timeCumThr = 0;
+                   s_timeCum16ThrP = 0;
+                   s_traceWr = 0;
+                   return 0;
+                 });
 }
 
 DebugViewPage::DebugViewPage(PageDef& pageDef) :

@@ -597,8 +597,13 @@ void ThemeSetupPage::setupListbox(Window *window, rect_t r,
   listBox->setActiveItem(tp->getThemeIndex());
   // Built in themes only - pressing one activates it
   auto activate = [=]() {
-    setSelected(tp);
     auto idx = listBox->getSelected();
+    if (idx < 0 || idx >= (int)listBox->getRowCount()) {
+      // Pressed below the last theme
+      listBox->setSelected(tp->getThemeIndex(), true);
+      return;
+    }
+    setSelected(tp);
     tp->applyTheme(idx);
     tp->setDefaultTheme(idx);
     listBox->setActiveItem(idx);

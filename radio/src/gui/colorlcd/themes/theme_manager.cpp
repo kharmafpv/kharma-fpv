@@ -27,6 +27,7 @@
 #include "../../storage/yaml/yaml_bits.h"
 #include "../../storage/yaml/yaml_tree_walker.h"
 #include "etx_lv_theme.h"
+#include "startup_shutdown.h"
 #include "topbar.h"
 #include "view_main.h"
 #include "storage/sdcard_yaml.h"
@@ -601,6 +602,6 @@ UsbSDConnected::UsbSDConnected() :
   etx_solid_bg(lvobj, COLOR_THEME_SECONDARY3_INDEX);
   new HeaderDateTime(this, LCD_W - TopBar::HDR_DATE_XO, PAD_MEDIUM);
 
-  auto icon = new StaticIcon(this, 0, 0, ICON_USB_PLUGGED, COLOR_THEME_PRIMARY1_INDEX);
-  lv_obj_center(icon->getLvObj());
+  buildInfoScreen(this, ICON_USB_PLUGGED, "USB storage", "Connected to the computer",
+                  "Eject the drive before you unplug USB");
 }

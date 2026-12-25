@@ -15,6 +15,8 @@ by name.
 
 ![Model settings and menu](docs/kharma/settings.png)
 
+![Power on, power off, USB, bootloader, channel monitor and statistics](docs/kharma/system.png)
+
 *Images from the simulator.*
 
 > [!IMPORTANT]
@@ -43,6 +45,8 @@ Download both files from the [latest release](https://github.com/kharmafpv/kharm
 | `kharma-tx16smk3-<version>.uf2` | Firmware |
 | `kharma-sdcard-<version>.zip` | SD card content: voices, model images and Lua apps |
 
+If you already use KHARMA FPV, the [changelog](docs/kharma/CHANGELOG.md) says which parts changed.
+
 **1. Back up the SD card.** Connect the radio by USB, choose *USB Storage*, and copy everything to your computer.
 
 **2. Copy the SD card content.** Unzip the file and copy the folders inside it to the root of the SD card. Files with
@@ -64,6 +68,7 @@ the card, delete it. An SD card reader is much faster than the radio's USB conne
 | | |
 |---|---|
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
+| KHARMA FPV version | **0.2.0**. The version of each part is on the last tab of **Radio Settings** |
 | Base version | **EdgeTX 2.12.5** (tag [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), commit `0ebe2e98b`) |
 | Branches | `main` for releases, `develop` for daily work |
 | Target radio | RadioMaster TX16S MK3 (800x480) |
@@ -76,18 +81,20 @@ This is the experience on one radio; the cause has not been identified.
 
 ## Status
 
-The first version runs on the author's TX16S MK3: screens, voices, and the ExpressLRS script were checked there.
-That is one radio and a short time, so do your own checks before you fly.
+The author uses it on a TX16S MK3. Screens, voices and the ExpressLRS script were checked there. That is one radio
+and a short time, so do your own checks before you fly. The *No SD card* and *Emergency mode* screens were only
+checked on a computer.
 
 ## Supported versions
 
 | Part | Supported now | Later versions |
 |---|---|---|
 | EdgeTX | 2.12.5 | Added after testing on a radio |
-| ExpressLRS settings script (`elrsV3.lua`) | Lua r16, tested with an ExpressLRS 3.6.4 module (FCC915) | One file per version in [tools/elrs-theme](tools/elrs-theme/README.md) |
+| ExpressLRS settings script (`elrsV3.lua`) | Lua r16, tested with ExpressLRS 3.6.4 on the internal dual-band module | One file per version in [tools/elrs-theme](tools/elrs-theme/README.md) |
 | Model Locator by RSSI | 1.12 | |
 
-Branches, release names and the steps to add a version are in [docs/kharma/VERSIONS.md](docs/kharma/VERSIONS.md).
+Branches, release names and the steps to add a version are in [docs/kharma/VERSIONS.md](docs/kharma/VERSIONS.md). Changes in each release are in the
+[changelog](docs/kharma/CHANGELOG.md).
 
 ## What is different from EdgeTX
 
@@ -101,6 +108,10 @@ Menus, page order, keys and touch gestures work as in EdgeTX 2.12.5. These thing
 | Top bar | Widgets of your choice | Same, with voltage, volume, GPS, signal and battery in one row next to the clock by default |
 | Item menus | Window in the middle | Sheet at the bottom of the screen |
 | Startup warnings (throttle, switches) | Message in the theme colors | Red full-screen warning, two designs |
+| Power on | Logo | Logo with a bar that shows how much of the splash time has passed |
+| Channel monitor | Output and mixer bars in two colors | One card per channel: white bar for the output, gray bar for the mixer |
+| Statistics | Table and throttle graph | Cards for the times, three timers and the throttle graph |
+| Model list | Border on the model in use | Check mark on the model in use, border on the one you selected |
 | Voice | Language list | Nine voices, listed by folder name (see [Voices](#voices)) |
 | Logo button | EdgeTX logo | KHARMA FPV logo. It still opens the quick menu |
 
@@ -192,6 +203,7 @@ The folder [`sdcard`](sdcard) in this repository and `kharma-sdcard-<version>.zi
 - `SOUNDS`: voices
 - `IMAGES`: model images
 - `SCRIPTS`: the ExpressLRS settings script and Model Locator
+- `kharma-versions.txt`: versions of these parts, shown on the version page
 
 Copying thousands of small sound files over the radio's USB connection is slow: about 270 MB took half an hour.
 You can leave out the voices you do not want.
@@ -216,14 +228,14 @@ on (OpenTX, th9x, er9x, gruvin9x) are kept in the source files. If you share a b
 also offer its source code under the same license. Files changed by this fork carry a "Modified by KHARMA FPV"
 note with the date. The icons in `radio/src/bitmaps/800x480` were also replaced in December 2026.
 
-These parts have their own terms:
+These parts have their own terms. Sources and full texts are in [docs/kharma/licenses](docs/kharma/licenses/README.md).
 
 | Part | License |
 |---|---|
 | [Inter](https://github.com/rsms/inter) font (interface text) | [SIL Open Font License 1.1](radio/src/fonts/Inter/OFL.txt) |
 | [Antonio](https://fonts.google.com/specimen/Antonio) font (logo and warning screens) | [SIL Open Font License 1.1](radio/src/fonts/Antonio/OFL.txt) |
 | [Lucide](https://lucide.dev) icons | [ISC License](docs/kharma/licenses/Lucide-ISC.txt) |
-| ExpressLRS script and Model Locator | GPLv2, changes are marked in the files |
+| ExpressLRS script and Model Locator | GPLv2, changes are marked in the files. The ExpressLRS project itself is GPLv3 |
 | Voice packs | Different terms for each voice. Nana and Mitama are **not GPL**, and Mitama is for non-commercial use only. See [sdcard/SOUNDS/CREDITS.md](sdcard/SOUNDS/CREDITS.md) |
 | Model logos and emblems | **Not GPL**, property of their owners, see [sdcard/IMAGES/README.md](sdcard/IMAGES/README.md) |
 

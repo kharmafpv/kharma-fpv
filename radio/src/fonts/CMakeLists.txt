@@ -1,3 +1,4 @@
+# Modified by KHARMA FPV, 2026-12-25: interface redesign
 #
 # LVGL fonts
 #
@@ -16,8 +17,11 @@ file(GLOB LVGL_FONTS
 
 set(LVGL_FONT_SOURCES ${LVGL_FONTS} PARENT_SCOPE)
 
-set(LVGL_FONT_SOURCES_MINIMAL
-  fonts/lvgl/${FONT_DIR}/lv_font_bl.c
-  PARENT_SCOPE
-)
+set(LVGL_FONT_SOURCES_MINIMAL fonts/lvgl/${FONT_DIR}/lv_font_bl.c)
+if (FONT_DIR STREQUAL lrg)
+  list(APPEND LVGL_FONT_SOURCES_MINIMAL
+    fonts/lvgl/${FONT_DIR}/lv_font_bl_bold.c
+    fonts/lvgl/${FONT_DIR}/lv_font_bl_icons.c)
+endif()
+set(LVGL_FONT_SOURCES_MINIMAL ${LVGL_FONT_SOURCES_MINIMAL} PARENT_SCOPE)
 

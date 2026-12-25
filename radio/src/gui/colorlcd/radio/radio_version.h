@@ -29,6 +29,4 @@ class RadioVersionPage: public PageGroupItem
   RadioVersionPage(PageDef& pageDef);
 
   void build(Window * window) override;
-
-  static LAYOUT_VAL_SCALED(QR_SZ, 150)
 };

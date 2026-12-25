@@ -9,11 +9,40 @@
 | `release/<version>` | Final checks before a release, then merged into `main` and `develop` |
 | `support/<EdgeTX version>` | Fixes for an older EdgeTX version, created when `develop` moves to a newer one |
 
-## Release names
+## Version numbers
 
-`v<EdgeTX version>-kharma.<number>`, for example `v2.12.5-kharma.1`. The number starts again at 1 for each
-EdgeTX version. Every release lists its EdgeTX version, the supported ExpressLRS script versions, and what was
-tested on a radio.
+KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.2.0, based on EdgeTX 2.12.5**. The tag is
+`kharma-v0.2.0`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
+and counts as 0.1.0.
+
+Each part has its own version too:
+
+| Part | Where it is | In `kharma-versions.txt` |
+|---|---|---|
+| Firmware: interface and themes | `.uf2` file | `firmware` |
+| Bootloader | `.uf2` file | `bootloader` |
+| Voices | SD card, `SOUNDS` | `voices` |
+| Images | SD card, `IMAGES` | `images` |
+| ExpressLRS script | SD card, `SCRIPTS/TOOLS` | `elrs-script` |
+| Model Locator | SD card, `SCRIPTS/TOOLS` | `model-locator` |
+
+- `kharma` is the version of the whole release and goes up with every release.
+- A part goes up only when that part changes.
+- Last number: fixes only. Middle number: something added or changed, or a newer EdgeTX 2.12.x. First number: users
+  have to set something up again, or a new EdgeTX series such as 2.13.
+- The firmware of the ExpressLRS module is not part of this project. Release notes say which version was tested.
+
+All numbers are in one file, [`sdcard/kharma-versions.txt`](../../sdcard/kharma-versions.txt). The firmware build, the
+file names and the version page on the radio use it.
+
+## Make a release
+
+1. Change the numbers in `sdcard/kharma-versions.txt`.
+2. Add the release to [CHANGELOG.md](CHANGELOG.md) and [CHANGELOG.ko.md](CHANGELOG.ko.md), with the table of parts and
+   what users have to do.
+3. Build with `tools/kharma-build.sh <new folder>`, install it on a radio and check it.
+4. Commit, merge into `main`, tag `kharma-v<version>`, and build the release files from that commit.
+5. The release notes come from the changelog. Say what was tested on a radio and what was not.
 
 ## Add an EdgeTX version
 

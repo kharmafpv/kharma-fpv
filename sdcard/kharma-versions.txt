@@ -1,0 +1,9 @@
+# Versions of KHARMA FPV and its parts. This is the only place to change them.
+# Rules: docs/kharma/VERSIONS.md. The radio reads this file for the SD card parts.
+kharma=0.2.0
+firmware=0.2.0
+bootloader=0.2.0
+voices=0.1.0
+images=0.1.0
+elrs-script=0.1.0 Lua r16
+model-locator=0.1.0 Based on 1.12

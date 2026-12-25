@@ -22,7 +22,7 @@ supported.
 
 | Script version | File | Notes |
 |---|---|---|
-| Lua r16 | `versions/r16.py` | Unmodified script only, checked by SHA-256. Tested with an ExpressLRS 3.6.4 module (FCC915) |
+| Lua r16 | `versions/r16.py` | Unmodified script only, checked by SHA-256. Tested with ExpressLRS 3.6.4 on the internal dual-band module of the TX16S MK3 |
 
 ## Add a version
 
@@ -35,4 +35,5 @@ supported.
 
 The shared drawing functions are in `ui.lua`. A change there affects every version, so test all of them.
 
-The ExpressLRS script is licensed under GPLv2, and so are the output and this tool.
+The ExpressLRS script says GPLv2 in its header, and the output and this tool use the same license. The ExpressLRS
+project itself is under GPLv3. Both texts are in [docs/kharma/licenses](../../docs/kharma/licenses/README.md).

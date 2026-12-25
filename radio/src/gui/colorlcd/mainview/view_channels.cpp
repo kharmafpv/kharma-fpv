@@ -44,32 +44,117 @@ class ChannelsViewFooter : public Window
   {
     etx_solid_bg(lvobj, COLOR_THEME_SECONDARY3_INDEX);
 
-    auto w =
-        new Window(this, {PAD_MEDIUM, PAD_SMALL, LEG_COLORBOX + PAD_TINY, LEG_COLORBOX + PAD_TINY});
-    w->setWindowFlag(NO_FOCUS);
-    etx_solid_bg(w->getLvObj(), COLOR_THEME_SECONDARY3_INDEX);
-    w = new Window(w, {1, 1, LEG_COLORBOX, LEG_COLORBOX});
-    w->setWindowFlag(NO_FOCUS);
-    etx_solid_bg(w->getLvObj(), COLOR_THEME_ACTIVE_INDEX);
-
-    new StaticText(this, {LEG_COLORBOX + PAD_MEDIUM + PAD_SMALL, PAD_TINY, LV_SIZE_CONTENT, TXT_H}, STR_MONITOR_OUTPUT_DESC, COLOR_THEME_PRIMARY1_INDEX);
-
-    int x = getTextWidth(STR_MONITOR_OUTPUT_DESC) + LEG_COLORBOX + PAD_MEDIUM * 2;
-
-    w = new Window(this, {x + PAD_MEDIUM, PAD_SMALL, LEG_COLORBOX + PAD_TINY, LEG_COLORBOX + PAD_TINY});
-    w->setWindowFlag(NO_FOCUS);
-    etx_solid_bg(w->getLvObj(), COLOR_THEME_SECONDARY3_INDEX);
-    w = new Window(w, {1, 1, LEG_COLORBOX, LEG_COLORBOX});
-    w->setWindowFlag(NO_FOCUS);
-    etx_solid_bg(w->getLvObj(), COLOR_THEME_FOCUS_INDEX);
-
-    new StaticText(this, {x + LEG_COLORBOX + PAD_MEDIUM + PAD_SMALL, PAD_TINY, LV_SIZE_CONTENT, TXT_H},
-                   STR_MONITOR_MIXER_DESC, COLOR_THEME_PRIMARY1_INDEX);
+    coord_t x = addLegend(PAD_LARGE, STR_MONITOR_OUTPUT_DESC, COLOR_THEME_FOCUS_INDEX);
+    addLegend(x + PAD_LARGE * 2, STR_MONITOR_MIXER_DESC, COLOR_THEME_DISABLED_INDEX);
   }
 
-  static LAYOUT_VAL_SCALED(LEG_COLORBOX, 14)
-  static LAYOUT_VAL_SCALED(TXT_H, 18)
-  static constexpr coord_t FOOTER_H = LEG_COLORBOX + PAD_SMALL * 2 + PAD_TINY;
+  coord_t addLegend(coord_t x, const char* text, LcdColorIndex color)
+  {
+    auto w = new Window(this, {x, (FOOTER_H - LEG_COLORBOX) / 2, LEG_COLORBOX, LEG_COLORBOX});
+    w->setWindowFlag(NO_FOCUS);
+    etx_solid_bg(w->getLvObj(), color);
+    etx_obj_add_style(w->getLvObj(), styles->circle, LV_PART_MAIN);
+    x += LEG_COLORBOX + PAD_SMALL;
+    new StaticText(this, {x, (FOOTER_H - TXT_H) / 2, LV_SIZE_CONTENT, TXT_H}, text,
+                   COLOR_THEME_DISABLED_INDEX, FONT(XS));
+    return x + getTextWidth(text, 0, FONT(XS));
+  }
+
+  static LAYOUT_VAL_SCALED(LEG_COLORBOX, 8)
+  static LAYOUT_VAL_SCALED(TXT_H, 15)
+  static constexpr coord_t FOOTER_H = TXT_H + PAD_SMALL;
+};
+
+//-----------------------------------------------------------------------------
+
+class ChannelCard : public Window
+{
+ public:
+  ChannelCard(Window* parent, const rect_t& rect, uint8_t channel) :
+      Window(parent, rect), channel(channel)
+  {
+    setWindowFlag(NO_FOCUS);
+    etx_solid_bg(lvobj, COLOR_THEME_PRIMARY2_INDEX);
+    lv_obj_set_style_radius(lvobj, PAD_LARGE, LV_PART_MAIN);
+
+    coord_t w = width() - PAD_LARGE * 2;
+    coord_t barY = height() - MIX_H - OUT_H - PAD_MEDIUM - PAD_TINY;
+    coord_t textY = (barY - ChannelBar::VAL_H) / 2;
+
+    // Number and name
+    char s[LEN_CHANNEL_NAME + 10];
+    strAppendSigned(strAppend(s, STR_CH), channel + 1);
+    new StaticText(this, {PAD_LARGE, textY, NUM_W, ChannelBar::VAL_H}, s,
+                   COLOR_THEME_PRIMARY1_INDEX, FONT(XS));
+    coord_t x = PAD_LARGE + NUM_W;
+    if (g_model.limitData[channel].name[0]) {
+      strAppend(s, g_model.limitData[channel].name, LEN_CHANNEL_NAME);
+      new StaticText(this, {x, textY, NAME_W, ChannelBar::VAL_H}, s,
+                     COLOR_THEME_DISABLED_INDEX, FONT(XS));
+    }
+    x += NAME_W;
+
+    // Overridden and inverted channels
+#if defined(OVERRIDE_CHANNEL_FUNCTION)
+    overrideIcon = new StaticIcon(this, x, textY, ICON_CHAN_MONITOR_LOCKED,
+                                  COLOR_THEME_PRIMARY1_INDEX);
+    overrideIcon->show(safetyCh[channel] != OVERRIDE_CHANNEL_UNDEFINED);
+#endif
+    x += ICON_W;
+    if (limitAddress(channel)->revert)
+      new StaticIcon(this, x, textY, ICON_CHAN_MONITOR_INVERTED,
+                     COLOR_THEME_PRIMARY1_INDEX);
+
+    // Values
+    bool us = g_eeGeneral.ppmunit == PPM_US;
+    x = width() - PAD_LARGE - VAL_W;
+    addValue({x, textY, VAL_W, ChannelBar::VAL_H}, us, COLOR_THEME_PRIMARY1_INDEX);
+    addValue({(coord_t)(x - VAL_W), textY, VAL_W, ChannelBar::VAL_H}, !us, COLOR_THEME_DISABLED_INDEX);
+
+    // Bars
+    (new OutputChannelBar(this, {PAD_LARGE, barY, w, OUT_H}, channel))
+        ->setThin(COLOR_THEME_FOCUS_INDEX);
+    (new MixerChannelBar(this, {PAD_LARGE, (coord_t)(barY + OUT_H + PAD_TINY), w, MIX_H}, channel))
+        ->setThin(COLOR_THEME_DISABLED_INDEX);
+  }
+
+ protected:
+  uint8_t channel;
+
+  static LAYOUT_VAL_SCALED(OUT_H, 7)
+  static LAYOUT_VAL_SCALED(MIX_H, 3)
+  static LAYOUT_VAL_SCALED(NUM_W, 38)
+  static LAYOUT_VAL_SCALED(NAME_W, 50)
+  static LAYOUT_VAL_SCALED(ICON_W, 14)
+  static LAYOUT_VAL_SCALED(VAL_W, 48)
+
+  void addValue(const rect_t& r, bool us, LcdColorIndex color)
+  {
+    uint8_t ch = channel;
+    if (us) {
+      new DynamicNumber<int16_t>(
+          this, r, [=] { return PPM_CH_CENTER(ch) + channelOutputs[ch] / 2; },
+          color, FONT(XS) | RIGHT, "", STR_US);
+    } else if (g_eeGeneral.ppmunit == PPM_PERCENT_PREC1) {
+      new DynamicNumber<int16_t>(
+          this, r, [=] { return calcRESXto1000(channelOutputs[ch]); },
+          color, FONT(XS) | RIGHT | PREC1, "", "%");
+    } else {
+      new DynamicNumber<int16_t>(
+          this, r, [=] { return calcRESXto100(channelOutputs[ch]); },
+          color, FONT(XS) | RIGHT, "", "%");
+    }
+  }
+
+#if defined(OVERRIDE_CHANNEL_FUNCTION)
+  StaticIcon* overrideIcon = nullptr;
+
+  void checkEvents() override
+  {
+    Window::checkEvents();
+    overrideIcon->show(safetyCh[channel] != OVERRIDE_CHANNEL_UNDEFINED);
+  }
+#endif
 };
 
 //-----------------------------------------------------------------------------
@@ -107,12 +192,14 @@ class ChannelsViewPage : public PageGroupItem
       if (ALL_CHANNELS || isChannelUsed(chan)) {
 #if PORTRAIT
         coord_t xPos = PAD_SMALL;
-        coord_t yPos = j * ((window->height() - PAD_LARGE * 3) / rows);
+        coord_t h = (window->height() - PAD_LARGE * 3) / rows;
+        coord_t yPos = j * h;
 #else
         coord_t xPos = (j & 1) ? w + (PAD_SMALL * 2) : PAD_SMALL;
-        coord_t yPos = (j / cols) * ((window->height() - ChannelsViewFooter::FOOTER_H) / rows);
+        coord_t h = (window->height() - ChannelsViewFooter::FOOTER_H) / rows;
+        coord_t yPos = (j / cols) * h;
 #endif
-        new ComboChannelBar(window, {xPos, yPos, w, CHANS_H}, chan);
+        new ChannelCard(window, {xPos, yPos, w, (coord_t)(h - PAD_SMALL)}, chan);
 
         j += 1;
       }

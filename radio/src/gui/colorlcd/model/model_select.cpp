@@ -68,9 +68,13 @@ class ModelButton : public Button
     padAll(PAD_ZERO);
     lv_obj_set_style_radius(lvobj, hasImage() ? (coord_t)CARD_RADIUS : EdgeTxStyles::UI_ELEMENT_HEIGHT / 2, LV_PART_MAIN);
 
-    // The active model keeps its card color, so that the picture stays visible
-    if (hasImage())
-      etx_bg_color(lvobj, COLOR_THEME_PRIMARY2_INDEX, LV_STATE_CHECKED);
+    // The active model keeps its card color, so that its name and picture stay
+    // visible. It is marked with a tick, only the focused model has a border.
+    etx_bg_color(lvobj, COLOR_THEME_PRIMARY2_INDEX, LV_STATE_CHECKED);
+    etx_obj_add_style(lvobj, styles->border_color[COLOR_THEME_PRIMARY2_INDEX],
+                      LV_PART_MAIN | LV_STATE_CHECKED);
+    etx_obj_add_style(lvobj, styles->border_color[COLOR_THEME_FOCUS_INDEX],
+                      LV_PART_MAIN | LV_STATE_CHECKED | LV_STATE_FOCUSED);
 
     lv_obj_clear_flag(lvobj, LV_OBJ_FLAG_CLICK_FOCUSABLE);
 
@@ -160,6 +164,7 @@ class ModelButton : public Button
   uint8_t layout;
   ModelCell *modelCell;
   StaticText* modelName = nullptr;
+  StaticText* activeMark = nullptr;
 
   std::function<void()> m_setSelected = nullptr;
 
@@ -185,6 +190,12 @@ class ModelButton : public Button
         lv_obj_add_state(modelName->getLvObj(), LV_STATE_USER_1);
       else
         lv_obj_clear_state(modelName->getLvObj(), LV_STATE_USER_1);
+      if (chk && !activeMark)
+        activeMark = new StaticText(
+            this, {(coord_t)(width() - EdgeTxStyles::STD_FONT_HEIGHT - PAD_MEDIUM), PAD_SMALL,
+                   EdgeTxStyles::STD_FONT_HEIGHT, EdgeTxStyles::STD_FONT_HEIGHT},
+            LV_SYMBOL_OK, COLOR_THEME_SECONDARY1_INDEX, CENTERED);
+      if (activeMark) activeMark->show(chk);
     }
   }
 

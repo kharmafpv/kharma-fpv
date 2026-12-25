@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include <stdio.h>
 #include <stdlib.h>
 #if !defined(SIMU)
@@ -465,9 +467,18 @@ static const int8_t FontHeightCorrection[FONTS_COUNT] = {
     -2,  // LXL
 };
 
+#if defined(BOOT) && LCD_W == 800
+LV_FONT_DECLARE(lv_font_bl_bold)
+LV_FONT_DECLARE(lv_font_bl_icons)
+#endif
+
 const lv_font_t* getFont(LcdFlags flags)
 {
 #if defined(BOOT)
+#if LCD_W == 800
+  if (FONT_INDEX(flags) == FONT_BOLD_INDEX) return &lv_font_bl_bold;
+  if (FONT_INDEX(flags) == FONT_XXL_INDEX) return &lv_font_bl_icons;
+#endif
   return LV_FONT_DEFAULT;
 #else
   auto fontIndex = FONT_INDEX(flags);

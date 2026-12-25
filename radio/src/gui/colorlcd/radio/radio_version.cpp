@@ -24,6 +24,7 @@
 #include "radio_version.h"
 
 #include "fw_version.h"
+#include "stamp.h"
 #include "hal/module_port.h"
 #include "edgetx.h"
 #include "options.h"
@@ -357,61 +358,100 @@ extern const char* boardTouchType;
 #endif
 #endif
 
+// Versions of the parts on the SD card, "--" if the card does not tell
+static std::string sdPartVersion(const char* text, const char* part)
+{
+  std::string key = std::string("\n") + part + "=";
+  const char* s = strstr(text, key.c_str());
+  if (!s) return "--";
+  s += key.length();
+  return std::string(s, strcspn(s, "\r\n"));
+}
+
+static LAYOUT_VAL_SCALED(VERSION_ROW_H, 24)
+static LAYOUT_VAL_SCALED(VERSION_X, 200)
+static LAYOUT_VAL_SCALED(NOTE_X, 270)
+
+static Window* versionCard(Window* parent, coord_t y, coord_t h)
+{
+  auto card = new Window(parent, {PAD_MEDIUM, y, (coord_t)(parent->width() - PAD_MEDIUM * 2), h});
+  card->setWindowFlag(NO_FOCUS);
+  etx_solid_bg(card->getLvObj(), COLOR_THEME_PRIMARY2_INDEX);
+  lv_obj_set_style_radius(card->getLvObj(), PAD_LARGE, LV_PART_MAIN);
+  return card;
+}
+
+// "0.1.0 a note": the version in bold, then the note
+static void versionRow(Window* card, int row, const char* name, const std::string& value)
+{
+  coord_t y = PAD_TINY + row * VERSION_ROW_H + (VERSION_ROW_H - EdgeTxStyles::STD_FONT_HEIGHT) / 2;
+  size_t len = value.find(' ');
+  new StaticText(card, {PAD_LARGE, y, VERSION_X - PAD_LARGE, EdgeTxStyles::STD_FONT_HEIGHT},
+                 name, COLOR_THEME_PRIMARY1_INDEX);
+  new StaticText(card, {VERSION_X, y, NOTE_X - VERSION_X, EdgeTxStyles::STD_FONT_HEIGHT},
+                 value.substr(0, len), COLOR_THEME_PRIMARY1_INDEX, FONT(BOLD));
+  if (len != std::string::npos)
+    new StaticText(card, {NOTE_X, y, (coord_t)(card->width() - NOTE_X - PAD_LARGE), EdgeTxStyles::STD_FONT_HEIGHT},
+                   value.substr(len + 1), COLOR_THEME_DISABLED_INDEX);
+}
+
 void RadioVersionPage::build(Window* window)
 {
   window->padAll(PAD_ZERO);
 
-  coord_t qw, qh, iw, ih, ix, iy;
+  constexpr coord_t BTN_H = EdgeTxStyles::UI_ELEMENT_HEIGHT;
+  constexpr coord_t TITLE_H = EdgeTxStyles::STD_FONT_HEIGHT;
 
-#if LANDSCAPE
-  qw = QR_SZ + PAD_LARGE * 2;
-  qh = window->height();
-  iw = window->width() - qw;
-  ih = qh;
-  ix = qw;
-  iy = 0;
-#else
-  qw = window->width();
-  qh = QR_SZ + EdgeTxStyles::STD_FONT_HEIGHT * 2 + PAD_LARGE + PAD_SMALL;
-  iw = qw;
-  ih = window->height() - qh;
-  ix = 0;
-  iy = qh;
-#endif
+  // Scrolling area above a fixed button
+  coord_t boxH = window->height() - BTN_H - PAD_MEDIUM * 2;
+  auto box = new Window(window, {0, 0, window->width(), boxH});
+  box->padAll(PAD_ZERO);
+  etx_scrollbar(box->getLvObj());
 
-  auto qrBox = new Window(window, {0, 0, qw, qh});
-  qrBox->padAll(PAD_ZERO);
+  coord_t y = 0;
+  auto title = [&](const char* text) {
+    y += PAD_TINY;
+    new StaticText(box, {PAD_LARGE * 2, y, LV_PCT(80), TITLE_H}, text,
+                   COLOR_THEME_DISABLED_INDEX, FONT(XS));
+    y += TITLE_H;
+  };
 
-  new StaticText(qrBox, {0, PAD_SMALL, LV_PCT(100), 0}, copyright_str,
-                 COLOR_THEME_SECONDARY1_INDEX, CENTERED);
+  coord_t h = VERSION_ROW_H + PAD_TINY * 2;
+  auto card = versionCard(box, y, h);
+  versionRow(card, 0, "KHARMA FPV", KHARMA_VERSION " Based on EdgeTX " VERSION);
+  y += h;
 
-  new StaticText(qrBox, {0, qh - QR_SZ - PAD_MEDIUM - EdgeTxStyles::STD_FONT_HEIGHT, LV_PCT(100), 0},
-                 edgetx_url, COLOR_THEME_SECONDARY1_INDEX, CENTERED);
+  title("In the firmware");
+  h = VERSION_ROW_H * 2 + PAD_TINY * 2;
+  card = versionCard(box, y, h);
+  versionRow(card, 0, "Interface and themes", KHARMA_FIRMWARE_VERSION " " GIT_STR ", " DATE);
+  versionRow(card, 1, "Bootloader", KHARMA_BOOTLOADER_VERSION);
+  y += h;
 
-  new QRCode(qrBox, (qw - QR_SZ) / 2, qh - QR_SZ - PAD_MEDIUM, QR_SZ, edgetx_url);
+  title("On the SD card");
+  char text[600] = "\n";
+  FIL file;
+  if (sdMounted() && f_open(&file, "/kharma-versions.txt", FA_READ) == FR_OK) {
+    UINT n = 0;
+    if (f_read(&file, text + 1, sizeof(text) - 2, &n) != FR_OK) n = 0;
+    text[n + 1] = '\0';
+    f_close(&file);
+  }
+  h = VERSION_ROW_H * 4 + PAD_TINY * 2;
+  card = versionCard(box, y, h);
+  versionRow(card, 0, "Voices", sdPartVersion(text, "voices"));
+  versionRow(card, 1, "Images", sdPartVersion(text, "images"));
+  versionRow(card, 2, "ExpressLRS script", sdPartVersion(text, "elrs-script"));
+  versionRow(card, 3, "Model Locator", sdPartVersion(text, "model-locator"));
+  y += h;
 
-  // Version text in its own scrolling area above a fixed button, so the
-  // button can't cover the text when it doesn't fit (e.g. PL18 family on
-  // portrait LCD) and stays visible when the text is scrolled.
-  auto infoBox = new Window(window, {ix, iy, iw, ih});
-  infoBox->padAll(PAD_SMALL);
-  infoBox->padLeft(PAD_LARGE);
-  infoBox->padRight(PAD_LARGE);
-  infoBox->padBottom(PAD_LARGE);
-  infoBox->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_SMALL, iw, ih);
-  lv_obj_clear_flag(infoBox->getLvObj(), LV_OBJ_FLAG_SCROLLABLE);
-
-  auto textBox = new Window(infoBox, {0, 0, LV_PCT(100), 0});
-  textBox->padAll(PAD_ZERO);
-  lv_obj_set_flex_grow(textBox->getLvObj(), 1);
-  etx_scrollbar(textBox->getLvObj());
-
+  title("Build and copyright");
   std::string nl("\n");
   std::string version;
 
-  version += "KHARMA FPV, based on EdgeTX " VERSION;
-  version += nl;
-  version += "github.com/kharmafpv/kharma-fpv" + nl + nl;
+  version += "github.com/kharmafpv/kharma-fpv" + nl;
+  version += copyright_str + ", " + edgetx_url + nl;
+  version += "GNU General Public License, version 2" + nl + nl;
   version += fw_stamp + nl;
   version += vers_stamp + nl;
   version += date_stamp + nl;
@@ -438,12 +478,14 @@ void RadioVersionPage::build(Window* window)
   version += boardTouchType;
 #endif
 
-  new StaticText(textBox, {0, 0, LV_PCT(100), LV_SIZE_CONTENT}, version);
+  card = versionCard(box, y, LV_SIZE_CONTENT);
+  card->padAll(PAD_LARGE);
+  new StaticText(card, {0, 0, LV_PCT(100), LV_SIZE_CONTENT}, version, COLOR_THEME_PRIMARY1_INDEX);
 
   // Module and receivers versions
-  new TextButton(infoBox, {0, 0, LV_PCT(100), 0},
-                  STR_MODULES_RX_VERSION, [=]() {
-                    new VersionDialog();
-                    return 0;
-                  });
+  new TextButton(window, {PAD_MEDIUM, (coord_t)(boxH + PAD_MEDIUM), (coord_t)(window->width() - PAD_MEDIUM * 2), BTN_H},
+                 STR_MODULES_RX_VERSION, [=]() {
+                   new VersionDialog();
+                   return 0;
+                 });
 }

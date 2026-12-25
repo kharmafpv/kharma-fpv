@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "os/sleep.h"
 #include "os/time.h"
 #if !defined(SIMU)
@@ -1517,6 +1519,7 @@ void edgeTxInit()
   if (!UNEXPECTED_SHUTDOWN()) {
     // lua widget state must be prepared before the call to storageReadAll()
     luaInitThemesAndWidgets();
+    updateSplash();
   }
 #endif
 
@@ -1533,6 +1536,10 @@ void edgeTxInit()
   }
 #else
   storageReadAll();
+#endif
+
+#if defined(COLORLCD)
+  updateSplash();
 #endif
 
   initSerialPorts();

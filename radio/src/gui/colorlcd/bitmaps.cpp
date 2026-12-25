@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "bitmaps.h"
 
 #include "lz4/lz4.h"
@@ -308,6 +310,10 @@ static const uint8_t mask_usb_plugged[] __FLASH = {
 #include "mask_usb_symbol.lbm"
 };
 
+static const uint8_t mask_sd_card[] __FLASH = {
+#include "mask_sd_card.lbm"
+};
+
 static const uint8_t mask_timer[] __FLASH = {
 #include "mask_timer.lbm"
 };
@@ -478,6 +484,7 @@ static const _BuiltinIcon _builtinIcons[EDGETX_ICONS_COUNT] __FLASH = {
     BI(ICON_BUSY, mask_busy),
 
     BI(ICON_USB_PLUGGED, mask_usb_plugged),
+    BI(ICON_SD_CARD, mask_sd_card),
 
     BI(ICON_TIMER_BG, mask_timer_bg),
     BI(ICON_TIMER, mask_timer),
