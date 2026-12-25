@@ -49,7 +49,7 @@ radio. The *No SD card* and *Emergency mode* screens were only checked on a comp
 | Part | Supported now | Later versions |
 |---|---|---|
 | EdgeTX | 2.12.5 | Added after testing on a radio |
-| ExpressLRS settings script (`elrsV3.lua`) | Lua r16, tested with ExpressLRS 3.6.4 on the internal dual-band module | One file per version in [tools/elrs-theme](../../tools/elrs-theme/README.md) |
+| ExpressLRS settings script (`elrsV3.lua`) | Lua r16, for ExpressLRS 3.6.2 to 4.0.1, tested on a radio with 3.6.4 only ([table](../../README.md#expresslrs-elrs)) | One file per version in [tools/elrs-theme](../../tools/elrs-theme/README.md) |
 | Model Locator by RSSI | 1.12 | |
 
 Branches, release names and the steps to add a version are in [docs/kharma/VERSIONS.md](VERSIONS.md). Changes in each release are in the

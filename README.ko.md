@@ -16,6 +16,15 @@
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
 이전 버전과 체크섬은 [배포 페이지](https://github.com/kharmafpv/kharma-fpv/releases)에 있습니다.
 
+### 0.3.0에 들어 있는 버전
+
+| 부품 | 버전 |
+|---|---|
+| EdgeTX | **2.12.5** |
+| ELRS 설정 화면 | **Lua r16**: ExpressLRS **3.6.2~4.0.1**용. 4.1.0 이상은 [아래 표](#expresslrs-elrs)를 먼저 확인하세요 |
+| Model Locator by RSSI | 1.12 |
+| ELRS 모듈·수신기 펌웨어 | 들어 있지 않음 |
+
 ## 설치
 
 > [!WARNING]
@@ -58,10 +67,20 @@ ELRS 설정 화면도 같은 디자인입니다. SD카드 묶음에 들어 있�
 
 ![ELRS 설정 화면과 Model Locator](docs/kharma/apps.png)
 
+| 모듈의 ExpressLRS 버전 | 이 ELRS 설정 화면(Lua r16) | 할 일 |
+|---|---|---|
+| **3.6.4** | **조종기에서 확인**(TX16S MK3 내장 모듈) | 그대로 사용 |
+| 3.6.2, 3.6.3, 4.0.0, 4.0.1 | 공식 스크립트도 같은 r16. 조종기에서는 시험하지 않음 | 그대로 사용 |
+| **4.1.0 이상** | **시험하지 않음.** 공식 스크립트는 r18 이상 | [공식 스크립트](https://github.com/ExpressLRS/Lua/releases/latest) 사용 |
+| 3.6.1 이하 | **시험하지 않음.** 공식 스크립트는 r15 이하 | 모듈을 업데이트하거나 [공식 스크립트](https://github.com/ExpressLRS/Lua/releases/latest) 사용 |
+
+- **내 버전 보기:** ELRS 설정 화면의 맨 아래에 `3.6.4`처럼 나옵니다.
+- **공식 스크립트로 바꾸기:** SD카드에서 `SCRIPTS/TOOLS/elrsV3.lua`를 지우고 공식 묶음을 SD카드 맨 위에 풉니다. ELRS 3.5.4 이상은
+  `expresslrs-lua-<버전>.zip`, 그보다 오래된 버전은 `expresslrs-lua-legacy.zip`입니다. 화면 모양은 공식 디자인으로 바뀝니다.
+- **이 화면은 설정만 바꿉니다.** 조종 신호는 스크립트가 아니라 펌웨어가 보냅니다.
 - **여는 곳:** 왼쪽 위 로고 › **Radio Settings** › **Apps** 탭(네모 네 개 아이콘) › **ExpressLRS**
 - **값 바꾸기:** 줄을 누르고 `<` `>`로 고른 뒤 **Save**
 - **Bind, WiFi 같은 명령:** 두 번 눌러야 실행됩니다.
-- **지원:** ELRS Lua r16. ExpressLRS 3.6.4가 든 TX16S MK3 내장 모듈에서 확인했습니다.
 - ELRS **모듈과 수신기의 펌웨어는 들어 있지 않고**, 설치해도 바뀌지 않습니다. 업데이트는 [ExpressLRS](https://www.expresslrs.org)에서 합니다.
 
 신호 세기로 기체를 찾는 **Model Locator**도 같은 **Apps** 탭에 있습니다.

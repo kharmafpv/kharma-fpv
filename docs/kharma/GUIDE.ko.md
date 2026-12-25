@@ -47,7 +47,7 @@ GX15용 파일을 GX15 Max에서 써 본 적은 없습니다. 표에 없는 조�
 | 항목 | 지원 | 다음 버전 |
 |---|---|---|
 | EdgeTX | 2.12.5 | 조종기에서 시험한 뒤 추가 |
-| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r16, ExpressLRS 3.6.4 내장 듀얼밴드 모듈에서 시험 | 버전마다 파일 하나씩 추가: [tools/elrs-theme](../../tools/elrs-theme/README.md) (영문) |
+| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r16: ExpressLRS 3.6.2~4.0.1용, 조종기 시험은 3.6.4만([버전별 표](../../README.ko.md#expresslrs-elrs)) | 버전마다 파일 하나씩 추가: [tools/elrs-theme](../../tools/elrs-theme/README.md) (영문) |
 | Model Locator by RSSI | 1.12 | |
 
 브랜치와 배포 이름, 버전을 추가하는 방법은 [docs/kharma/VERSIONS.md](VERSIONS.md)(영문)에 있습니다.

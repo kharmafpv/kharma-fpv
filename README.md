@@ -16,6 +16,15 @@ An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a r
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
 Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
 
+### Versions in 0.3.0
+
+| Part | Version |
+|---|---|
+| EdgeTX | **2.12.5** |
+| ELRS settings screen | **Lua r16**, for ExpressLRS **3.6.2 to 4.0.1**. For 4.1.0 or newer, read [this table](#expresslrs-elrs) first |
+| Model Locator by RSSI | 1.12 |
+| Firmware of the ELRS module and receivers | Not included |
+
 ## Install
 
 > [!WARNING]
@@ -59,10 +68,21 @@ The ELRS settings screen has the same design. It is in the SD card content, so t
 
 ![ELRS settings screen and Model Locator](docs/kharma/apps.png)
 
+| ExpressLRS version of the module | This ELRS settings screen (Lua r16) | What to do |
+|---|---|---|
+| **3.6.4** | **Checked on a radio** (internal module of a TX16S MK3) | Use it |
+| 3.6.2, 3.6.3, 4.0.0, 4.0.1 | The official script is the same r16. Not tested on a radio | Use it |
+| **4.1.0 or newer** | **Untested.** The official script is r18 or newer | Use the [official script](https://github.com/ExpressLRS/Lua/releases/latest) |
+| 3.6.1 or older | **Untested.** The official script is r15 or older | Update the module, or use the [official script](https://github.com/ExpressLRS/Lua/releases/latest) |
+
+- **Find your version:** it is at the bottom of the ELRS settings screen, for example `3.6.4`.
+- **Change to the official script:** delete `SCRIPTS/TOOLS/elrsV3.lua` from the SD card and extract the official package to the root of the
+  card. Use `expresslrs-lua-<version>.zip` for ELRS 3.5.4 or newer and `expresslrs-lua-legacy.zip` for older versions. The screen then
+  has the official design.
+- **This screen changes settings only.** The firmware sends the control signals, not the script.
 - **Open it:** logo at the top left › **Radio Settings** › **Apps** tab (icon with four squares) › **ExpressLRS**
 - **Change a value:** tap the row, choose with `<` `>`, then tap **Save**
 - **Commands such as Bind and WiFi** need two taps.
-- **Supported:** ELRS Lua r16. Checked with ExpressLRS 3.6.4 on the internal module of a TX16S MK3.
 - The **firmware of the ELRS module and receivers is not included** and does not change. Update it with
   [ExpressLRS](https://www.expresslrs.org).
 
