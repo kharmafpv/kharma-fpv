@@ -22,7 +22,7 @@ supported.
 
 | Script version | File | Notes |
 |---|---|---|
-| Lua r16 | `versions/r16.py` | Unmodified script only, checked by SHA-256 |
+| Lua r16 | `versions/r16.py` | Unmodified script only, checked by SHA-256. Tested with an ExpressLRS 3.6.4 module (FCC915) |
 
 ## Add a version
 

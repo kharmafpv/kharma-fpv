@@ -84,7 +84,7 @@ That is one radio and a short time, so do your own checks before you fly.
 | Part | Supported now | Later versions |
 |---|---|---|
 | EdgeTX | 2.12.5 | Added after testing on a radio |
-| ExpressLRS settings script (`elrsV3.lua`) | Lua r16 | One file per version in [tools/elrs-theme](tools/elrs-theme/README.md) |
+| ExpressLRS settings script (`elrsV3.lua`) | Lua r16, tested with an ExpressLRS 3.6.4 module (FCC915) | One file per version in [tools/elrs-theme](tools/elrs-theme/README.md) |
 | Model Locator by RSSI | 1.12 | |
 
 Branches, release names and the steps to add a version are in [docs/kharma/VERSIONS.md](docs/kharma/VERSIONS.md).

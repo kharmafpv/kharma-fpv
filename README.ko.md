@@ -81,7 +81,7 @@ SD카드 리더기가 훨씬 빠릅니다.
 | 항목 | 지원 | 다음 버전 |
 |---|---|---|
 | EdgeTX | 2.12.5 | 조종기에서 시험한 뒤 추가 |
-| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r16 | 버전마다 파일 하나씩 추가: [tools/elrs-theme](tools/elrs-theme/README.md) (영문) |
+| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r16, ExpressLRS 3.6.4 모듈(FCC915)에서 시험 | 버전마다 파일 하나씩 추가: [tools/elrs-theme](tools/elrs-theme/README.md) (영문) |
 | Model Locator by RSSI | 1.12 | |
 
 브랜치와 배포 이름, 버전을 추가하는 방법은 [docs/kharma/VERSIONS.md](docs/kharma/VERSIONS.md)(영문)에 있습니다.

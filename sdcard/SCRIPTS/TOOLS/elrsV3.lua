@@ -665,6 +665,9 @@ local function uiRow(field, row, selected, value)
   if field.type == 14 then -- back/exit
     uiArrow(x + 22, mid, -1, fg)
     lcd.drawText(x + 36, ty, field.parent and "Back" or "Exit", fg)
+    if not field.parent then -- "-- EXIT (Lua r16) --"
+      lcd.drawText(right, ty, string.match(name, "%((.*)%)") or "", RIGHT + sub)
+    end
   elseif field.type == 13 then -- command
     lcd.drawText(x + 16, ty, name, fg)
     uiPill(right, y + 7, UI_ROW - 14, hot and uiEdit.tapped == field and "Tap again" or "Run", hot and COLOR_THEME_SECONDARY3 or COLOR_THEME_SECONDARY2,
