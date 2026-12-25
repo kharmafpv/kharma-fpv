@@ -33,7 +33,7 @@ information is on one built-in screen, so no Lua widget is needed for it.
 
 ## Install
 
-Download both files from the [latest release](https://github.com/kharmafpv/edgetx/releases):
+Download both files from the [latest release](https://github.com/kharmafpv/kharma-fpv/releases):
 
 | File | What it is |
 |---|---|
