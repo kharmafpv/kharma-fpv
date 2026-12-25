@@ -411,7 +411,7 @@ void RadioVersionPage::build(Window* window)
 
   version += "KHARMA FPV, based on EdgeTX " VERSION;
   version += nl;
-  version += "github.com/kharmafpv/edgetx" + nl + nl;
+  version += "github.com/kharmafpv/kharma-fpv" + nl + nl;
   version += fw_stamp + nl;
   version += vers_stamp + nl;
   version += date_stamp + nl;
