@@ -4,6 +4,33 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.3.1 (2026-12-25)
+
+Based on EdgeTX 2.12.5. **Only the ELRS settings screen changed.** If you have 0.3.0, you do not need to install the firmware again.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware, bootloader | 0.3.0 | Same | Nothing |
+| Voices | 0.2.0 | Same | Nothing |
+| Images | 0.1.0 | Same | Nothing |
+| ExpressLRS settings screen | 0.2.0 (Lua r16) → **0.3.0 (Lua r18)** | Changed | Copy `SCRIPTS/TOOLS/elrsV3.lua` and delete `elrsV3.luac` in the same folder |
+| Model Locator (based on 1.12) | 0.2.0 | Same | Nothing |
+
+Also copy `kharma-versions.txt` to the root of the SD card. The [README](../../README.md#if-you-have-030-two-small-files-only) has the steps. If you
+do not install the firmware again, the `KHARMA FPV` row of the version page still shows 0.3.0.
+
+**Changed**
+
+- The ELRS settings screen is based on the official **Lua r18** and is expected to work with ExpressLRS 4.1.0 too. The
+  [README](../../README.md#expresslrs-elrs) lists the expected versions and the ones tested on a real device.
+- The title shows the name of the open folder, and Back goes up one level in a folder inside a folder.
+- With ExpressLRS 4.0.1 or older the list has one more row, `Bad/Good`, as in the official r18.
+
+**Fixed**
+
+- The ELRS settings screen could close with an error or stop when a value was changed while the list was loading. The official script
+  has this problem too.
+
 ## 0.3.0 (2026-12-25)
 
 Based on EdgeTX 2.12.5.

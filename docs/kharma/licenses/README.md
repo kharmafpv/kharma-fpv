@@ -3,7 +3,7 @@
 | Part | Source | License |
 |---|---|---|
 | Firmware, based on EdgeTX 2.12.5 | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) | [GPL-2.0](GPL-2.0.txt) |
-| ExpressLRS script `elrsV3.lua`, Lua r16 | [ExpressLRS/ExpressLRS](https://github.com/ExpressLRS/ExpressLRS), `src/lua/elrsV3.lua` | The file says [GPL-2.0](GPL-2.0.txt). The license of the ExpressLRS project is [GPL-3.0](GPL-3.0.txt) |
+| ExpressLRS script `elrsV3.lua`, Lua r18 | [ExpressLRS/Lua](https://github.com/ExpressLRS/Lua), `legacy/elrs.lua` | The file says [GPL-2.0](GPL-2.0.txt). The license of the ExpressLRS project is [GPL-3.0](GPL-3.0.txt) |
 | Model Locator by RSSI 1.12, by Offer Shmuely, based on code by Scott Bauer | [EdgeTX/edgetx-sdcard](https://github.com/EdgeTX/edgetx-sdcard), `SCRIPTS/TOOLS/locator_by_rssi` | [GPL-2.0](GPL-2.0.txt) |
 | Lucide icons | [lucide.dev](https://lucide.dev) | [ISC](Lucide-ISC.txt) |
 | Inter font | [rsms/inter](https://github.com/rsms/inter) | [OFL-1.1](../../../radio/src/fonts/Inter/OFL.txt) |

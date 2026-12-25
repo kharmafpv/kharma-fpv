@@ -11,8 +11,8 @@
 
 ## Version numbers
 
-KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.3.0, based on EdgeTX 2.12.5**. The tag is
-`kharma-v0.3.0`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
+KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.3.1, based on EdgeTX 2.12.5**. The tag is
+`kharma-v0.3.1`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
 and counts as 0.1.0.
 
 Each part has its own version too:
@@ -45,7 +45,8 @@ file names and the version page on the radio use it.
 4. Change the version and the links in the download table at the top of both README files, and the version in both guides (`GUIDE.md`, `GUIDE.ko.md`).
 5. Commit, merge into `main`, tag `kharma-v<version>`, and build the release files from that commit.
 6. The release notes come from the changelog and start with the download links. Say what was tested on a radio and what was not:
-   the GX15 and TX16S MK2 files are marked **untested** until someone has checked them on the radio.
+   the GX15 and TX16S MK2 files are marked **untested** until someone has checked them on the radio. For radios and ExpressLRS versions,
+   keep "expected to work" and "tested on a real device" in separate columns.
 
 ## Add an EdgeTX version
 

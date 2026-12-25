@@ -26,7 +26,7 @@ GX15용 파일을 GX15 Max에서 써 본 적은 없습니다. 표에 없는 조�
 | | |
 |---|---|
 | 원본 | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV 버전 | **0.3.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
+| KHARMA FPV 버전 | **0.3.1**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
 | 기반 버전 | **EdgeTX 2.12.5** (태그 [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), 커밋 `0ebe2e98b`) |
 | 브랜치 | 배포 `main`, 개발 `develop` |
 | 지원 조종기 | RadioMaster TX16S MK3. GX15와 TX16S MK2는 시험하지 않음 |
@@ -47,7 +47,7 @@ GX15용 파일을 GX15 Max에서 써 본 적은 없습니다. 표에 없는 조�
 | 항목 | 지원 | 다음 버전 |
 |---|---|---|
 | EdgeTX | 2.12.5 | 조종기에서 시험한 뒤 추가 |
-| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r16: ExpressLRS 3.6.2~4.0.1용, 조종기 시험은 3.6.4만([버전별 표](../../README.ko.md#expresslrs-elrs)) | 버전마다 파일 하나씩 추가: [tools/elrs-theme](../../tools/elrs-theme/README.md) (영문) |
+| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r18: 예상 지원 3.0.0~4.1.0, 실제 기기 시험은 3.6.4만([버전별 표](../../README.ko.md#expresslrs-elrs)) | 버전마다 파일 하나씩 추가: [tools/elrs-theme](../../tools/elrs-theme/README.md) (영문) |
 | Model Locator by RSSI | 1.12 | |
 
 브랜치와 배포 이름, 버전을 추가하는 방법은 [docs/kharma/VERSIONS.md](VERSIONS.md)(영문)에 있습니다.
@@ -174,7 +174,7 @@ Lua 앱 두 개를 같은 디자인으로 맞췄습니다. Dark와 White 테마�
 
 ![ExpressLRS와 Model Locator](apps.png)
 
-- **ExpressLRS 설정**(Lua r16): 누른 줄이 바로 동작하고, Bind 같은 명령은 두 번 눌러야 실행됩니다.
+- **ExpressLRS 설정**(Lua r18): 누른 줄이 바로 동작하고, Bind 같은 명령은 두 번 눌러야 실행됩니다.
   자세한 내용은 [tools/elrs-theme](../../tools/elrs-theme/README.md)(영문)에 있습니다.
 - **Model Locator by RSSI** 1.12: 수정한 파일은 [app.lua](../../tools/locator-theme/app.lua)입니다.
 

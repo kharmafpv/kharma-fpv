@@ -5,12 +5,13 @@
 -----#                                                                       #
 ---- # License GPLv2: http://www.gnu.org/licenses/gpl-2.0.html               #
 ---- # Modified for KHARMA FPV, December 2026: new look and touch control.   #
----- # The module communication is unchanged. Not an official ELRS script.   #
+---- # Sends the same frames as Lua r18; mixed replies are read again.       #
+---- # Not an official ELRS script.                                          #
 ---- #                                                                       #
 ---- #########################################################################
-local EXITVER = "-- EXIT (Lua r16) --"
+local EXITVER = "-- EXIT (Lua r18) --"
 local deviceId = 0xEE
-local handsetId = 0xEF
+local handsetId = 0xEA
 local deviceName = nil
 local lineIndex = 1
 local pageOffset = 0
@@ -28,6 +29,7 @@ local elrsFlagsInfo = ""
 local fields_count = 0
 local devicesRefreshTimeout = 50
 local currentFolderId = nil
+local currentFolderName = nil
 local commandRunningIndicator = 1
 local expectChunksRemain = -1
 local deviceIsELRS_TX = nil
@@ -100,6 +102,7 @@ local function incrField(step)
   end
 
   local newval = field.value
+  if type(newval) ~= "number" then edit = nil return end -- the list changed while it loads
   repeat
     newval = newval + step
     if newval < min then
@@ -145,7 +148,7 @@ local function fieldGetStrOrOpts(data, offset, last, isOpts)
   local opt = ''
   local vcnt = 0
   repeat
-    local b = data[offset]
+    local b = data[offset] or error("incomplete")
     offset = offset + 1
 
     if not last then
@@ -308,12 +311,15 @@ end
 
 local function fieldFolderOpen(field)
   currentFolderId = field.id
+  currentFolderName = string.match(field.name, "^(.-)%s*%(.*%)$") or field.name
+
   local backFld = fields[#fields]
   backFld.name = "----BACK----"
   -- Store the lineIndex and pageOffset to return to in the backFld
   backFld.li = lineIndex
   backFld.po = pageOffset
   backFld.parent = currentFolderId
+  backFld.grandParent = fields[currentFolderId].parent
 
   lineIndex = 1
   pageOffset = 0
@@ -356,7 +362,9 @@ local function fieldCommandDisplay(field, y, attr)
 end
 
 local function fieldBackExec(field)
-  if field.parent then
+  if field.grandParent then -- Back from Sub-menu
+    fieldFolderOpen(fields[field.grandParent])
+  elseif field.parent then
     lineIndex = field.li or 1
     pageOffset = field.po or 0
 
@@ -365,7 +373,8 @@ local function fieldBackExec(field)
     field.li = nil
     field.po = nil
     currentFolderId = nil
-  else
+    currentFolderName = nil
+  else -- Executing EXIT
     exitscript = 1
   end
 end
@@ -377,10 +386,10 @@ local function changeDeviceId(devId) --change to selected device ID
   deviceId = devId
   elrsFlags = 0
   currentFolderId = nil
+  currentFolderName = nil
   deviceName = device.name
   fields_count = device.fldcnt
   deviceIsELRS_TX = device.isElrs and devId == 0xEE or nil -- ELRS and ID is TX module
-  handsetId = deviceIsELRS_TX and 0xEF or 0xEA -- Address ELRS_LUA vs RADIO_TRANSMITTER
 
   allocateFields()
   reloadAllField()
@@ -488,6 +497,25 @@ local function parseParameterInfoMessage(data)
     -- devices update each new item. and always update when the queue empties
     return deviceId ~= 0xEE or #loadQ == 0
   end
+end
+
+-- Read an incomplete or mixed reply again instead of stopping the script
+local parseReply = parseParameterInfoMessage
+local function parseParameterInfoMessage(data)
+  local id = (fieldPopup and fieldPopup.id) or loadQ[#loadQ]
+  local field = fields[id]
+  local parent, hidden
+  if field then parent, hidden = field.parent, field.hidden end
+  local ok, redraw = pcall(parseReply, data)
+  if ok then return redraw end
+  fieldData, fieldChunk = nil, 0
+  if fieldPopup then return end -- its state is asked for again
+  if not field then return end
+  field.parent, field.hidden = parent, hidden
+  if edit and getField(lineIndex) == field then edit = nil end
+  field.name, field.values, field.nc = nil, nil, true
+  field.retry = (field.retry or 0) + 1
+  if field.retry < 10 then loadQ[#loadQ+1] = id end
 end
 
 local function parseElrsInfoMessage(data)
@@ -670,7 +698,7 @@ local function uiRow(field, row, selected, value)
   if field.type == 14 then -- back/exit
     uiArrow(x + 22, mid, -1, fg)
     lcd.drawText(x + 36, ty, field.parent and "Back" or "Exit", fg)
-    if not field.parent then -- "-- EXIT (Lua r16) --"
+    if not field.parent then -- "-- EXIT (Lua r18) --"
       lcd.drawText(right, ty, string.match(name, "%((.*)%)") or "", RIGHT + sub)
     end
   elseif field.type == 13 then -- command
@@ -744,7 +772,7 @@ local function lcd_title_color()
   if titleShowWarn then
     lcd.drawText(tx, ty, elrsFlagsInfo, BOLD + COLOR_THEME_WARNING)
   else
-    lcd.drawText(tx, ty, deviceName or "", BOLD + COLOR_THEME_PRIMARY1)
+    lcd.drawText(tx, ty, currentFolderName or deviceName or "", BOLD + COLOR_THEME_PRIMARY1)
     local packets, state = string.match(goodBadPkt, "^(%S+)%s+(%S)")
     if packets then
       local on = state == "C"
@@ -778,7 +806,8 @@ local function lcd_title_bw()
     if titleShowWarn then
       lcd.drawText(COL1, 1, elrsFlagsInfo, INVERS)
     else
-      lcd.drawText(COL1, 1, deviceName, INVERS)
+      -- Due to space, show the folder name, or if top level, deviceName
+      lcd.drawText(COL1, 1, currentFolderName or deviceName, INVERS)
     end
   end
 end
@@ -793,6 +822,7 @@ local function lcd_warn()
 end
 
 local function reloadRelatedFields(field)
+  local loading = loadQ[#loadQ]
   -- Reload the parent folder to update the description
   if field.parent then
     loadQ[#loadQ+1] = field.parent
@@ -806,13 +836,14 @@ local function reloadRelatedFields(field)
     local fldType = fldTest.type or 99 -- type could be nil if still loading
     if fieldId ~= field.id
       and fldTest.parent == field.parent
-      and (fldType < 11 or fldType == 12) then -- ignores FOLDER/COMMAND/devices/EXIT
+      and (fldType < 11 or fldType == 12 or fldType == 13) then -- ignores FOLDER/devices/EXIT
       fldTest.nc = true -- "no cache" the options
       loadQ[#loadQ+1] = fieldId
     end
   end
 
   -- Reload this field
+  if loading ~= field.id then fieldData, fieldChunk = nil, 0 end
   loadQ[#loadQ+1] = field.id
   -- with a short delay to allow the module EEPROM to commit
   fieldTimeout = getTime() + 20

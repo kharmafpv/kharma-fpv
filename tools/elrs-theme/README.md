@@ -1,7 +1,7 @@
 # ExpressLRS settings script theme
 
-Applies the KHARMA FPV look to the ExpressLRS settings script (`elrsV3.lua`). Only the drawing and touch code
-changes. The tool stops if a function that talks to the module would change.
+Applies the KHARMA FPV look to the ExpressLRS settings script (`elrsV3.lua`, or `elrs.lua` since Lua r18). Only the drawing and touch code
+changes, and in Lua r18 the reading of incomplete replies. The tool stops if a function that talks to the module would change.
 
 Touch works on the row you tap (the original script runs the selected row wherever you tap):
 
@@ -22,6 +22,7 @@ supported.
 
 | Script version | File | Notes |
 |---|---|---|
+| **Lua r18** (in use) | `versions/r18.py` | Input: `legacy/elrs.lua` of [ExpressLRS/Lua](https://github.com/ExpressLRS/Lua) 1.2.0, the same file as `elrs.lua` of ExpressLRS 4.1.0. Unmodified script only, checked by SHA-256. Also fixes a stop of the original when a value is changed while the list loads. Tested with ExpressLRS 3.6.4 on the internal module of the TX16S MK3 |
 | Lua r16 | `versions/r16.py` | Unmodified script only, checked by SHA-256. Tested with ExpressLRS 3.6.4 on the internal dual-band module of the TX16S MK3 |
 
 ## Add a version

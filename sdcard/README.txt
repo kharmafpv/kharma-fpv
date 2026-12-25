@@ -1,4 +1,4 @@
-KHARMA FPV - SD card content for RadioMaster TX16S MK3
+KHARMA FPV - SD card content for RadioMaster TX16S MK3, GX15 and TX16S MK2
 https://github.com/kharmafpv/kharma-fpv
 
 INSTALL
@@ -13,7 +13,7 @@ SOURCE AND CHANGES
 Source code and build scripts: https://github.com/kharmafpv/kharma-fpv
 Changes in each release: docs/kharma/CHANGELOG.md in the source code
 Changed from the originals in December 2026:
-- SCRIPTS/TOOLS/elrsV3.lua (from ExpressLRS, Lua r16): new look and touch control
+- SCRIPTS/TOOLS/elrsV3.lua (from ExpressLRS, Lua r18): new look and touch control
 - SCRIPTS/TOOLS/locator_by_rssi/app.lua (from EdgeTX, 1.12): new look
 - SOUNDS/korean-female (from EdgeTX): playback speed 1.2x
 

@@ -27,7 +27,7 @@ The GX15 file has not been tried on a GX15 Max. Do not use these files on any ot
 | | |
 |---|---|
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV version | **0.3.0**. The version of each part is on the last tab of **Radio Settings** |
+| KHARMA FPV version | **0.3.1**. The version of each part is on the last tab of **Radio Settings** |
 | Base version | **EdgeTX 2.12.5** (tag [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), commit `0ebe2e98b`) |
 | Branches | `main` for releases, `develop` for daily work |
 | Target radios | RadioMaster TX16S MK3. GX15 and TX16S MK2 are untested |
@@ -49,7 +49,7 @@ radio. The *No SD card* and *Emergency mode* screens were only checked on a comp
 | Part | Supported now | Later versions |
 |---|---|---|
 | EdgeTX | 2.12.5 | Added after testing on a radio |
-| ExpressLRS settings script (`elrsV3.lua`) | Lua r16, for ExpressLRS 3.6.2 to 4.0.1, tested on a radio with 3.6.4 only ([table](../../README.md#expresslrs-elrs)) | One file per version in [tools/elrs-theme](../../tools/elrs-theme/README.md) |
+| ExpressLRS settings script (`elrsV3.lua`) | Lua r18, expected to work with ExpressLRS 3.0.0 to 4.1.0, tested on a real device with 3.6.4 only ([table](../../README.md#expresslrs-elrs)) | One file per version in [tools/elrs-theme](../../tools/elrs-theme/README.md) |
 | Model Locator by RSSI | 1.12 | |
 
 Branches, release names and the steps to add a version are in [docs/kharma/VERSIONS.md](VERSIONS.md). Changes in each release are in the
@@ -178,7 +178,7 @@ Two Lua apps have a matching design. They follow the Dark and White themes and a
 
 ![ExpressLRS and Model Locator](apps.png)
 
-- **ExpressLRS settings** (Lua r16). Touch works on the row you tap, and commands such as Bind need two taps. See
+- **ExpressLRS settings** (Lua r18). Touch works on the row you tap, and commands such as Bind need two taps. See
   [tools/elrs-theme](../../tools/elrs-theme/README.md).
 - **Model Locator by RSSI** 1.12. The changed file is [app.lua](../../tools/locator-theme/app.lua).
 

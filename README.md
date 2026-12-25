@@ -4,24 +4,24 @@
 
 An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a redesigned interface.
 
-## Download (0.3.0)
+## Download (0.3.1)
 
-| Radio | File | Status |
+| Radio | File | Tested on a real device |
 |---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16smk3-0.3.0.uf2) | Checked on a radio |
-| RadioMaster GX15 | [**kharma-gx15-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-gx15-0.3.0.uf2) | **Untested** |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16s-0.3.0.bin) | **Untested** |
-| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.3.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-sdcard-0.3.0.zip) (357 MB) | |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16smk3-0.3.1.uf2) | **Yes** |
+| RadioMaster GX15 | [**kharma-gx15-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-gx15-0.3.1.uf2) | **No** (simulator only) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin) | **No** (simulator only) |
+| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.3.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-sdcard-0.3.1.zip) (357 MB) | |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
 Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
 
-### Versions in 0.3.0
+### Versions in 0.3.1
 
 | Part | Version |
 |---|---|
 | EdgeTX | **2.12.5** |
-| ELRS settings screen | **Lua r16**, for ExpressLRS **3.6.2 to 4.0.1**. For 4.1.0 or newer, read [this table](#expresslrs-elrs) first |
+| ELRS settings screen | **Lua r18**: [ELRS versions](#expresslrs-elrs) |
 | Model Locator by RSSI | 1.12 |
 | Firmware of the ELRS module and receivers | Not included |
 
@@ -31,8 +31,20 @@ Older versions and checksums are on the [release page](https://github.com/kharma
 > Back up the SD card first, and remove the propellers. [Before you use it](docs/kharma/GUIDE.md#before-you-use-it) explains the risks and how to
 > go back to EdgeTX.
 
-For a first installation, do all the steps. If you already have KHARMA FPV, the [changelog](docs/kharma/CHANGELOG.md) says
-which parts changed, and you install only those.
+For a first installation, do [all the steps](#first-installation). If you have 0.2.0 or older, the [changelog](docs/kharma/CHANGELOG.md) says which parts changed.
+
+### If you have 0.3.0: two small files only
+
+You do not need the firmware or the SD card zip file again.
+
+1. Download [**elrsV3.lua**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/elrsV3.lua) and [**kharma-versions.txt**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-versions.txt).
+2. With the radio turned on, connect USB and choose *USB Storage*.
+3. Copy `elrsV3.lua` to `SCRIPTS/TOOLS` on the SD card and `kharma-versions.txt` to the root of the card. Replace the old files.
+4. If `SCRIPTS/TOOLS/elrsV3.luac` exists, delete it.
+5. Eject the drive on the computer and unplug USB. **The radio does not show an installation message.**
+6. Open the ELRS settings screen. If the **Exit** row at the bottom shows `Lua r18`, you are done. The firmware is the same, so the `KHARMA FPV` row of the version page still shows 0.3.0.
+
+### First installation
 
 **1. Back up the SD card.** Connect the radio by USB, choose *USB Storage*, and copy everything to your computer.
 
@@ -68,17 +80,19 @@ The ELRS settings screen has the same design. It is in the SD card content, so t
 
 ![ELRS settings screen and Model Locator](docs/kharma/apps.png)
 
-| ExpressLRS version of the module | This ELRS settings screen (Lua r16) | What to do |
+| ExpressLRS version of the module | Expected to work | Tested on a real device |
 |---|---|---|
-| **3.6.4** | **Checked on a radio** (internal module of a TX16S MK3) | Use it |
-| 3.6.2, 3.6.3, 4.0.0, 4.0.1 | The official script is the same r16. Not tested on a radio | Use it |
-| **4.1.0 or newer** | **Untested.** The official script is r18 or newer | Use the [official script](https://github.com/ExpressLRS/Lua/releases/latest) |
-| 3.6.1 or older | **Untested.** The official script is r15 or older | Update the module, or use the [official script](https://github.com/ExpressLRS/Lua/releases/latest) |
+| **3.6.4** | Yes | **Yes**: internal module of a TX16S MK3 |
+| 4.1.0 | Yes | No (checked with the official ELRS simulator only) |
+| 3.0.0 to 3.6.3, 4.0.0, 4.0.1 | Yes | No |
+| 4.2.0 or newer | Unknown (not released yet) | No |
+| 2.x or older | No | No |
+
+"Expected to work" because the communication is the same as in the official ELRS script **Lua r18**, which ELRS offers for all versions.
 
 - **Find your version:** it is at the bottom of the ELRS settings screen, for example `3.6.4`.
-- **Change to the official script:** delete `SCRIPTS/TOOLS/elrsV3.lua` from the SD card and extract the official package to the root of the
-  card. Use `expresslrs-lua-<version>.zip` for ELRS 3.5.4 or newer and `expresslrs-lua-legacy.zip` for older versions. The screen then
-  has the official design.
+- **If something does not work:** delete `SCRIPTS/TOOLS/elrsV3.lua` from the SD card and extract the [official script](https://github.com/ExpressLRS/Lua/releases/latest) to the root of
+  the card.
 - **This screen changes settings only.** The firmware sends the control signals, not the script.
 - **Open it:** logo at the top left › **Radio Settings** › **Apps** tab (icon with four squares) › **ExpressLRS**
 - **Change a value:** tap the row, choose with `<` `>`, then tap **Save**

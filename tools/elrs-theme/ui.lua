@@ -85,7 +85,7 @@ local function uiRow(field, row, selected, value)
   if field.type == 14 then -- back/exit
     uiArrow(x + 22, mid, -1, fg)
     lcd.drawText(x + 36, ty, field.parent and "Back" or "Exit", fg)
-    if not field.parent then -- "-- EXIT (Lua r16) --"
+    if not field.parent then -- "-- EXIT (Lua r18) --"
       lcd.drawText(right, ty, string.match(name, "%((.*)%)") or "", RIGHT + sub)
     end
   elseif field.type == 13 then -- command
