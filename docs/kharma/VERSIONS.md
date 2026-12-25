@@ -19,7 +19,7 @@ Each part has its own version too:
 
 | Part | Where it is | In `kharma-versions.txt` |
 |---|---|---|
-| Firmware: interface and themes | `.uf2` file (`.bin` for the TX16S MK2) | `firmware` |
+| Firmware: interface and themes | `.uf2` file (`.bin` for the TX16S MK2 and MK1) | `firmware` |
 | Bootloader | Same file | `bootloader` |
 | Voices | SD card, `SOUNDS` | `voices` |
 | Images | SD card, `IMAGES` | `images` |
@@ -45,7 +45,7 @@ file names and the version page on the radio use it.
 4. Change the version and the links in the download table at the top of both README files, and the version in both guides (`GUIDE.md`, `GUIDE.ko.md`).
 5. Commit, merge into `main`, tag `kharma-v<version>`, and build the release files from that commit.
 6. The release notes come from the changelog and start with the download links. Say what was tested on a radio and what was not:
-   the GX15 and TX16S MK2 files are marked **untested** until someone has checked them on the radio. For radios and ExpressLRS versions,
+   the GX15 and TX16S (MK2 and MK1) files are marked **untested** until someone has checked them on the radio. For radios and ExpressLRS versions,
    keep "expected to work" and "tested on a real device" in separate columns.
 
 ## Add an EdgeTX version

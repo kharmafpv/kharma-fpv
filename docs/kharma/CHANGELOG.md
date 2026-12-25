@@ -25,6 +25,7 @@ do not install the firmware again, the `KHARMA FPV` row of the version page stil
   [README](../../README.md#expresslrs-elrs) lists the expected versions and the ones tested on a real device.
 - The title shows the name of the open folder, and Back goes up one level in a folder inside a folder.
 - With ExpressLRS 4.0.1 or older the list has one more row, `Bad/Good`, as in the official r18.
+- The TX16S MK1 (the original TX16S) is in the list of radios. It uses the same file as the MK2 and is untested.
 
 **Fixed**
 

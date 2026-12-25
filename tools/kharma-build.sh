@@ -2,7 +2,7 @@
 # Modified by KHARMA FPV, 2026-12-25: Inter font
 # Build the KHARMA FPV firmware and name the file after its version.
 # Usage: tools/kharma-build.sh <new build folder> [tx16smk3|gx15|tx16s]
-# tx16s is the TX16S MK2. Without a radio, the TX16S MK3 is built.
+# tx16s is the TX16S MK2 and MK1. Without a radio, the TX16S MK3 is built.
 # Needs cmake, ninja, the Arm GNU toolchain and the Python packages of EdgeTX in PATH.
 set -e
 src=$(cd "$(dirname "$0")/.." && pwd)
