@@ -123,7 +123,7 @@ GX15 (top) and TX16S MK2 (bottom):
 The menus and controls are the same as in EdgeTX 2.12.5. The [guide](docs/kharma/GUIDE.md) has the differences, the screen and
 voice settings and the supported versions. The [changelog](docs/kharma/CHANGELOG.md) lists the changes in each version.
 
-Special thanks to **HanFPV** ([Instagram](https://www.instagram.com/hanfpv_/) · [YouTube](https://www.youtube.com/@hanfpv)),
+Special thanks to my **FPV crew**: **HanFPV** ([Instagram](https://www.instagram.com/hanfpv_/) · [YouTube](https://www.youtube.com/@hanfpv)),
 **경희궁카이** ([Instagram](https://www.instagram.com/gungkai_fpv/) · [YouTube](https://www.youtube.com/@fpv_pilot)),
 **뚠뚠** ([Instagram](https://www.instagram.com/slicefpv_/) · [YouTube](https://www.youtube.com/@sliceofflying)),
 **빈티지** ([Instagram](https://www.instagram.com/jaekoo.kang/)),
