@@ -7,8 +7,7 @@
 | `english-bella-computer`, `english-bella-radio` | English prompts, Bella (`af_bella`) | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | Model and code: Apache License 2.0 |
 | `korean-female` | Korean prompts, female voice | [EdgeTX sound pack](https://github.com/EdgeTX/edgetx-sdcard-sounds) (Google Cloud Text-to-Speech, contributed by [@siyeongjang](https://github.com/siyeongjang)) | GPL-2.0. Modified in December 2026: playback speed changed to 1.2x |
 
-The folders ending in `-computer` and `-radio`, and the Bella folders, are in the release download, not in this
-repository. Speed and effects were added by KHARMA FPV.
+Speed and effects were added by KHARMA FPV.
 
 The Nana and Mitama recordings are **not** covered by the GPL. If you use or share them, you must:
 

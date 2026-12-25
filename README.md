@@ -1,10 +1,13 @@
 # KHARMA FPV firmware for RadioMaster TX16S MK3
 
+**English** | [한국어](README.ko.md)
+
 An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a redesigned interface.
 
 It keeps the menus, functions and controls of EdgeTX and replaces the way they look: rounded cards, larger
 spacing, clear line icons, and a palette of near-black, gray and white. Red is used for warnings. Flight
-information is on one built-in screen, so no Lua widget is needed for it.
+information is on one built-in screen, so no Lua widget is needed for it. Nine voices are included, and you select them
+by name.
 
 ![Default screens, Dark theme](docs/kharma/screens.png)
 
@@ -98,7 +101,7 @@ Menus, page order, keys and touch gestures work as in EdgeTX 2.12.5. These thing
 | Top bar | Widgets of your choice | Same, with voltage, volume, GPS, signal and battery in one row next to the clock by default |
 | Item menus | Window in the middle | Sheet at the bottom of the screen |
 | Startup warnings (throttle, switches) | Message in the theme colors | Red full-screen warning, two designs |
-| Voice | Language list | List of the voice folders on the SD card |
+| Voice | Language list | Nine voices, listed by folder name (see [Voices](#voices)) |
 | Logo button | EdgeTX logo | KHARMA FPV logo. It still opens the quick menu |
 
 ### Change the theme
@@ -111,24 +114,6 @@ icon). Tap **Dark** or **White**. The whole interface changes at once and the ch
 On the same **Themes** page, tap **Type A** or **Type B** under *Warning screen*.
 
 ![Warning screens Type A and Type B](docs/kharma/warnings.png)
-
-### Change the voice
-
-Open **Radio Settings** and scroll down to **Voice**, between *Country code* and *Text language*. The list shows
-the folders in `/SOUNDS`. The new voice says hello as soon as you select it.
-
-![Voice list and theme page](docs/kharma/voice.png)
-
-To add your own voice, make a folder named `language-voice` or `language-voice-effect`, for example
-`english-nana` or `english-nana-radio`:
-
-- Start with the English name of the language in lower case (`english`, `korean`, `german`). It decides how
-  numbers are read.
-- Use 24 characters or fewer.
-- Use the same file names as the EdgeTX sound packs.
-
-Two-letter folders such as `en` still work. They are hidden while a named voice of the same language exists. If
-the selected folder is missing, the radio uses the two-letter folder of its voice language.
 
 ### Default screens
 
@@ -159,38 +144,67 @@ sensor shows `--`. Glance only displays values: set up your voice alarms as usua
 If your SD card has a Lua widget that is also named Glance, delete `WIDGETS/Glance/main.lua`. Otherwise the
 Lua version replaces the built-in one.
 
+## Voices
+
+Nine voices are included. All of them are 1.2 times faster than normal speech.
+
+| Folder | Language | Voice | Effect |
+|---|---|---|---|
+| `english-nana` (default) | English | Haruka Nana | None |
+| `english-nana-computer` | English | Haruka Nana | Ship computer |
+| `english-nana-radio` | English | Haruka Nana | Radio |
+| `english-mitama` | English | Akatsuki Mitama | None |
+| `english-mitama-computer` | English | Akatsuki Mitama | Ship computer |
+| `english-mitama-radio` | English | Akatsuki Mitama | Radio |
+| `english-bella-computer` | English | Bella | Ship computer |
+| `english-bella-radio` | English | Bella | Radio |
+| `korean-female` | Korean | Female voice | None |
+
+Nana and Mitama speak English with a Japanese accent. Until you select a voice, the radio uses the folder `en`, which
+holds the same files as `english-nana`.
+
+Made with VOICEVOX:春歌ナナ, VOICEVOX:暁記ミタマ (non-commercial use only), Kokoro-82M (Bella) and the EdgeTX sound pack
+(Korean). Terms: [sdcard/SOUNDS/CREDITS.md](sdcard/SOUNDS/CREDITS.md).
+
+### Select a voice
+
+Press **SYS**, open **Radio Settings** and scroll down to **Voice**, between *Country code* and *Text language*. The list
+shows the folders in `/SOUNDS`. The new voice says hello as soon as you select it.
+
+![Voice list, and the selected voice](docs/kharma/voice.png)
+
+### Add your own voice
+
+Make a folder in `/SOUNDS` named `language-voice` or `language-voice-effect`, for example `german-anna`:
+
+- Start with the English name of the language in lower case (`english`, `korean`, `german`). It decides how
+  numbers are read.
+- Use 24 characters or fewer.
+- Use the same file names as the EdgeTX sound packs.
+
+Two-letter folders such as `en` still work. They are hidden while a named voice of the same language exists. If
+the selected folder is missing, the radio uses the two-letter folder of its voice language.
+
 ## SD card content
 
-The release download has everything below. The folder [`sdcard`](sdcard) in this repository has the same content
-without the effect voices, which are large.
+The folder [`sdcard`](sdcard) in this repository and `kharma-sdcard-<version>.zip` in the release have the same content:
 
-- `SOUNDS`: voices, see the table
+- `SOUNDS`: voices
 - `IMAGES`: model images
-
-| Voice folder | Language and voice | Where |
-|---|---|---|
-| `en` (default), `english-nana` | English, VOICEVOX:春歌ナナ. Both folders hold the same files | Repository and release |
-| `english-mitama` | English, VOICEVOX:暁記ミタマ | Repository and release |
-| `korean-female` | Korean, female voice at 1.2x speed | Repository and release |
-| `english-nana-computer`, `english-nana-radio` | Nana with a ship computer or radio effect | Release only |
-| `english-mitama-computer`, `english-mitama-radio` | Mitama with a ship computer or radio effect | Release only |
-| `english-bella-computer`, `english-bella-radio` | English, Kokoro voice Bella with the same effects | Release only |
-
-The Nana and Mitama voices speak English with a Japanese accent.
+- `SCRIPTS`: the ExpressLRS settings script and Model Locator
 
 Copying thousands of small sound files over the radio's USB connection is slow: about 270 MB took half an hour.
 You can leave out the voices you do not want.
 
 ## Apps
 
-Two Lua apps have a matching design. They follow the Dark and White themes.
+Two Lua apps have a matching design. They follow the Dark and White themes and are in the SD card content.
 
 ![ExpressLRS and Model Locator](docs/kharma/apps.png)
 
 - **ExpressLRS settings** (Lua r16). Touch works on the row you tap, and commands such as Bind need two taps. See
   [tools/elrs-theme](tools/elrs-theme/README.md).
-- **Model Locator by RSSI** 1.12. The changed file is [app.lua](tools/locator-theme/app.lua). It needs the original
-  tool from the EdgeTX SD card content.
+- **Model Locator by RSSI** 1.12. The changed file is [app.lua](tools/locator-theme/app.lua).
 
 Other Lua tools keep their own look.
 
@@ -210,7 +224,7 @@ These parts have their own terms:
 | [Antonio](https://fonts.google.com/specimen/Antonio) font (logo and warning screens) | [SIL Open Font License 1.1](radio/src/fonts/Antonio/OFL.txt) |
 | [Lucide](https://lucide.dev) icons | [ISC License](docs/kharma/licenses/Lucide-ISC.txt) |
 | ExpressLRS script and Model Locator | GPLv2, changes are marked in the files |
-| Voice packs | **Not GPL**, see [sdcard/SOUNDS/CREDITS.md](sdcard/SOUNDS/CREDITS.md) |
+| Voice packs | Different terms for each voice. Nana and Mitama are **not GPL**, and Mitama is for non-commercial use only. See [sdcard/SOUNDS/CREDITS.md](sdcard/SOUNDS/CREDITS.md) |
 | Model logos and emblems | **Not GPL**, property of their owners, see [sdcard/IMAGES/README.md](sdcard/IMAGES/README.md) |
 
 ## Acknowledgements

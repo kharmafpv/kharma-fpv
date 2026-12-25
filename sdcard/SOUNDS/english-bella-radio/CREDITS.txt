@@ -1,0 +1,3 @@
+Voice: Kokoro-82M (af_bella), Apache License 2.0
+https://huggingface.co/hexgrad/Kokoro-82M
+Speed and effects added by KHARMA FPV
