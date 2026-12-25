@@ -11,7 +11,7 @@ An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a r
 | RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16smk3-0.3.0.uf2) | Checked on a radio |
 | RadioMaster GX15 | [**kharma-gx15-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-gx15-0.3.0.uf2) | **Untested** |
 | RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16s-0.3.0.bin) | **Untested** |
-| All radios: SD card content (voices, images, apps) | [**kharma-sdcard-0.3.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-sdcard-0.3.0.zip) (357 MB) | |
+| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.3.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-sdcard-0.3.0.zip) (357 MB) | |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
 Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
@@ -52,6 +52,21 @@ TX16S MK2 (it has no installation drive):
    same `.bin` file and choose *Flash bootloader*.
 
 **4. Check everything with the propellers removed** before you fly.
+
+## ExpressLRS (ELRS)
+
+The ELRS settings screen has the same design. It is in the SD card content, so there is nothing else to download.
+
+![ELRS settings screen and Model Locator](docs/kharma/apps.png)
+
+- **Open it:** logo at the top left › **Radio Settings** › **Apps** tab (icon with four squares) › **ExpressLRS**
+- **Change a value:** tap the row, choose with `<` `>`, then tap **Save**
+- **Commands such as Bind and WiFi** need two taps.
+- **Supported:** ELRS Lua r16. Checked with ExpressLRS 3.6.4 on the internal module of a TX16S MK3.
+- The **firmware of the ELRS module and receivers is not included** and does not change. Update it with
+  [ExpressLRS](https://www.expresslrs.org).
+
+**Model Locator**, which finds a model by its signal strength, is on the same **Apps** tab.
 
 ## Screens
 

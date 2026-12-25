@@ -11,7 +11,7 @@
 | RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16smk3-0.3.0.uf2) | 조종기에서 확인 |
 | RadioMaster GX15 | [**kharma-gx15-0.3.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-gx15-0.3.0.uf2) | **시험하지 않은 버전** |
 | RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-tx16s-0.3.0.bin) | **시험하지 않은 버전** |
-| 모든 조종기: SD카드 내용(음성, 이미지, 앱) | [**kharma-sdcard-0.3.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-sdcard-0.3.0.zip) (357 MB) | |
+| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.3.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.0/kharma-sdcard-0.3.0.zip) (357 MB) | |
 
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
 이전 버전과 체크섬은 [배포 페이지](https://github.com/kharmafpv/kharma-fpv/releases)에 있습니다.
@@ -51,6 +51,20 @@ TX16S MK2(설치용 드라이브가 없습니다):
    길게 누르고 *Flash bootloader*를 고릅니다.
 
 **4. 비행하기 전에 프로펠러를 빼고 모든 기능을 확인하세요.**
+
+## ExpressLRS (ELRS)
+
+ELRS 설정 화면도 같은 디자인입니다. SD카드 묶음에 들어 있어 따로 받을 것이 없습니다.
+
+![ELRS 설정 화면과 Model Locator](docs/kharma/apps.png)
+
+- **여는 곳:** 왼쪽 위 로고 › **Radio Settings** › **Apps** 탭(네모 네 개 아이콘) › **ExpressLRS**
+- **값 바꾸기:** 줄을 누르고 `<` `>`로 고른 뒤 **Save**
+- **Bind, WiFi 같은 명령:** 두 번 눌러야 실행됩니다.
+- **지원:** ELRS Lua r16. ExpressLRS 3.6.4가 든 TX16S MK3 내장 모듈에서 확인했습니다.
+- ELRS **모듈과 수신기의 펌웨어는 들어 있지 않고**, 설치해도 바뀌지 않습니다. 업데이트는 [ExpressLRS](https://www.expresslrs.org)에서 합니다.
+
+신호 세기로 기체를 찾는 **Model Locator**도 같은 **Apps** 탭에 있습니다.
 
 ## 화면
 
