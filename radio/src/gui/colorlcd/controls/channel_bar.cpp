@@ -263,10 +263,11 @@ ComboChannelBar::ComboChannelBar(Window* parent, const rect_t& rect,
                    txtColIdx, FONT(XS) | LEFT);
   }
 
-  // Channel value in µS
+  // Channel value in µS, with room for "1500us"
+  constexpr coord_t VALUE_W = ChannelBar::VAL_W * 3 / 2;
   const char* suffix = (g_eeGeneral.ppmunit == PPM_US) ? "%" : STR_US;
   new DynamicNumber<int16_t>(
-      this, {width() - ChannelBar::VAL_W, 0, ChannelBar::VAL_W, ChannelBar::VAL_H},
+      this, {width() - VALUE_W, 0, VALUE_W, ChannelBar::VAL_H},
       [=] {
         if (g_eeGeneral.ppmunit == PPM_US)
           return calcRESXto100(channelOutputs[channel]);

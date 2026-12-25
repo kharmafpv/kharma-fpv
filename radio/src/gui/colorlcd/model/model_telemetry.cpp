@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "model_telemetry.h"
 
 #include "fullscreen_dialog.h"
@@ -649,7 +651,7 @@ class SensorEditWindow : public SubPage
         });
 
     paramLines[P_RATIO] = setupLine(STR_RATIO, [=](Window* parent, coord_t x, coord_t y) {
-          auto pct = new StaticText(parent, {x + NUM_EDIT_W + PAD_MEDIUM, y + PAD_MEDIUM, 0, 0}, "");
+          auto pct = new StaticText(parent, {x + NUM_EDIT_W + PAD_MEDIUM, y + PAD_MEDIUM, NUM_EDIT_W, 0}, "");
           auto num = new NumberEdit(
               parent, {x, y, NUM_EDIT_W, 0}, 0, MIXSRC_MAX_VALUE,
               GET_DEFAULT(sensor->custom.ratio),
@@ -861,7 +863,7 @@ void ModelTelemetryPage::build(Window* window)
   window->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_ZERO);
 
   // Sensors
-  new Subtitle(window, STR_TELEMETRY_SENSORS);
+  (new Subtitle(window, STR_TELEMETRY_SENSORS))->padLeft(PAD_LARGE);
 
   sensorWindow = new Window(window, rect_t{});
   sensorWindow->padAll(PAD_TINY);
@@ -939,7 +941,7 @@ void ModelTelemetryPage::build(Window* window)
   new ToggleSwitch(line, rect_t{}, GET_SET_DEFAULT(g_model.ignoreSensorIds));
 
   // RX stat
-  new Subtitle(window, getRxStatLabels()->label);
+  (new Subtitle(window, getRxStatLabels()->label))->padLeft(PAD_LARGE);
 
   line = window->newLine(grid);
   line->padLeft(PAD_LARGE);
@@ -960,7 +962,7 @@ void ModelTelemetryPage::build(Window* window)
                    GET_SET_DEFAULT(g_model.disableTelemetryWarning));
 
   // Vario
-  new Subtitle(window, STR_VARIO);
+  (new Subtitle(window, STR_VARIO))->padLeft(PAD_LARGE);
 
   FlexGridLayout grid5(col_dsc5, row_dsc);
 

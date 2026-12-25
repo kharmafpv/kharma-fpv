@@ -1,5 +1,10 @@
 -- KHARMA FPV look and touch for color radios. Nothing here talks to the module.
+-- Laid out for 800 wide screens, smaller on 480x320 and 480x272
+local UI_SMALL = LCD_W < 800
 local UI_TOP, UI_ROW, UI_PITCH, UI_PAD = 64, 41, 46, 14
+if UI_SMALL then UI_TOP, UI_ROW, UI_PITCH, UI_PAD = 42, 32, 36, 8 end
+local function uiS(n) return UI_SMALL and math.floor(n * 0.6 + 0.5) or n end
+local function uiY(y) return math.floor(LCD_H / 2) + uiS(y - 240) end -- around the middle of the screen
 local uiCorner = {} -- anti-aliased corner per radius: full inset and edge pixels of each line
 
 local function uiGetCorner(r)
@@ -62,7 +67,7 @@ local function uiPill(right, y, h, text, bg, fg, flags) -- right aligned, return
   return right - w
 end
 
-local UI_STEP = 56 -- width of the < and > buttons
+local UI_STEP = uiS(56) -- width of the < and > buttons
 local uiEdit = { prev = 0, next = 0, save = 0 } -- left edges of the buttons in the edited row
 
 local function uiRow(field, row, selected, value)
@@ -99,12 +104,12 @@ local function uiRow(field, row, selected, value)
       uiEdit.save = uiPill(right + 10, y + 3, h, "Save", COLOR_THEME_FOCUS, COLOR_THEME_SECONDARY3, 0)
       uiEdit.next = uiEdit.save - 10 - UI_STEP
       uiBox(uiEdit.next, y + 3, UI_STEP, h, 10, COLOR_THEME_SECONDARY2)
-      uiArrow(uiEdit.next + 25, mid, 1, COLOR_THEME_PRIMARY1)
+      uiArrow(uiEdit.next + math.floor(UI_STEP / 2) - 3, mid, 1, COLOR_THEME_PRIMARY1)
       local w = lcd.sizeText(value)
       lcd.drawText(uiEdit.next - 14, ty, value, RIGHT + BOLD + fg)
       uiEdit.prev = uiEdit.next - 32 - w - UI_STEP
       uiBox(uiEdit.prev, y + 3, UI_STEP, h, 10, COLOR_THEME_SECONDARY2)
-      uiArrow(uiEdit.prev + 30, mid, -1, COLOR_THEME_PRIMARY1)
+      uiArrow(uiEdit.prev + math.floor(UI_STEP / 2) + 2, mid, -1, COLOR_THEME_PRIMARY1)
     else
       lcd.drawText(right, ty, value or "", RIGHT + (field.grey and sub or fg))
     end
@@ -124,21 +129,22 @@ local function uiPopup(title, message, event)
   local text = string.gsub(title, " %[.%]$", "")
   local running = text ~= title
   local function button(x, label, bg, fg)
-    uiBox(x, 278, 160, 52, 26, bg)
-    lcd.drawText(x + 80, 304 - math.floor(textSize / 2), label, CENTER + BOLD + fg)
+    local h = UI_SMALL and 38 or 52
+    uiBox(x, uiY(304) - h / 2, uiS(160), h, h / 2, bg)
+    lcd.drawText(x + uiS(80), uiY(304) - math.floor(textSize / 2), label, CENTER + BOLD + fg)
   end
   lcd.clear(COLOR_THEME_SECONDARY3)
-  uiBox(150, 120, LCD_W - 300, 240, 16, COLOR_THEME_PRIMARY2)
-  lcd.drawText(LCD_W/2, 148, text, CENTER + BOLD + COLOR_THEME_PRIMARY1)
+  uiBox(uiS(150), uiY(120), LCD_W - 2 * uiS(150), uiS(240), 16, COLOR_THEME_PRIMARY2)
+  lcd.drawText(LCD_W/2, uiY(148), text, CENTER + BOLD + COLOR_THEME_PRIMARY1)
   if running then
     for i = 1, 4 do
-      uiBox(LCD_W/2 - 51 + i * 18, 214, 12, 12, 6, i == commandRunningIndicator and COLOR_THEME_FOCUS or COLOR_THEME_SECONDARY2)
+      uiBox(LCD_W/2 - 51 + i * 18, uiY(214), 12, 12, 6, i == commandRunningIndicator and COLOR_THEME_FOCUS or COLOR_THEME_SECONDARY2)
     end
-    button(LCD_W/2 - 80, "Cancel", COLOR_THEME_SECONDARY2, COLOR_THEME_PRIMARY1)
+    button(LCD_W/2 - uiS(80), "Cancel", COLOR_THEME_SECONDARY2, COLOR_THEME_PRIMARY1)
   else
-    lcd.drawText(LCD_W/2, 204, message, CENTER + COLOR_THEME_DISABLED)
-    button(LCD_W/2 - 170, "Cancel", COLOR_THEME_SECONDARY2, COLOR_THEME_PRIMARY1)
-    button(LCD_W/2 + 10, "OK", COLOR_THEME_FOCUS, COLOR_THEME_SECONDARY3)
+    lcd.drawText(LCD_W/2, uiY(204), message, CENTER + COLOR_THEME_DISABLED)
+    button(LCD_W/2 - uiS(170), "Cancel", COLOR_THEME_SECONDARY2, COLOR_THEME_PRIMARY1)
+    button(LCD_W/2 + uiS(10), "OK", COLOR_THEME_FOCUS, COLOR_THEME_SECONDARY3)
   end
   return (event == EVT_VIRTUAL_ENTER and "OK") or (event == EVT_VIRTUAL_EXIT and "CANCEL") or nil
 end

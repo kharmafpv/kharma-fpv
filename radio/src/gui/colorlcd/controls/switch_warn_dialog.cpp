@@ -33,7 +33,7 @@ SwitchWarnDialog::SwitchWarnDialog() :
   last_bad_pots = 0x0;
   setCloseCondition(std::bind(&SwitchWarnDialog::warningInactive, this));
   lv_label_set_long_mode(messageLabel->getLvObj(), LV_LABEL_LONG_WRAP);
-#if LCD_W == 800 && LCD_H == 480
+#if defined(WARNING_SCREEN)
   showMessageAsChips();
 #endif
   AUDIO_ERROR_MESSAGE(AU_SWITCH_ALERT);

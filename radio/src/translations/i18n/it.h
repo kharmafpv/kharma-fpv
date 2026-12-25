@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 
 /*
  * Formatting octal codes available in TR_ strings:
@@ -50,7 +52,7 @@
 #define TR_QM_GLOB_FUNC                 "Funz.\nGlobali"
 #define TR_QM_TRAINER                   TR("Trainer", "Maestro/Allievo")
 #define TR_QM_HARDWARE                  "Hardware"
-#define TR_QM_ABOUT                     "Info su\nEdgeTX"
+#define TR_QM_ABOUT                     "Info su\nKHARMA"
 #define TR_QM_THEMES                    "Temi"
 #define TR_QM_TOP_BAR                   "Barra sup."
 #define TR_QM_SCREEN_1                  "Schermo 1"
@@ -81,7 +83,7 @@
 #define TR_MAIN_MENU_RADIO_SETTINGS     "Settaggi Radio"
 #define TR_MAIN_MENU_SCREEN_SETTINGS    "Settaggi Schermo"
 #define TR_MAIN_MENU_STATISTICS         "Statistiche"
-#define TR_MAIN_MENU_ABOUT_EDGETX       "Riguardo EdgeTX"
+#define TR_MAIN_MENU_ABOUT_EDGETX       "Riguardo KHARMA FPV"
 #define TR_MAIN_VIEW_X                  "Schermo "
 #define TR_MAIN_MENU_THEMES                 "TEMI"
 #define TR_MAIN_MENU_APPS               "App"

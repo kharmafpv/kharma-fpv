@@ -86,7 +86,10 @@ class ModelButton : public Button
     coord_t w = width() - PAD_SMALL * 2;
 
     LcdFlags font = modelLayouts[layout].font;
-    if ((getTextWidth(modelCell->modelName, 0, font) > w))
+    // The active model has a bold name
+    LcdFlags widest = (font == FONT(STD)) ? FONT(BOLD) : font;
+    smallName = getTextWidth(modelCell->modelName, 0, widest) > w - PAD_LARGE;
+    if (smallName)
       font = (font == FONT(STD)) ? FONT(XS) : FONT(XXS);
 
     if (modelLayouts[layout].hasImage) {
@@ -164,6 +167,7 @@ class ModelButton : public Button
   uint8_t layout;
   ModelCell *modelCell;
   StaticText* modelName = nullptr;
+  bool smallName = false;
   StaticText* activeMark = nullptr;
 
   std::function<void()> m_setSelected = nullptr;
@@ -186,7 +190,7 @@ class ModelButton : public Button
     if (chk != checked()) {
       check(chk);
       etx_font(modelName->getLvObj(), chk ? FONT_BOLD_INDEX : FONT_STD_INDEX, LV_STATE_USER_1);
-      if (chk && hasImage() && modelLayouts[layout].font == FONT(STD))
+      if (chk && hasImage() && modelLayouts[layout].font == FONT(STD) && !smallName)
         lv_obj_add_state(modelName->getLvObj(), LV_STATE_USER_1);
       else
         lv_obj_clear_state(modelName->getLvObj(), LV_STATE_USER_1);

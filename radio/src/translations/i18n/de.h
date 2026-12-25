@@ -20,6 +20,8 @@
  *
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 // DE translations author: Helmut Renz
 // German checked 28.08.2019 r158 opentx V2.3.0 für X12S,X10,X9E,X9D+,X9D,QX7 X9Lite,XLite
 
@@ -53,7 +55,7 @@
 #define TR_QM_GLOB_FUNC                "Glob.\nFunktn."
 #define TR_QM_TRAINER                  "Trainer"
 #define TR_QM_HARDWARE                 "Hardware"
-#define TR_QM_ABOUT                    "Über\nEdgeTX"
+#define TR_QM_ABOUT                    "Über\nKHARMA"
 #define TR_QM_THEMES                   "Themes"
 #define TR_QM_TOP_BAR                  "Infozeile"
 #define TR_QM_SCREEN_1                 "Seite 1"
@@ -84,7 +86,7 @@
 #define TR_MAIN_MENU_RADIO_SETTINGS    "Sender Setup"
 #define TR_MAIN_MENU_SCREEN_SETTINGS   "UI Setup"
 #define TR_MAIN_MENU_STATISTICS        "Statistiken"
-#define TR_MAIN_MENU_ABOUT_EDGETX      "Über EdgeTX"
+#define TR_MAIN_MENU_ABOUT_EDGETX      "Über KHARMA FPV"
 #define TR_MAIN_VIEW_X                 "Seite "
 #define TR_MAIN_MENU_THEMES            "Themes"
 #define TR_MAIN_MENU_APPS              "Apps"

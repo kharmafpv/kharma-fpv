@@ -13,6 +13,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 // Added by KHARMA FPV, 2026-12-25: selectable alert screen design
 
 #pragma once
@@ -20,6 +22,13 @@
 #include <string>
 
 #include "lvgl/lvgl.h"
+
+#include "etx_lv_theme.h"
+
+// Wide screens only: 480x272, 480x320 and 800x480
+#if LANDSCAPE && LCD_W >= 480
+  #define WARNING_SCREEN
+#endif
 
 class FullScreenDialog;
 
@@ -39,7 +48,7 @@ struct WarningLayout {
   bool centered;
 };
 
-const WarningLayout& warningLayout(WarningStyle style);
+WarningLayout warningLayout(WarningStyle style);
 void drawWarningBackground(lv_draw_ctx_t* ctx, WarningStyle style, const char* title,
                            bool hasButton);
 void drawWarningChips(lv_draw_ctx_t* ctx, WarningStyle style, const std::string& text);

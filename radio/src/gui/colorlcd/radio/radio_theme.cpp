@@ -667,7 +667,7 @@ void ThemeSetupPage::build(Window *window)
 
   r.h -= 2 * EdgeTxStyles::STD_FONT_HEIGHT;
 
-#if LCD_W == 800 && LCD_H == 480
+#if defined(WARNING_SCREEN)
   // Alert screen design: press to select and see it
   constexpr coord_t WARN_H = EdgeTxStyles::UI_ELEMENT_HEIGHT;
   new StaticText(rw, {0, 0, r.w, EdgeTxStyles::STD_FONT_HEIGHT}, "Warning screen");

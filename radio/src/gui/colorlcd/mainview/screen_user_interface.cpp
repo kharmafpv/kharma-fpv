@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "screen_user_interface.h"
 
 #include "file_preview.h"
@@ -57,7 +59,7 @@ void ScreenUserInterfacePage::build(Window* window)
 
   // Top Bar
   auto line = window->newLine(grid);
-  new StaticText(line, rect_t{}, STR_TOP_BAR);
+  (new StaticText(line, rect_t{}, STR_TOP_BAR))->padLeft(PAD_MEDIUM);
 
   new TextButton(line, rect_t{}, STR_SETUP_WIDGETS,
             [=]() -> uint8_t {
@@ -67,7 +69,7 @@ void ScreenUserInterfacePage::build(Window* window)
             });
 
   line = window->newLine(grid);
-  new StaticText(line, rect_t{}, STR_WIDGET_SIZE);
+  (new StaticText(line, rect_t{}, STR_WIDGET_SIZE))->padLeft(PAD_MEDIUM);
   line = window->newLine(grid);
   auto box = new Window(line, rect_t{});
   box->setFlexLayout(LV_FLEX_FLOW_ROW, PAD_TINY);

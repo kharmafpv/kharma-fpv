@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #pragma once
 
 #include <set>
@@ -70,7 +72,12 @@ class ListBox : public TableField
     pressHandler = std::move(handler);
   }
 
-  void setSmallSelectMarker() { smallSelectMarker = true; }
+  void setSmallSelectMarker()
+  {
+    smallSelectMarker = true;
+    // Keep long names clear of the marker in a narrow list
+    if (LCD_W < 800) etx_font(lvobj, FONT_XS_INDEX, LV_PART_ITEMS);
+  }
 
 #if defined(DEBUG_WINDOWS)
   std::string getName() const override { return "ListBox"; }

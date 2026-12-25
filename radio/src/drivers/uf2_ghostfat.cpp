@@ -22,6 +22,8 @@
  * SOFTWARE.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 #include "uf2_ghostfat.h"
 #include "board.h"
 
@@ -81,7 +83,7 @@ struct TextFile {
 };
 
 #define NUM_FAT_BLOCKS UF2_NUM_BLOCKS
-#define UF2_VOLUME_LABEL {'E', 'D', 'G', 'E', 'T', 'X', '_', 'U', 'F', '2', ' ' }
+#define UF2_VOLUME_LABEL {'K', 'H', 'A', 'R', 'M', 'A', '_', 'U', 'F', '2', ' ' }
 #define UF2_INDEX_URL "https://edgetx.org"
 
 #define STR0(x) #x

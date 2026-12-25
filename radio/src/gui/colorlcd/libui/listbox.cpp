@@ -160,21 +160,16 @@ void ListBox::onDrawEnd(uint16_t row, uint16_t col, lv_obj_draw_part_dsc_t* dsc)
   if (getSelectedSymbol) sym = getSelectedSymbol(row);
 
   LAYOUT_VAL_SCALED(w, 30)
-  lv_coord_t h = LAYOUT_SCALE(12);
+  lv_coord_t h = getFontHeight(FONT(STD));
   lv_coord_t xo = PAD_TINY;
-  lv_coord_t yo = PAD_TINY;
 
   if (smallSelectMarker) {
     // Check for non-LVGL symbol
-    if (sym[0] != (char)0xEF) {
-      yo = -PAD_TINY;
-      xo = 0;
-    }
+    if (sym[0] != (char)0xEF) xo = 0;
     label_dsc.font = getFont(FONT(XS));
-  } else {
-    h = getFontHeight(FONT(STD));
-    yo = (lv_area_get_height(dsc->draw_area) - h) / 2;
+    h = getFontHeight(FONT(XS));
   }
+  lv_coord_t yo = (lv_area_get_height(dsc->draw_area) - h) / 2;
 
   coords.x2 = dsc->draw_area->x2 - xo - PAD_MEDIUM;
   coords.x1 = coords.x2 - w + 1;

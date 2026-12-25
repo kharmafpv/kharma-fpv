@@ -221,7 +221,7 @@ class RadioInfoWidget : public TopBarWidget
   static LAYOUT_VAL_SCALED(W_RSSI_BAR, 3)
   static LAYOUT_VAL_SCALED(W_RSSI_STEP, 5)
   static LAYOUT_VAL_SCALED(W_SATS, 19)
-  static LAYOUT_VAL_SCALED(GAP, 9)
+  static constexpr coord_t GAP = LCD_W >= 800 ? 12 : 5;
 
  protected:
   enum {
@@ -268,6 +268,8 @@ class RadioInfoWidget : public TopBarWidget
   // Place an icon to the left of x. Returns the new left edge.
   coord_t placeIcon(StaticIcon* icon, bool visible, coord_t x)
   {
+    // No half icons when there is not enough room
+    if (x < icon->width()) visible = false;
     icon->show(visible);
     if (!visible) return x;
     x -= icon->width();

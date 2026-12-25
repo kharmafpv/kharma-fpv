@@ -67,7 +67,23 @@ class ModelBitmapWidget : public Widget
 
     char s[LEN_MODEL_NAME + 1];
     strAppend(s, g_model.header.name, LEN_MODEL_NAME);
-    label->setText(s);
+    if (label->getText() != s) {
+      label->setText(s);
+      setLabelFont();
+    }
+  }
+
+  // Font size from options[1], or smaller when the name is too long
+  void setLabelFont()
+  {
+    auto font = (FontIndex)getPersistentData()->options[1].value.unsignedValue;
+    coord_t w = width() - (isLarge ? LARGE_LBL_X + CARD_GAP + PAD_SMALL : 0);
+    const char* s = label->getText().c_str();
+    if (font >= FONT_L_INDEX && getTextWidth(s, 0, LcdFlags(font) << 8u) > w)
+      font = FONT_STD_INDEX;
+    if (font <= FONT_BOLD_INDEX && getTextWidth(s, 0, LcdFlags(font) << 8u) > w)
+      font = FONT_XS_INDEX;
+    etx_font(label->getLvObj(), font);
   }
 
   void update() override
@@ -78,9 +94,7 @@ class ModelBitmapWidget : public Widget
 
     isLarge = rect.h >= LARGE_H && rect.w >= LARGE_W;
 
-    // get font size from options[1]
-    etx_font(label->getLvObj(),
-             (FontIndex)widgetData->options[1].value.unsignedValue);
+    setLabelFont();
 
     // set font colour from options[0], if use theme color option off
     if (widgetData->options[4].value.boolValue) {

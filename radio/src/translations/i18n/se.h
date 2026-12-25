@@ -20,6 +20,8 @@
  *
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 // Original (OpenTX) SE translations author: Kjell Kernen <kjell.kernen@gmail.com>
 // Adapted to EdgeTX by: Ulf Hedlund <ulfh05@hotmail.com>
 
@@ -53,7 +55,7 @@
 #define TR_QM_GLOB_FUNC                 "Globala\nfunktioner"
 #define TR_QM_TRAINER                   "Lärare"
 #define TR_QM_HARDWARE                  "Hårdvara"
-#define TR_QM_ABOUT                     "Om\nEdgeTX"
+#define TR_QM_ABOUT                     "Om\nKHARMA"
 #define TR_QM_THEMES                    "Teman"
 #define TR_QM_TOP_BAR                   "Toppmeny"
 #define TR_QM_SCREEN_1                  "Skärm 1"
@@ -84,7 +86,7 @@
 #define TR_MAIN_MENU_RADIO_SETTINGS     "Radio- inställn."
 #define TR_MAIN_MENU_SCREEN_SETTINGS    "UI Setup"
 #define TR_MAIN_MENU_STATISTICS         "Statistik"
-#define TR_MAIN_MENU_ABOUT_EDGETX       "Om EdgeTX"
+#define TR_MAIN_MENU_ABOUT_EDGETX       "Om KHARMA FPV"
 #define TR_MAIN_VIEW_X                  "Skärm "
 #define TR_MAIN_MENU_THEMES             "TEMAN"
 #define TR_MAIN_MENU_APPS               "Appar"
@@ -1017,7 +1019,7 @@
 #define TR_RESET_TIMER3                 "Återställ timer3"
 #define TR_RESET_TELEMETRY              "Återställ telemetri"
 #define TR_STATISTICS                   "Statistik"
-#define TR_ABOUT_US                     "Om EdgeTX"
+#define TR_ABOUT_US                     "Om KHARMA FPV"
 #define TR_USB_JOYSTICK                 "USB-joystick (HID)"
 #define TR_USB_MASS_STORAGE             "USB-lagring (SD)"
 #define TR_USB_SERIAL                   "USB Seriell (Debug)"

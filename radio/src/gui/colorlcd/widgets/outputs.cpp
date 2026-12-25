@@ -55,8 +55,9 @@ class ChannelValue : public Window
 
     auto track = lv_obj_create(lvobj);
     lv_obj_clear_flag(track, LV_OBJ_FLAG_CLICKABLE);
-    barX = width() * 26 / 100;
-    barW = width() * 50 / 100;
+    // Room for the number and a 6 letter channel name before the bar
+    barX = width() * (LCD_W >= 800 ? 34 : 38) / 100;
+    barW = width() * (LCD_W >= 800 ? 42 : 34) / 100;
     lv_obj_set_pos(track, barX, BAR_Y);
     lv_obj_set_size(track, barW, BAR_H);
     etx_obj_add_style(track, styles->circle, LV_PART_MAIN);
@@ -78,6 +79,8 @@ class ChannelValue : public Window
     chanLabel = etx_label_create(lvobj, FONT_XS_INDEX);
     etx_obj_add_style(chanLabel, styles->text_align_left, LV_PART_MAIN);
     etx_txt_color_from_flags(chanLabel, txtColor);
+    lv_label_set_long_mode(chanLabel, LV_LABEL_LONG_CLIP);
+    lv_obj_set_width(chanLabel, barX - PAD_TINY);
     lv_label_set_text(chanLabel, "");
 
     chanHasName = g_model.limitData[channel].name[0] != 0;

@@ -13,6 +13,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 // Added by KHARMA FPV, 2026-12-25: flight information on one screen
 
 #include "edgetx.h"
@@ -21,6 +23,12 @@
 
 #define ETX_STATE_ALERT LV_STATE_USER_1
 #define ETX_STATE_DIM LV_STATE_USER_2
+
+// Sizes for 800x480, 480x320 and 480x272
+static constexpr coord_t size(coord_t large, coord_t medium, coord_t low)
+{
+  return LCD_W >= 800 ? large : LCD_H >= 320 ? medium : low;
+}
 
 class GlanceWidget : public Widget
 {
@@ -60,13 +68,24 @@ class GlanceWidget : public Widget
 
  protected:
   static constexpr tmr10ms_t PERIOD = 25;
-  static constexpr coord_t MARGIN = 20;
-  static constexpr coord_t GAP = 16;
-  static constexpr coord_t INNER = 20;
-  static constexpr coord_t SMALL_H = 108;
-  static constexpr coord_t BAR_H = 12;
-  static constexpr coord_t MIN_W = 700;
-  static constexpr coord_t MIN_H = 380;
+
+  static constexpr coord_t MARGIN = size(20, 10, 10);
+  static constexpr coord_t GAP = size(16, 12, 10);
+  static constexpr coord_t INNER = size(20, 11, 11);
+  static constexpr coord_t TITLE_Y = size(12, 8, 6);
+  static constexpr coord_t SMALL_H = size(108, 80, 64);
+  static constexpr coord_t SMALL_Y = size(44, 32, 21);
+  static constexpr coord_t GAUGE_Y = size(40, 22, 16);        // value in a flat card
+  static constexpr coord_t GAUGE_SUB_Y = size(58, 36, 29);
+  static constexpr coord_t GAUGE_BAR = size(18, 10, 7);       // bar to the bottom edge
+  static constexpr coord_t LARGE_Y = size(54, 34, 20);        // value in a tall card
+  static constexpr coord_t LARGE_SUB = size(76, 48, 38);      // detail to the bottom edge
+  static constexpr coord_t LARGE_BAR = size(24, 16, 11);
+  static constexpr coord_t PICTURE_Y = size(48, 30, 26);
+  static constexpr coord_t BAR_H = size(12, 7, 6);
+  static constexpr coord_t MIN_W = size(700, 440, 440);
+  static constexpr coord_t MIN_H = size(380, 260, 215);
+  static constexpr FontIndex TEXT_FONT = LCD_W >= 800 ? FONT_STD_INDEX : FONT_XS_INDEX;
 
   // Large card: title, note, value, detail and a level bar
   struct Gauge {
@@ -116,7 +135,7 @@ class GlanceWidget : public Widget
     lv_obj_set_style_radius(c, CARD_RADIUS, LV_PART_MAIN);
     etx_solid_bg(c, COLOR_THEME_PRIMARY2_INDEX);
     if (title)
-      lv_label_set_text(text(c, INNER, 12, w - INNER * 2, FONT_STD_INDEX,
+      lv_label_set_text(text(c, INNER, TITLE_Y, w - INNER * 2, TEXT_FONT,
                              COLOR_THEME_DISABLED_INDEX), title);
     return c;
   }
@@ -135,18 +154,18 @@ class GlanceWidget : public Widget
   void gauge(Gauge& g, coord_t x, coord_t y, coord_t w, coord_t h, const char* title)
   {
     auto c = card(x, y, w, h, title);
-    bool large = h > 200;
-    g.note = text(c, w / 2, 12, w / 2 - INNER, FONT_STD_INDEX,
+    bool large = h > SMALL_H * 3 / 2;
+    g.note = text(c, w / 2, TITLE_Y, w / 2 - INNER, TEXT_FONT,
                   COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_RIGHT);
     if (large) {
-      g.value = text(c, INNER, 54, w - INNER * 2, FONT_XXL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
-      g.sub = text(c, INNER, h - 76, w - INNER * 2, FONT_STD_INDEX, COLOR_THEME_DISABLED_INDEX);
+      g.value = text(c, INNER, LARGE_Y, w - INNER * 2, FONT_XXL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+      g.sub = text(c, INNER, h - LARGE_SUB, w - INNER * 2, TEXT_FONT, COLOR_THEME_DISABLED_INDEX);
     } else {
-      g.value = text(c, INNER, 40, w / 2 - INNER, FONT_XL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
-      g.sub = text(c, w / 2 - 20, 58, w / 2 + 20 - INNER, FONT_STD_INDEX,
+      g.value = text(c, INNER, GAUGE_Y, w / 2 - INNER, FONT_XL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+      g.sub = text(c, w / 2 - INNER, GAUGE_SUB_Y, w / 2, TEXT_FONT,
                    COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_RIGHT);
     }
-    coord_t y1 = h - BAR_H - (large ? 24 : 18);
+    coord_t y1 = h - BAR_H - (large ? LARGE_BAR : GAUGE_BAR);
     pill(c, y1, barW, COLOR_THEME_SECONDARY2_INDEX);
     g.fill = pill(c, y1, BAR_H, COLOR_THEME_FOCUS_INDEX);
     etx_bg_color(g.fill, COLOR_THEME_WARNING_INDEX, ETX_STATE_ALERT);
@@ -156,7 +175,7 @@ class GlanceWidget : public Widget
   {
     coord_t w = (width() - MARGIN * 2 - GAP * 3) / 4;
     auto c = card(MARGIN + i * (w + GAP), y, w, SMALL_H, title);
-    return text(c, INNER, 44, w - INNER * 2, FONT_XL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+    return text(c, INNER, SMALL_Y, w - INNER * 2, FONT_XL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
   }
 
   void build()
@@ -184,10 +203,10 @@ class GlanceWidget : public Widget
     if (builtH >= LCD_H - PAD_LARGE) {
       top = EdgeTxStyles::MENU_HEADER_HEIGHT + PAD_SMALL;
       coord_t y = (EdgeTxStyles::MENU_HEADER_HEIGHT - EdgeTxStyles::STD_FONT_HEIGHT) / 2;
-      modelName = text(lvobj, 84, y, 230, FONT_BOLD_INDEX, COLOR_THEME_PRIMARY1_INDEX);
-      state = text(lvobj, builtW / 2 - 80, y, 160, FONT_STD_INDEX,
+      modelName = text(lvobj, size(84, 48, 48), y, size(230, 150, 150), FONT_BOLD_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+      state = text(lvobj, builtW / 2 - size(80, 45, 45), y, size(160, 110, 110), FONT_STD_INDEX,
                    COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_CENTER);
-      radio = text(lvobj, builtW - MARGIN - 220, y, 220, FONT_STD_INDEX,
+      radio = text(lvobj, builtW - MARGIN - size(220, 145, 145), y, size(220, 145, 145), FONT_STD_INDEX,
                    COLOR_THEME_PRIMARY1_INDEX, LV_TEXT_ALIGN_RIGHT);
     }
 
@@ -202,10 +221,10 @@ class GlanceWidget : public Widget
       auto c = card(MARGIN + w + GAP, top, w, h, nullptr);
       coord_t iy = INNER;
       if (!modelName) {
-        modelName = text(c, INNER, 12, w - INNER * 2, FONT_BOLD_INDEX, COLOR_THEME_PRIMARY1_INDEX);
-        iy = 48;
+        modelName = text(c, INNER, TITLE_Y, w - INNER * 2, FONT_BOLD_INDEX, COLOR_THEME_PRIMARY1_INDEX);
+        iy = PICTURE_Y;
       }
-      noPicture = text(c, INNER, h / 2 - 13, w - INNER * 2, FONT_STD_INDEX,
+      noPicture = text(c, INNER, (h - EdgeTxStyles::STD_FONT_HEIGHT) / 2, w - INNER * 2, FONT_STD_INDEX,
                        COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_CENTER);
       picture = new StaticBitmap(this, {(coord_t)(MARGIN + w + GAP + INNER), (coord_t)(top + iy),
                                         (coord_t)(w - INNER * 2), (coord_t)(h - iy - INNER)});

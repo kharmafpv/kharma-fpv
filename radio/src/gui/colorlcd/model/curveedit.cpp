@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "curveedit.h"
 
 #include "edgetx.h"  // TODO for applyCustomCurve
@@ -204,6 +206,7 @@ class CurveDataEdit : public Window
               curveEdit->updatePreview();
             },
             CENTERED);
+        fitNumber(numEditX[px]);
       }
       if ((start + count) == curvePointsCount) {
         new StaticText(
@@ -231,7 +234,7 @@ class CurveDataEdit : public Window
 
     // y value
     for (uint8_t i = 0; i < count; i++) {
-      new NumberEdit(parent,
+      auto edit = new NumberEdit(parent,
           {PTNUM_X + (i * (NUM_BTN_WIDTH + PAD_TINY)), y, NUM_BTN_WIDTH,
            EdgeTxStyles::UI_ELEMENT_HEIGHT},
           -100, 100, GET_VALUE(points[i + start]),
@@ -241,7 +244,15 @@ class CurveDataEdit : public Window
             curveEdit->updatePreview();
           },
           CENTERED);
+      fitNumber(edit);
     }
+  }
+
+  // "-100" needs the whole width of the field
+  static void fitNumber(NumberEdit* edit)
+  {
+    edit->padLeft(PAD_TINY);
+    edit->padRight(PAD_TINY);
   }
 };
 

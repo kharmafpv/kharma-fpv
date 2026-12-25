@@ -20,6 +20,8 @@
  *
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 // RU translations author: @kobakirill <blokhin.kirill@yandex.ru>
 
 /*
@@ -53,7 +55,7 @@
 #define TR_QM_GLOB_FUNC                 "Глобальные\nФункции"
 #define TR_QM_TRAINER                   "Тренер"
 #define TR_QM_HARDWARE                  "Аппаратура"
-#define TR_QM_ABOUT                     "Инфо\nEdgeTX"
+#define TR_QM_ABOUT                     "Инфо\nKHARMA"
 #define TR_QM_THEMES                    "Темы"
 #define TR_QM_TOP_BAR                   "Верхний Бар"
 #define TR_QM_SCREEN_1                  "Экран 1"
@@ -84,7 +86,7 @@
 #define TR_MAIN_MENU_RADIO_SETTINGS     "Меню Пульта"
 #define TR_MAIN_MENU_SCREEN_SETTINGS    "UI настройки"
 #define TR_MAIN_MENU_STATISTICS         "Стат-ка Пульта"
-#define TR_MAIN_MENU_ABOUT_EDGETX       "Инфо EdgeTX"
+#define TR_MAIN_MENU_ABOUT_EDGETX       "Инфо KHARMA FPV"
 #define TR_MAIN_VIEW_X                  "Экран "
 #define TR_MAIN_MENU_THEMES                 "ТЕМЫ"
 #define TR_MAIN_MENU_APPS               "Apps"

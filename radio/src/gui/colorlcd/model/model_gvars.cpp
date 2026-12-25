@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "model_gvars.h"
 
 #include "list_line_button.h"
@@ -162,13 +164,10 @@ class GVarButton : public ListLineButton
                               (value < 0) ? (-value) % 10 : value % 10, suffix);
       else
         lv_label_set_text_fmt(field, "%d%s", value, suffix);
-      if (unit) {
-        if (value <= -1000 || value >= 1000 || (prec && (value <= -100))) {
-          lv_obj_add_state(field, ETX_STATE_VALUE_SMALL_FONT);
-        } else {
-          lv_obj_clear_state(field, ETX_STATE_VALUE_SMALL_FONT);
-        }
-      }
+      if (getTextWidth(lv_label_get_text(field), 0, FONT(STD)) >= GVAR_VAL_W)
+        lv_obj_add_state(field, ETX_STATE_VALUE_SMALL_FONT);
+      else
+        lv_obj_clear_state(field, ETX_STATE_VALUE_SMALL_FONT);
     }
   }
 

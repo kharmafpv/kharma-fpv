@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "radio_calibration.h"
 
 #include "hal/adc_driver.h"
@@ -83,7 +85,7 @@ class StickCalibrationWindow : public Window
     etx_solid_bg(calibStick, COLOR_WHITE_INDEX);
     etx_obj_add_style(calibStick, styles->circle, LV_PART_MAIN);
     etx_obj_add_style(calibStick, styles->border, LV_PART_MAIN);
-    etx_obj_add_style(calibStick, styles->border_color[COLOR_RED_INDEX], LV_PART_MAIN);
+    etx_obj_add_style(calibStick, styles->border_color[COLOR_THEME_SECONDARY1_INDEX], LV_PART_MAIN);
     lv_obj_set_style_border_width(calibStick, PAD_SMALL, LV_PART_MAIN);
     lv_obj_set_size(calibStick, CAL_PTR_W, CAL_PTR_W);
 

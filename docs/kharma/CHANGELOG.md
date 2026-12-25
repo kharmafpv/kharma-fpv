@@ -4,6 +4,48 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.3.0 (2026-12-25)
+
+Based on EdgeTX 2.12.5.
+
+> [!WARNING]
+> The files for the **GX15** and the **TX16S MK2** are **untested**: nobody has installed them on a radio yet. Their
+> screens were checked in the simulator only.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware (interface and themes) | 0.2.0 → **0.3.0** | Changed | Install the firmware file of your radio |
+| Bootloader | 0.2.0 → **0.3.0** | Changed | TX16S MK3 and GX15: installed with the firmware. TX16S MK2: see the [README](../../README.md#install) |
+| Voices | 0.1.0 → **0.2.0** | Changed | Copy `SYSTEM/hello.wav` of each English voice, or keep the old one |
+| Images | 0.1.0 | Same | Nothing |
+| ExpressLRS script (Lua r16) | 0.1.0 → **0.2.0** | Changed | Only for the GX15 and TX16S MK2: copy `SCRIPTS` |
+| Model Locator (based on 1.12) | 0.1.0 → **0.2.0** | Changed | Only for the GX15 and TX16S MK2: copy `SCRIPTS` |
+
+Copy `kharma-versions.txt` to the root of the SD card too, so that the version page shows the right numbers.
+
+**Added**
+
+- Firmware for the RadioMaster **GX15** (480x320) and **TX16S MK2** (480x272), with the same design: default screens,
+  Glance, warning screens, bootloader and both apps. The GX15 Max has not been checked either.
+
+**Changed**
+
+- The names on the screen are now KHARMA FPV: the *About KHARMA* menu item, the version page and the USB drive for the
+  installation. **The drive is now named `KHARMA_UF2`**. It is still `EDGETX_UF2` when you install this version over an
+  older one, because the old bootloader is running then.
+- The English voices say "Welcome to KHARMA FPV" when the radio starts. The Korean voice is unchanged.
+
+**Fixed**
+
+- Text that was cut off or broken into two lines: the reset button of the trims page, variometer frequencies, channel
+  values on the mix and output edit pages, numbers on the debug page, global variables such as `12.5%`, logical switch times and
+  curve points of `-100`.
+- Text that ran into its neighbour: channel names and bars in the Outputs widget, and the inputs on the analogs page.
+- Long model names fit on the model card and in the Model widget.
+- The second title line of the edit pages is readable, and labels, values and check marks line up.
+- The stick position on the calibration page is no longer red. Red is for warnings only.
+- Model Locator on the TX16S MK2: more room between the switches.
+
 ## 0.2.0 (2026-12-25)
 
 Based on EdgeTX 2.12.5.

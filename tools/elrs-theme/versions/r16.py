@@ -21,9 +21,9 @@ def patch(ui, sub, func, at, cut):
     func("lcd_title_color", '''local function lcd_title_color()
   lcd.clear(COLOR_THEME_SECONDARY3)
   local ty = math.floor((UI_TOP - 8 - textSize) / 2)
-  local tx = UI_PAD + 56
-  uiBox(UI_PAD, 8, 44, 40, 12, COLOR_THEME_PRIMARY2) -- back, or exit in the first list
-  uiArrow(UI_PAD + 24, 28, -1, COLOR_THEME_PRIMARY1)
+  local tx = UI_PAD + uiS(56)
+  uiBox(UI_PAD, uiS(8), uiS(44), uiS(40), uiS(12), COLOR_THEME_PRIMARY2) -- back, or exit in the first list
+  uiArrow(UI_PAD + uiS(24), uiS(28), -1, COLOR_THEME_PRIMARY1)
   if titleShowWarn then
     lcd.drawText(tx, ty, elrsFlagsInfo, BOLD + COLOR_THEME_WARNING)
   else
@@ -45,11 +45,12 @@ def patch(ui, sub, func, at, cut):
 end
 ''')
     func("lcd_warn", '''local function lcd_warn()
-  uiBox(150, 130, LCD_W - 300, 220, 16, COLOR_THEME_PRIMARY2)
-  lcd.drawText(LCD_W/2, 154, "Error", CENTER + BOLD + COLOR_THEME_WARNING)
-  lcd.drawText(LCD_W/2, 204, elrsFlagsInfo, CENTER + COLOR_THEME_PRIMARY1)
-  uiBox(LCD_W/2 - 80, 278, 160, 48, 24, COLOR_THEME_FOCUS)
-  lcd.drawText(LCD_W/2, 302 - math.floor(textSize / 2), "OK", CENTER + BOLD + COLOR_THEME_SECONDARY3)
+  local h = UI_SMALL and 38 or 48
+  uiBox(uiS(150), uiY(130), LCD_W - 2 * uiS(150), uiS(220), 16, COLOR_THEME_PRIMARY2)
+  lcd.drawText(LCD_W/2, uiY(154), "Error", CENTER + BOLD + COLOR_THEME_WARNING)
+  lcd.drawText(LCD_W/2, uiY(204), elrsFlagsInfo, CENTER + COLOR_THEME_PRIMARY1)
+  uiBox(LCD_W/2 - uiS(80), uiY(302) - h / 2, uiS(160), h, h / 2, COLOR_THEME_FOCUS)
+  lcd.drawText(LCD_W/2, uiY(302) - math.floor(textSize / 2), "OK", CENTER + BOLD + COLOR_THEME_SECONDARY3)
 end
 ''')
     func("touch2evt", '''local function touch2evt(event, touchState)
@@ -93,12 +94,12 @@ end
   local x, y = down.x, down.y
 
   if popup then -- only the buttons
-    if y < 262 or y > 346 or x < 150 or x > LCD_W - 150 then return end
+    if y < uiY(262) or y > uiY(346) or x < uiS(150) or x > LCD_W - uiS(150) then return end
     if not fieldPopup then return EVT_VIRTUAL_ENTER end
     return fieldPopup.status == 3 and x > LCD_W/2 and EVT_VIRTUAL_ENTER or EVT_VIRTUAL_EXIT
   end
   if y < UI_TOP then
-    if x > 90 then return end
+    if x > uiS(90) then return end
     if edit then return EVT_VIRTUAL_EXIT end
     fieldBackExec(fields[#fields] or {})
     return
@@ -132,8 +133,9 @@ end
         "    maxLineIndex = math.floor((LCD_H - UI_TOP + UI_PITCH - UI_ROW) / UI_PITCH)\n")
     a = at('  lcd.clear()\n  local y = 0\n  lcd.drawText(2, y, "  No ExpressLRS"'); b = at("  return 0\nend\n\n-- Init")
     cut(a, b, '''  lcd.clear(COLOR_THEME_SECONDARY3)
-  uiBox(110, 90, LCD_W - 220, 300, 16, COLOR_THEME_PRIMARY2)
-  lcd.drawText(LCD_W/2, 122, "No ExpressLRS", CENTER + MIDSIZE + COLOR_THEME_PRIMARY1)
+  local left = UI_SMALL and 20 or 110
+  uiBox(left, uiY(90), LCD_W - 2 * left, uiS(300), 16, COLOR_THEME_PRIMARY2)
+  lcd.drawText(LCD_W/2, uiY(122), "No ExpressLRS", CENTER + MIDSIZE + COLOR_THEME_PRIMARY1)
   local msgs = {
     "Enable a CRSF Internal or External module",
     "in Model Settings.",
@@ -142,7 +144,7 @@ end
     "Internal RF to CRSF in Radio Settings, Hardware.",
   }
   for i, msg in ipairs(msgs) do
-    lcd.drawText(LCD_W/2, 176 + i * 30, msg, CENTER + COLOR_THEME_DISABLED)
+    lcd.drawText(LCD_W/2, uiY(176 + i * 30), msg, CENTER + (UI_SMALL and SMLSIZE or 0) + COLOR_THEME_DISABLED)
   end
 
 ''')

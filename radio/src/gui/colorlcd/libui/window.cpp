@@ -586,7 +586,7 @@ SetupButtonGroup::SetupButtonGroup(Window* parent, const rect_t& rect, const cha
   setHeight(height);
 
   if (title)
-    new Subtitle(this, title);
+    (new Subtitle(this, title))->padLeft(PAD_LARGE);
 
   int n = 0;
   int remaining = pages.size();
@@ -634,9 +634,25 @@ SetupLine::SetupLine(Window* parent, coord_t y, coord_t col2, PaddingSize paddin
     etx_solid_bg(lvobj, COLOR_THEME_PRIMARY2_INDEX);
     etx_obj_add_style(lvobj, styles->rounded, LV_PART_MAIN);
     createEdit(this, col2, editY);
-    // A single value goes to the right end of the line
-    if (children.size() == (title ? 2 : 1))
+    // The values go to the right end of the line
+    size_t first = title ? 1 : 0;
+    if (children.size() == first + 1) {
       lv_obj_align(children.back()->getLvObj(), LV_ALIGN_TOP_RIGHT, -PAD_LARGE, editY);
+    } else if (children.size() > first + 1) {
+      lv_obj_update_layout(lvobj);
+      coord_t right = 0;
+      for (uint32_t i = first; i < lv_obj_get_child_cnt(lvobj); i += 1) {
+        auto obj = lv_obj_get_child(lvobj, i);
+        right = max<coord_t>(right, lv_obj_get_style_x(obj, LV_PART_MAIN) + lv_obj_get_width(obj));
+      }
+      coord_t move = width() - PAD_LARGE - right;
+      if (move > 0) {
+        for (uint32_t i = first; i < lv_obj_get_child_cnt(lvobj); i += 1) {
+          auto obj = lv_obj_get_child(lvobj, i);
+          lv_obj_set_x(obj, lv_obj_get_style_x(obj, LV_PART_MAIN) + move);
+        }
+      }
+    }
   } else {
     setHeight(h);
     new StaticText(this, {0, titleY, 0, titleH}, title, COLOR_THEME_PRIMARY1_INDEX, FONT(BOLD));

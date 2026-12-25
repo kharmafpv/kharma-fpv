@@ -169,7 +169,7 @@ class DateTimeWindow : public Window
     m_last_tm = m_tm;
 
     // Date
-    new StaticText(this, rect_t{PAD_TINY, PAD_TINY + PAD_MEDIUM, SubPage::EDT_X - PAD_TINY - PAD_SMALL, EdgeTxStyles::STD_FONT_HEIGHT}, STR_DATE);
+    new StaticText(this, rect_t{PAD_LARGE, PAD_TINY + PAD_MEDIUM, SubPage::EDT_X - PAD_LARGE - PAD_SMALL, EdgeTxStyles::STD_FONT_HEIGHT}, STR_DATE);
     year = new DateNumberEdit(
         this, rect_t{SubPage::EDT_X, PAD_TINY, DT_EDT_W, 0}, 2023, 2037,
         [=]() -> int32_t { return TM_YEAR_BASE + m_tm.tm_year; },
@@ -201,7 +201,7 @@ class DateTimeWindow : public Window
         [](int32_t value) { return formatNumberAsString(value, LEADING0, 2); });
 
     // Time
-    new StaticText(this, rect_t{PAD_TINY, DT_Y2 + PAD_MEDIUM, SubPage::EDT_X - PAD_TINY - PAD_SMALL, EdgeTxStyles::STD_FONT_HEIGHT}, STR_TIME);
+    new StaticText(this, rect_t{PAD_LARGE, DT_Y2 + PAD_MEDIUM, SubPage::EDT_X - PAD_LARGE - PAD_SMALL, EdgeTxStyles::STD_FONT_HEIGHT}, STR_TIME);
     hour = new DateNumberEdit(
         this, rect_t{SubPage::EDT_X, DT_Y2, DT_EDT_W, 0}, 0, 23,
         [=]() -> int32_t { return m_tm.tm_hour; },
@@ -346,7 +346,7 @@ static SetupLineDef varioPageSetupLines[] = {
     STR_DEF(STR_PITCH_AT_ZERO),
     [](Window* parent, coord_t x, coord_t y) {
       auto edit = new NumberEdit(
-          parent, {x, y, EdgeTxStyles::EDIT_FLD_WIDTH_NARROW, 0}, VARIO_FREQUENCY_ZERO - 400, VARIO_FREQUENCY_ZERO + 400,
+          parent, {x, y, EdgeTxStyles::EDIT_FLD_WIDTH, 0}, VARIO_FREQUENCY_ZERO - 400, VARIO_FREQUENCY_ZERO + 400,
           GET_DEFAULT(VARIO_FREQUENCY_ZERO + (g_eeGeneral.varioPitch * 10)),
           SET_VALUE(g_eeGeneral.varioPitch,
                     (newValue - VARIO_FREQUENCY_ZERO) / 10));
@@ -358,7 +358,7 @@ static SetupLineDef varioPageSetupLines[] = {
     STR_DEF(STR_PITCH_AT_MAX),
     [](Window* parent, coord_t x, coord_t y) {
       auto edit = new NumberEdit(
-          parent, {x, y, EdgeTxStyles::EDIT_FLD_WIDTH_NARROW, 0}, 900, 2500,
+          parent, {x, y, EdgeTxStyles::EDIT_FLD_WIDTH, 0}, 900, 2500,
           GET_DEFAULT(VARIO_FREQUENCY_ZERO + (g_eeGeneral.varioPitch * 10) +
                       VARIO_FREQUENCY_RANGE + (g_eeGeneral.varioRange * 10)),
           SET_VALUE(
@@ -373,7 +373,7 @@ static SetupLineDef varioPageSetupLines[] = {
     STR_DEF(STR_REPEAT_AT_ZERO),
     [](Window* parent, coord_t x, coord_t y) {
       auto edit = new NumberEdit(
-          parent, {x, y, EdgeTxStyles::EDIT_FLD_WIDTH_NARROW, 0}, 200, 1000,
+          parent, {x, y, EdgeTxStyles::EDIT_FLD_WIDTH, 0}, 200, 1000,
           GET_DEFAULT(VARIO_REPEAT_ZERO + (g_eeGeneral.varioRepeat * 10)),
           SET_VALUE(g_eeGeneral.varioRepeat,
                     (newValue - VARIO_REPEAT_ZERO) / 10));

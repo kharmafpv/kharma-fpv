@@ -54,7 +54,7 @@ FullScreenDialog::FullScreenDialog(
   build();
 }
 
-#if LCD_W == 800 && LCD_H == 480
+#if defined(WARNING_SCREEN)
 void FullScreenDialog::drawAlert(lv_event_t* e)
 {
   auto dlg = (FullScreenDialog*)lv_event_get_user_data(e);
@@ -74,7 +74,7 @@ void FullScreenDialog::buildAlert()
   style = loadWarningStyle();
   lv_obj_add_event_cb(lvobj, drawAlert, LV_EVENT_DRAW_MAIN_END, this);
 
-  const WarningLayout& layout = warningLayout(style);
+  const WarningLayout layout = warningLayout(style);
   auto& m = layout.message;
   coord_t w = lv_area_get_width(&m), h = lv_area_get_height(&m);
 
@@ -108,7 +108,7 @@ void FullScreenDialog::buildAlert()
 
 void FullScreenDialog::build()
 {
-#if LCD_W == 800 && LCD_H == 480
+#if defined(WARNING_SCREEN)
   if (type == WARNING_TYPE_ALERT && !title.empty()) {
     buildAlert();
     return;
@@ -206,7 +206,7 @@ void FullScreenDialog::onCancel() { deleteLater(); }
 void FullScreenDialog::checkEvents()
 {
   Window::checkEvents();
-#if LCD_W == 800 && LCD_H == 480
+#if defined(WARNING_SCREEN)
   if (chips && drawnChips != messageLabel->getText()) {
     drawnChips = messageLabel->getText();
     lv_obj_invalidate(lvobj);

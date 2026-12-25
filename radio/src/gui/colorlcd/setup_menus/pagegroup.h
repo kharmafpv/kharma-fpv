@@ -145,7 +145,12 @@ class PageGroupHeaderBase : public Window
 
 #if VERSION_MAJOR == 2
   static LAYOUT_VAL_SCALED(ICON_EXTRA_H, 10)
+#if LCD_W == 480
+  // 11 tabs of the model menu fit on the screen
+  static constexpr coord_t MENU_HEADER_BUTTON_WIDTH = 38;
+#else
   static LAYOUT_VAL_SCALED(MENU_HEADER_BUTTON_WIDTH, 43)
+#endif
   static LAYOUT_VAL_SCALED(MENU_TABS_LEFT, 61)
 #endif
 

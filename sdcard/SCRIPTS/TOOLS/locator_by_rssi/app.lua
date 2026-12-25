@@ -215,6 +215,8 @@ local function build_ui()
     local function X(n) return math.floor(n * LCD_W / 800) end
     local function Y(n) return math.floor(n * LCD_H / 480) end
 
+    local TOGGLE_X = is800 and 300 or X(372) - 52 -- a toggle is 52 wide on small screens
+
     local function hasSignal() return getRSSI() ~= 0 end
     local function noSignal() return getRSSI() == 0 end
     local function card(x, y, w, h)
@@ -227,6 +229,9 @@ local function build_ui()
         return {type="label", x=X(200), y=Y(y), w=X(164), align=RIGHT, text=fn, color=TEXT, font=FS.FONT_8 + BOLD}
     end
 
+    -- 480x272: more room between the switches
+    local S = LCD_H < 300 and 1 or 0
+
     lvgl.clear()
     lvgl.build({
         {type="rectangle", x=0, y=0, w=LCD_W, h=LCD_H, color=BG, filled=true},
@@ -237,7 +242,7 @@ local function build_ui()
         {type="box", x=0, y=0, w=LCD_W, h=LCD_H, visible=hasSignal,
             children={
                 -- settings
-                card(16, 64, 372, 196),
+                card(16, 64, 372, 196 + 16*S),
                 row(88, "Signal"),
                 {type="choice", x=X(168), y=Y(80), w=X(204), title="Signal",
                     values={"Auto detect", "FrSky RSSI", "ELRS antenna 1", "ELRS antenna 2"},
@@ -247,22 +252,22 @@ local function build_ui()
                         is_elrs = (signalType == 3 or signalType == 4) and true or false
                     end,
                 },
-                row(148, "Beep"),
-                {type="toggle", x=X(300), y=Y(140),
+                row(148 + 7*S, "Beep"),
+                {type="toggle", x=TOGGLE_X, y=Y(140 + 7*S),
                     get=(function() return is_beep end),
                     set=(function(val) is_beep = (val==1) end)
                 },
-                row(208, "Haptic"),
-                {type="toggle", x=X(300), y=Y(200),
+                row(208 + 14*S, "Haptic"),
+                {type="toggle", x=TOGGLE_X, y=Y(200 + 14*S),
                     get=(function() return useHaptic end),
                     set=(function(val) useHaptic = (val==1) end)
                 },
 
                 -- values
-                card(16, 276, 372, 188),
-                row(296, "Raw value"),
-                value(296, function() return string.format("%s dB", signalValue) end),
-                {type="box", x=0, y=Y(328), w=X(388), h=Y(48), visible=function() return is_elrs==true end,
+                card(16, 276 + 14*S, 372, 188 - 14*S),
+                row(296 + 8*S, "Raw value"),
+                value(296 + 8*S, function() return string.format("%s dB", signalValue) end),
+                {type="box", x=0, y=Y(328 + 4*S), w=X(388), h=Y(48), visible=function() return is_elrs==true end,
                     children={
                         row(8, "TX power"),
                         value(8, function()
@@ -273,7 +278,7 @@ local function build_ui()
                         end),
                     },
                 },
-                {type="box", x=0, y=Y(376), w=X(388), h=Y(80),
+                {type="box", x=0, y=Y(376 - 2*S), w=X(388), h=Y(80),
                     children={
                         {type="label", x=X(36), y=Y(8), text="Set TX power to 25 mW", color=ALERT, font=FS.FONT_8},
                         {type="label", x=X(36), y=Y(40), text="Turn dynamic power off", color=ALERT, font=FS.FONT_8},
@@ -294,7 +299,7 @@ local function build_ui()
                 {type="label", x=X(494), y=Y(214), w=X(200), align=CENTER, color=TEXT, font=FS.FONT_38,
                     text=function() return signalPercent end,
                 },
-                {type="label", x=X(494), y=Y(322), w=X(200), align=CENTER, color=DIM, font=FS.FONT_8, text="% signal"},
+                {type="label", x=X(494), y=Y(322) + (LCD_H < 300 and 6 or 0), w=X(200), align=CENTER, color=DIM, font=FS.FONT_8, text="% signal"},
             },
         },
 

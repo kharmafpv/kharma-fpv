@@ -1,4 +1,4 @@
-# RadioMaster TX16S MK3용 KHARMA FPV 펌웨어
+# RadioMaster 조종기용 KHARMA FPV 펌웨어
 
 [English](README.md) | **한국어**
 
@@ -12,9 +12,13 @@ Lua 위젯이 필요 없습니다. 음성 9가지가 들어 있고 이름으로 
 
 ![White 테마](docs/kharma/white.png)
 
-![모델 설정과 메뉴](docs/kharma/settings.png)
+![모델 설정과 모델 목록](docs/kharma/settings.png)
 
 ![켤 때, 끌 때, USB 연결, 부트로더, 채널 모니터, 통계](docs/kharma/system.png)
+
+위 그림은 TX16S MK3입니다. 아래는 GX15(위)와 TX16S MK2(아래)입니다.
+
+![GX15와 TX16S MK2의 기본 화면](docs/kharma/small-screens.png)
 
 *시뮬레이터 화면입니다.*
 
@@ -25,8 +29,15 @@ Lua 위젯이 필요 없습니다. 음성 9가지가 들어 있고 이름으로 
 ## 사용하기 전에
 
 > [!WARNING]
-> **RadioMaster TX16S MK3 전용입니다.** TX16S, TX16S MK2나 다른 조종기에는 설치하지 마세요.
-> 하드웨어가 달라 조종기가 켜지지 않을 수 있습니다.
+> **파일마다 쓰는 조종기가 정해져 있습니다.** 하드웨어가 달라, 다른 조종기의 파일을 넣으면 켜지지 않을 수 있습니다.
+
+| 조종기 | 화면 | 파일 | 상태 |
+|---|---|---|---|
+| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<버전>.uf2` | 조종기에서 사용 중 |
+| RadioMaster GX15 | 480x320 | `kharma-gx15-<버전>.uf2` | **시험하지 않은 버전.** 시뮬레이터로만 확인 |
+| RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<버전>.bin` | **시험하지 않은 버전.** 시뮬레이터로만 확인 |
+
+GX15용 파일을 GX15 Max에서 써 본 적은 없습니다. 표에 없는 조종기에는 쓰지 마세요.
 
 - **EdgeTX 2.12.5를 기반으로 합니다.** 더 새로운 EdgeTX의 수정과 기능은 들어 있지 않습니다.
 - **먼저 백업하세요.** 설치하거나 되돌리기 전에 `MODELS`와 `RADIO`를 포함한 SD카드 전체를 복사해 두세요.
@@ -40,7 +51,7 @@ Lua 위젯이 필요 없습니다. 음성 9가지가 들어 있고 이름으로 
 
 | 파일 | 내용 |
 |---|---|
-| `kharma-tx16smk3-<버전>.uf2` | 펌웨어 |
+| `kharma-<조종기>-<버전>.uf2` 또는 `.bin` | 펌웨어. 위 표 참고 |
 | `kharma-sdcard-<버전>.zip` | SD카드에 넣을 음성, 모델 이미지, Lua 앱 |
 
 이미 KHARMA FPV를 쓰고 있다면 [변경 이력](docs/kharma/CHANGELOG.ko.md)에서 어떤 부품이 바뀌었는지 확인하세요.
@@ -53,11 +64,23 @@ SD카드 리더기가 훨씬 빠릅니다.
 
 **3. 펌웨어를 설치합니다.**
 
+TX16S MK3와 GX15:
+
 1. 조종기 전원을 끕니다.
 2. 좌우 수평 트림을 모두 안쪽(서로 마주 보는 쪽)으로 민 채 전원을 켭니다. 부트로더 화면이 나옵니다.
-3. USB를 연결하면 `EDGETX_UF2` 드라이브가 나타납니다. 나타나지 않으면 공식 EdgeTX 2.12.5를 먼저 설치하세요.
-4. `.uf2` 파일을 `EDGETX_UF2`에 복사합니다. 복사가 끝나기 전에 SD카드 드라이브를 추출하지 마세요.
+3. USB를 연결하면 `KHARMA_UF2` 드라이브가 나타납니다. 조종기에 EdgeTX나 KHARMA FPV 0.2.0 이하가 들어 있으면
+   이름이 `EDGETX_UF2`입니다. 드라이브가 없으면 공식 EdgeTX 2.12.5를 먼저 설치하세요.
+4. `.uf2` 파일을 그 드라이브에 복사합니다. 복사가 끝나기 전에 SD카드 드라이브를 추출하지 마세요.
 5. 조종기에 `Writing complete`가 나오면 USB를 뽑습니다. 조종기가 다시 켜집니다.
+
+TX16S MK2(설치용 드라이브가 없습니다):
+
+1. `.bin` 파일을 SD카드의 `FIRMWARE` 폴더에 복사합니다.
+2. 조종기를 끄고, 좌우 수평 트림을 모두 안쪽으로 민 채 전원을 켭니다. 부트로더 화면이 나옵니다.
+3. *Write firmware*를 고르고 파일을 선택한 뒤 **ENTER**를 길게 누릅니다.
+4. 끝나면 **RTN**을 길게 눌러 다시 켭니다. 그 전에는 전원을 끄지 마세요.
+5. 부트로더는 이전 것이 그대로 남습니다. 새 부트로더도 넣으려면 조종기의 SD카드 화면에서 같은 `.bin` 파일을 **ENTER**로
+   길게 누르고 *Flash bootloader*를 고릅니다.
 
 **4. 비행하기 전에 프로펠러를 빼고 모든 기능을 확인하세요.**
 
@@ -66,10 +89,10 @@ SD카드 리더기가 훨씬 빠릅니다.
 | | |
 |---|---|
 | 원본 | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV 버전 | **0.2.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
+| KHARMA FPV 버전 | **0.3.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
 | 기반 버전 | **EdgeTX 2.12.5** (태그 [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), 커밋 `0ebe2e98b`) |
 | 브랜치 | 배포 `main`, 개발 `develop` |
-| 지원 조종기 | RadioMaster TX16S MK3 (800x480) |
+| 지원 조종기 | RadioMaster TX16S MK3. GX15와 TX16S MK2는 시험하지 않음 |
 
 ### 최신 버전이 아닌 이유
 
@@ -79,7 +102,8 @@ SD카드 리더기가 훨씬 빠릅니다.
 ### 현재 상태
 
 제작자의 TX16S MK3에서 쓰고 있으며 화면, 음성, ExpressLRS 설정 화면을 확인했습니다. 조종기 한 대에서 짧은 시간
-시험한 것이니, 비행하기 전에 직접 확인하세요. *No SD card*와 *Emergency mode* 화면은 컴퓨터에서만 확인했습니다.
+시험한 것이니, 비행하기 전에 직접 확인하세요. GX15와 TX16S MK2용 파일은 조종기에 설치해 본 적이 없습니다.
+*No SD card*와 *Emergency mode* 화면은 컴퓨터에서만 확인했습니다.
 
 ### 지원하는 버전
 
@@ -167,6 +191,7 @@ Lua 위젯이 나옵니다.
 | `english-bella-radio` | 영어 | Bella | 무전기 |
 | `korean-female` | 한국어 | 여성 | 없음 |
 
+켤 때 영어 음성은 "Welcome to KHARMA FPV"라고 말하고, 한국어 음성은 EdgeTX의 인사말 그대로입니다.
 나나와 미타마는 일본어 억양의 영어로 말합니다. 음성을 고르기 전에는 `english-nana`와 내용이 같은 `en` 폴더를 씁니다.
 
 제작: VOICEVOX:春歌ナナ, VOICEVOX:暁記ミタマ(비상업 용도만), Kokoro-82M(Bella), EdgeTX 음성팩(한국어). 이용 조건은
@@ -219,7 +244,7 @@ Lua 앱 두 개를 같은 디자인으로 맞췄습니다. Dark와 White 테마�
 EdgeTX와 같은 **GNU General Public License 버전 2**를 따릅니다. [LICENSE](LICENSE)를 참고하세요. 어떤 보증도 하지 않습니다.
 EdgeTX와 그 바탕이 된 프로젝트(OpenTX, th9x, er9x, gruvin9x)의 저작권 표시는 소스 파일에 그대로 있습니다. 이 펌웨어의
 빌드를 나눌 때는 같은 라이선스로 소스 코드도 제공해야 합니다. 이 포크에서 고친 파일에는 "Modified by KHARMA FPV"와
-날짜를 적었고, `radio/src/bitmaps/800x480`의 아이콘도 2026년 12월에 바꿨습니다.
+날짜를 적었고, `radio/src/bitmaps/800x480`과 `radio/src/bitmaps/480x272`의 아이콘도 2026년 12월에 바꿨습니다.
 
 아래 항목에는 별도의 조건이 있습니다. 출처와 전문은 [docs/kharma/licenses](docs/kharma/licenses/README.md)(영문)에 있습니다.
 

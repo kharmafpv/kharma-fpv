@@ -31,9 +31,9 @@ ARROWS="0x21E8=>0x80,0x21E6=>0x81,0x21E7=>0x82,0x21E9=>0x83"
 LATIN_FONT="Roboto/Roboto-Regular.ttf"
 LATIN_FONT_BOLD="Roboto/Roboto-Bold.ttf"
 
-# 800x480: Inter with tabular figures as default digits
-LATIN_FONT_LRG="Inter/Inter-Regular.ttf"
-LATIN_FONT_LRG_BOLD="Inter/Inter-Bold.ttf"
+# 480 and 800 wide: Inter with tabular figures as default digits
+LATIN_FONT_INTER="Inter/Inter-Regular.ttf"
+LATIN_FONT_INTER_BOLD="Inter/Inter-Bold.ttf"
 
 ASCII="0x20-0x7F"
 DEGREE="0xB0"
@@ -46,8 +46,8 @@ COMPARE="0x2265"
 # LV_SYMBOL_CHARGE, LV_SYMBOL_NEW_LINE, LV_SYMBOL_SD_CARD, LV_SYMBOL_CLOSE
 # LV_SYMBOL_FILE, LV_SYMBOL_OK, LV_SYMBOL_WIFI, LV_SYMBOL_USB
 BL_SYMBOLS="61671,63650,63426,61453,61787,61452,61931,62087"
-BL_LRG_CHARS="32,37,40,41,43,45,46,48-57,65-91,93,95,97-122"
-BL_LRG_BOLD_CHARS="32,37,48-57,66,67,68,70,77,82,83,85,87,97,99-103,105,108-112,114,115,116,119,121"
+BL_CHARS="32,37,40,41,43,45,46,48-57,65-91,93,95,97-122"
+BL_BOLD_CHARS="32,37,48-57,66,67,68,70,77,82,83,85,87,97,99-103,105,108-112,114,115,116,119,121"
 
 check_dependencies() {
     # Check if lv_font_conv is available
@@ -105,6 +105,35 @@ function make_bootloader_font() {
                --font "../${ttf}" -r "${ASCII}" \
                --font "${SYMBOLS_FONT_REL}" -r "${BL_SYMBOLS}" \
                --format lvgl -o "${dir}/lv_font_${name}.c" --force-fast-kern-format --no-compress
+}
+
+function make_kharma_bootloader_fonts() {
+  local size=$1
+  local size_bold=$2
+  local dir=$3
+  local chars="${BL_CHARS}$4"
+  local chars_bold="${BL_BOLD_CHARS}$5"
+
+  lv_font_conv --no-prefilter --bpp 2 --size "${size}" --no-compress \
+               --font "../${LATIN_FONT_INTER}" -r "${chars}" \
+               --format lvgl -o "${dir}/lv_font_bl.c" --no-kerning
+  lv_font_conv --no-prefilter --bpp 2 --size "${size_bold}" --no-compress \
+               --font "../${LATIN_FONT_INTER_BOLD}" -r "${chars_bold}" \
+               --format lvgl -o "${dir}/lv_font_bl_bold.c" --no-kerning
+}
+
+function make_warning_fonts() {
+  local antonio="../Antonio/Antonio-Bold.ttf"
+  local opts="--no-prefilter --bpp 4 --format lvgl --force-fast-kern-format --no-compress"
+  local dir=$5
+
+  lv_font_conv ${opts} --size "$1" --font "${antonio}" --symbols ALERT -o "${dir}/lv_font_warning_S.c"
+  lv_font_conv ${opts} --size "$2" --font "../${LATIN_FONT_INTER_BOLD}" -r 0x20-0x7E \
+               --font "${EXTRA_FONT}" -r "${EXTRA_SYM}" --font "${ARROWS_FONT}" -r "${ARROWS}" \
+               -o "${dir}/lv_font_warning_M.c"
+  lv_font_conv ${opts} --size "$3" --font "${antonio}" -r 0x20,0x2D,0x30-0x39,0x41-0x5A \
+               -o "${dir}/lv_font_warning_L.c"
+  lv_font_conv ${opts} --size "$4" --font "${antonio}" --symbols WARNING -o "${dir}/lv_font_warning_XXL.c"
 }
 
 function make_font_no_sym_no_trans() {
@@ -249,12 +278,12 @@ function make_en_font_set() {
   echo "Creating EN font set for: ${name}"
 
   # Standard LCD fonts (480x272, 480x320, 320x480)
-  make_en_font_lz4 "${name}" "${LATIN_FONT}" 9 "XXS" "std"
-  make_en_font_lz4 "${name}" "${LATIN_FONT}" 13 "XS" "std"
-  make_en_font "${name}" "${LATIN_FONT}" 16 "STD" "std"
-  make_en_bold_font_lz4 "${name}_bold" "${LATIN_FONT_BOLD}" 16 "STD" "std"
-  make_en_font_w_extra_sym "${name}" "${LATIN_FONT}" 24 "L" "std"
-  make_en_font_no_sym "${name}_bold" "${LATIN_FONT_BOLD}" 32 "XL" "std"
+  make_en_font_lz4 "${name}" "${LATIN_FONT_INTER}" 9 "XXS" "std"
+  make_en_font_lz4 "${name}" "${LATIN_FONT_INTER}" 12 "XS" "std"
+  make_en_font "${name}" "${LATIN_FONT_INTER}" 15 "STD" "std"
+  make_en_bold_font_lz4 "${name}_bold" "${LATIN_FONT_INTER_BOLD}" 15 "STD" "std"
+  make_en_font_w_extra_sym "${name}" "${LATIN_FONT_INTER}" 22 "L" "std"
+  make_en_font_no_sym "${name}_bold" "${LATIN_FONT_INTER_BOLD}" 30 "XL" "std"
 
   # Small LCD fonts (320x240)
   make_en_font_lz4 "${name}" "${LATIN_FONT}" 8 "XXS" "sml"
@@ -265,12 +294,12 @@ function make_en_font_set() {
   make_en_font_no_sym "${name}_bold" "${LATIN_FONT_BOLD}" 25 "XL" "sml"
 
   # Large LCD fonts (800x480)
-  make_en_font_lz4 "${name}" "${LATIN_FONT_LRG}" 12 "XXS" "lrg"
-  make_en_font_lz4 "${name}" "${LATIN_FONT_LRG}" 17 "XS" "lrg"
-  make_en_font "${name}" "${LATIN_FONT_LRG}" 20 "STD" "lrg"
-  make_en_bold_font_lz4 "${name}_bold" "${LATIN_FONT_LRG_BOLD}" 20 "STD" "lrg"
-  make_en_font_w_extra_sym "${name}" "${LATIN_FONT_LRG}" 30 "L" "lrg"
-  make_en_font_no_sym "${name}_bold" "${LATIN_FONT_LRG_BOLD}" 41 "XL" "lrg"
+  make_en_font_lz4 "${name}" "${LATIN_FONT_INTER}" 12 "XXS" "lrg"
+  make_en_font_lz4 "${name}" "${LATIN_FONT_INTER}" 17 "XS" "lrg"
+  make_en_font "${name}" "${LATIN_FONT_INTER}" 20 "STD" "lrg"
+  make_en_bold_font_lz4 "${name}_bold" "${LATIN_FONT_INTER_BOLD}" 20 "STD" "lrg"
+  make_en_font_w_extra_sym "${name}" "${LATIN_FONT_INTER}" 30 "L" "lrg"
+  make_en_font_no_sym "${name}_bold" "${LATIN_FONT_INTER_BOLD}" 41 "XL" "lrg"
 }
 
 function make_font_set() {
@@ -325,29 +354,28 @@ main() {
 
     # Bootloader fonts
     # echo "Generating bootloader fonts..."
-    make_bootloader_font "bl" "Roboto/Roboto-Regular-BL.ttf" 16 "std" # 480x272, 480x320, 320x480
     make_bootloader_font "bl" "Roboto/Roboto-Regular-BL.ttf" 14 "sml" # 320x240
-    # 800x480: Inter with smooth edges. The bootloader has 64 KB for code and
-    # fonts, so these only have the characters it shows, without kerning.
-    # lv_font_bl_icons.c is not made here.
-    lv_font_conv --no-prefilter --bpp 2 --size 20 --no-compress \
-                 --font "../Inter/Inter-Regular.ttf" -r "${BL_LRG_CHARS}" \
-                 --format lvgl -o "lrg/lv_font_bl.c" --no-kerning
-    lv_font_conv --no-prefilter --bpp 2 --size 28 --no-compress \
-                 --font "../Inter/Inter-Bold.ttf" -r "${BL_LRG_BOLD_CHARS}" \
-                 --format lvgl -o "lrg/lv_font_bl_bold.c" --no-kerning
+    # 480 and 800 wide: Inter with smooth edges. The bootloader has 64 KB for
+    # code and fonts, so these only have the characters it shows, without
+    # kerning. lv_font_bl_icons.c is not made here.
+    make_kharma_bootloader_fonts 15 19 "std" ",44,47" ",78,79,98,103,112,117"
+    make_kharma_bootloader_fonts 20 28 "lrg"
+
+    # Alert screen fonts
+    make_warning_fonts 11 17 28 55 "std"
+    make_warning_fonts 18 28 46 92 "lrg"
 
     # LXL fonts (no translation chars) - twice size of L, bold
     # echo "Generating LXL fonts..."
-    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 48 "LXL" "std"
+    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_INTER_BOLD}" 45 "LXL" "std"
     make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 38 "LXL" "sml"
-    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_LRG_BOLD}" 62 "LXL" "lrg"
+    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_INTER_BOLD}" 62 "LXL" "lrg"
 
     # XXL fonts (no translation chars) - twice size of XL, bold
     # echo "Generating XXL fonts..."
-    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 64 "XXL" "std"
+    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_INTER_BOLD}" 60 "XXL" "std"
     make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_BOLD}" 50 "XXL" "sml"
-    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_LRG_BOLD}" 82 "XXL" "lrg"
+    make_font_no_sym_no_trans "en_bold" "${LATIN_FONT_INTER_BOLD}" 82 "XXL" "lrg"
 
     # Language fonts
     echo "Generating language font sets..."

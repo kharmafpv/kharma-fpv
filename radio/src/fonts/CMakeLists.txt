@@ -18,7 +18,7 @@ file(GLOB LVGL_FONTS
 set(LVGL_FONT_SOURCES ${LVGL_FONTS} PARENT_SCOPE)
 
 set(LVGL_FONT_SOURCES_MINIMAL fonts/lvgl/${FONT_DIR}/lv_font_bl.c)
-if (FONT_DIR STREQUAL lrg)
+if (NOT FONT_DIR STREQUAL sml)
   list(APPEND LVGL_FONT_SOURCES_MINIMAL
     fonts/lvgl/${FONT_DIR}/lv_font_bl_bold.c
     fonts/lvgl/${FONT_DIR}/lv_font_bl_icons.c)

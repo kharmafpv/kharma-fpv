@@ -20,6 +20,8 @@
  *
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 /*
  * Formatting octal codes available in TR_ strings:
  *  \037\x           -sets LCD x-coord (x value in octal)
@@ -50,7 +52,7 @@
 #define TR_QM_GLOB_FUNC                 "全局\n功能"
 #define TR_QM_TRAINER                   "教练"
 #define TR_QM_HARDWARE                  "硬件"
-#define TR_QM_ABOUT                     "关于\nEdgeTX"
+#define TR_QM_ABOUT                     "关于\nKHARMA"
 #define TR_QM_THEMES                    "主题"
 #define TR_QM_TOP_BAR                   "顶栏"
 #define TR_QM_SCREEN_1                  "屏幕 1"

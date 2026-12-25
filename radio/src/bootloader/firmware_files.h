@@ -19,11 +19,20 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 #pragma once
 
 #include <FatFs/ff.h>
 #include "sdcard.h"
 #include "boards/FirmwareVersionTag.h"
+#include "hal.h"
+
+// KHARMA FPV design, for wide screens. Radios with more bootloader functions
+// (erase flash, RF USB access) keep the EdgeTX one.
+#if LCD_W >= 480 && LCD_W > LCD_H && !defined(SPI_FLASH) && !defined(USB_SW_GPIO)
+  #define KHARMA_BOOTLOADER
+#endif
 
 #define getFirmwarePath()  (FIRMWARES_PATH)
 
@@ -32,7 +41,12 @@
 #elif LCD_W < LCD_H     // Portrait
   constexpr int MAX_NAMES_ON_SCREEN = (LCD_H - 143) / 25;
 #else                   // Landscape
-  constexpr int MAX_NAMES_ON_SCREEN = (LCD_H - 119) / 25;
+  #if defined(KHARMA_BOOTLOADER)
+    // Large rows
+    constexpr int MAX_NAMES_ON_SCREEN = LCD_W >= 800 ? 4 : (LCD_H - 96) / 44;
+  #else
+    constexpr int MAX_NAMES_ON_SCREEN = (LCD_H - 119) / 25;
+  #endif
 #endif
 
 #define MAX_FW_FILES         (MAX_NAMES_ON_SCREEN+1)

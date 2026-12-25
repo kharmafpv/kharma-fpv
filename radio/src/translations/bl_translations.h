@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
  #pragma once
 
 #include "translations/translation_def.h"
@@ -94,7 +96,7 @@
     // Bootloader UF2 specific - ASCII characters only
     #define TR_BL_DFU_MODE                "DFU rezim"
     #define TR_BL_PLUG_USB                "Pripojit USB kabel"
-    #define TR_BL_COPY_UF2                "Kopirovat firmware.uf2 na EDGETX_UF2 uloziste"
+    #define TR_BL_COPY_UF2                "Kopirovat firmware.uf2 na KHARMA_UF2 uloziste"
     #define TR_BL_NO_VERSION              "Zadna verze"
 
 #elif defined(TRANSLATIONS_DA)
@@ -143,7 +145,7 @@
     // Bootloader UF2 specific - ASCII characters only
     #define TR_BL_DFU_MODE                "DFU tilstand"
     #define TR_BL_PLUG_USB                "Forbind USB kabel"
-    #define TR_BL_COPY_UF2                "Kopier firmware.uf2 til EDGETX_UF2 drev"
+    #define TR_BL_COPY_UF2                "Kopier firmware.uf2 til KHARMA_UF2 drev"
     #define TR_BL_NO_VERSION              "Ingen version"
 
 #elif defined(TRANSLATIONS_DE)
@@ -193,7 +195,7 @@
     // Bootloader UF2 specific - ASCII characters only
     #define TR_BL_DFU_MODE                "DFU Modus"
     #define TR_BL_PLUG_USB                "USB-Kabel einstecken"
-    #define TR_BL_COPY_UF2                "Kopiere firmware.uf2 nach EDGETX_UF2"
+    #define TR_BL_COPY_UF2                "Kopiere firmware.uf2 nach KHARMA_UF2"
     #define TR_BL_NO_VERSION              "Keine Version"
 
 #elif defined(TRANSLATIONS_FR)
@@ -242,7 +244,7 @@
     // Bootloader UF2 specific - ASCII characters only
     #define TR_BL_DFU_MODE                "Mode DFU"
     #define TR_BL_PLUG_USB                "Inserer cable USB"
-    #define TR_BL_COPY_UF2                "Copier firmware.uf2 vers disque EDGETX_UF2"
+    #define TR_BL_COPY_UF2                "Copier firmware.uf2 vers disque KHARMA_UF2"
     #define TR_BL_NO_VERSION              "Pas de version"
 
 #elif defined(TRANSLATIONS_IT)
@@ -291,7 +293,7 @@
     // Bootloader UF2 specific - ASCII characters only
     #define TR_BL_DFU_MODE                "Modo DFU"
     #define TR_BL_PLUG_USB                "Inserisci connettore USB"
-    #define TR_BL_COPY_UF2                "Copia firmware.uf2 sul disco EDGETX_UF2"
+    #define TR_BL_COPY_UF2                "Copia firmware.uf2 sul disco KHARMA_UF2"
     #define TR_BL_NO_VERSION              "Nessuna versione"
 
 #elif defined(TRANSLATIONS_PL)
@@ -340,7 +342,7 @@
     // Bootloader UF2 specific - ASCII characters only
     #define TR_BL_DFU_MODE                "Tryb DFU"
     #define TR_BL_PLUG_USB                "Podlacz kabel USB"
-    #define TR_BL_COPY_UF2                "Skopiuj firmware.uf2 na dysk EDGETX_UF2"
+    #define TR_BL_COPY_UF2                "Skopiuj firmware.uf2 na dysk KHARMA_UF2"
     #define TR_BL_NO_VERSION              "Brak wersji"
 
 #elif defined(TRANSLATIONS_SE)
@@ -389,7 +391,7 @@
     // Bootloader UF2 specific - ASCII characters only
     #define TR_BL_DFU_MODE                "DFU-laege"
     #define TR_BL_PLUG_USB                "Plugga in USB-kabeln"
-    #define TR_BL_COPY_UF2                "Kopiera firmware.uf2 till enhet EDGETX_UF2"
+    #define TR_BL_COPY_UF2                "Kopiera firmware.uf2 till enhet KHARMA_UF2"
     #define TR_BL_NO_VERSION              "Ingen version"
 
 #else  // EN
@@ -438,7 +440,7 @@
     // Bootloader UF2 specific - ASCII characters only
     #define TR_BL_DFU_MODE                "DFU mode"
     #define TR_BL_PLUG_USB                "Plug USB cable"
-    #define TR_BL_COPY_UF2                "Copy firmware.uf2 to EDGETX_UF2 drive"
+    #define TR_BL_COPY_UF2                "Copy firmware.uf2 to KHARMA_UF2 drive"
     #define TR_BL_NO_VERSION              "No version"
 
 #endif

@@ -23,6 +23,8 @@
  *
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 /*
  * Formatting octal codes available in TR_ strings:
  *  \037\x           -sets LCD x-coord (x value in octal)
@@ -53,7 +55,7 @@
 #define TR_QM_GLOB_FUNC                 "פונקציות\nגלובליות"
 #define TR_QM_TRAINER                   "טריינר"
 #define TR_QM_HARDWARE                  "חומרה"
-#define TR_QM_ABOUT                     "אודות\nEdgeTX"
+#define TR_QM_ABOUT                     "אודות\nKHARMA"
 #define TR_QM_THEMES                    "ערכות נושא"
 #define TR_QM_TOP_BAR                   "בר עליון"
 #define TR_QM_SCREEN_1                  "מסך 1"
@@ -84,7 +86,7 @@
 #define TR_MAIN_MENU_RADIO_SETTINGS     "הגדרות שלט"
 #define TR_MAIN_MENU_SCREEN_SETTINGS    "הגדרות ממשק"
 #define TR_MAIN_MENU_STATISTICS         "סטטיסטיקות"
-#define TR_MAIN_MENU_ABOUT_EDGETX       "מידע על EdgeTX"
+#define TR_MAIN_MENU_ABOUT_EDGETX       "מידע על KHARMA FPV"
 #define TR_MAIN_VIEW_X                  "מסך "
 #define TR_MAIN_MENU_THEMES             "ערכות נושא"
 #define TR_MAIN_MENU_APPS               "יישומים"

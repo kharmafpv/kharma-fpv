@@ -584,7 +584,12 @@ local function refreshNext(skipPush)
 end
 
 -- KHARMA FPV look and touch for color radios. Nothing here talks to the module.
+-- Laid out for 800 wide screens, smaller on 480x320 and 480x272
+local UI_SMALL = LCD_W < 800
 local UI_TOP, UI_ROW, UI_PITCH, UI_PAD = 64, 41, 46, 14
+if UI_SMALL then UI_TOP, UI_ROW, UI_PITCH, UI_PAD = 42, 32, 36, 8 end
+local function uiS(n) return UI_SMALL and math.floor(n * 0.6 + 0.5) or n end
+local function uiY(y) return math.floor(LCD_H / 2) + uiS(y - 240) end -- around the middle of the screen
 local uiCorner = {} -- anti-aliased corner per radius: full inset and edge pixels of each line
 
 local function uiGetCorner(r)
@@ -647,7 +652,7 @@ local function uiPill(right, y, h, text, bg, fg, flags) -- right aligned, return
   return right - w
 end
 
-local UI_STEP = 56 -- width of the < and > buttons
+local UI_STEP = uiS(56) -- width of the < and > buttons
 local uiEdit = { prev = 0, next = 0, save = 0 } -- left edges of the buttons in the edited row
 
 local function uiRow(field, row, selected, value)
@@ -684,12 +689,12 @@ local function uiRow(field, row, selected, value)
       uiEdit.save = uiPill(right + 10, y + 3, h, "Save", COLOR_THEME_FOCUS, COLOR_THEME_SECONDARY3, 0)
       uiEdit.next = uiEdit.save - 10 - UI_STEP
       uiBox(uiEdit.next, y + 3, UI_STEP, h, 10, COLOR_THEME_SECONDARY2)
-      uiArrow(uiEdit.next + 25, mid, 1, COLOR_THEME_PRIMARY1)
+      uiArrow(uiEdit.next + math.floor(UI_STEP / 2) - 3, mid, 1, COLOR_THEME_PRIMARY1)
       local w = lcd.sizeText(value)
       lcd.drawText(uiEdit.next - 14, ty, value, RIGHT + BOLD + fg)
       uiEdit.prev = uiEdit.next - 32 - w - UI_STEP
       uiBox(uiEdit.prev, y + 3, UI_STEP, h, 10, COLOR_THEME_SECONDARY2)
-      uiArrow(uiEdit.prev + 30, mid, -1, COLOR_THEME_PRIMARY1)
+      uiArrow(uiEdit.prev + math.floor(UI_STEP / 2) + 2, mid, -1, COLOR_THEME_PRIMARY1)
     else
       lcd.drawText(right, ty, value or "", RIGHT + (field.grey and sub or fg))
     end
@@ -709,21 +714,22 @@ local function uiPopup(title, message, event)
   local text = string.gsub(title, " %[.%]$", "")
   local running = text ~= title
   local function button(x, label, bg, fg)
-    uiBox(x, 278, 160, 52, 26, bg)
-    lcd.drawText(x + 80, 304 - math.floor(textSize / 2), label, CENTER + BOLD + fg)
+    local h = UI_SMALL and 38 or 52
+    uiBox(x, uiY(304) - h / 2, uiS(160), h, h / 2, bg)
+    lcd.drawText(x + uiS(80), uiY(304) - math.floor(textSize / 2), label, CENTER + BOLD + fg)
   end
   lcd.clear(COLOR_THEME_SECONDARY3)
-  uiBox(150, 120, LCD_W - 300, 240, 16, COLOR_THEME_PRIMARY2)
-  lcd.drawText(LCD_W/2, 148, text, CENTER + BOLD + COLOR_THEME_PRIMARY1)
+  uiBox(uiS(150), uiY(120), LCD_W - 2 * uiS(150), uiS(240), 16, COLOR_THEME_PRIMARY2)
+  lcd.drawText(LCD_W/2, uiY(148), text, CENTER + BOLD + COLOR_THEME_PRIMARY1)
   if running then
     for i = 1, 4 do
-      uiBox(LCD_W/2 - 51 + i * 18, 214, 12, 12, 6, i == commandRunningIndicator and COLOR_THEME_FOCUS or COLOR_THEME_SECONDARY2)
+      uiBox(LCD_W/2 - 51 + i * 18, uiY(214), 12, 12, 6, i == commandRunningIndicator and COLOR_THEME_FOCUS or COLOR_THEME_SECONDARY2)
     end
-    button(LCD_W/2 - 80, "Cancel", COLOR_THEME_SECONDARY2, COLOR_THEME_PRIMARY1)
+    button(LCD_W/2 - uiS(80), "Cancel", COLOR_THEME_SECONDARY2, COLOR_THEME_PRIMARY1)
   else
-    lcd.drawText(LCD_W/2, 204, message, CENTER + COLOR_THEME_DISABLED)
-    button(LCD_W/2 - 170, "Cancel", COLOR_THEME_SECONDARY2, COLOR_THEME_PRIMARY1)
-    button(LCD_W/2 + 10, "OK", COLOR_THEME_FOCUS, COLOR_THEME_SECONDARY3)
+    lcd.drawText(LCD_W/2, uiY(204), message, CENTER + COLOR_THEME_DISABLED)
+    button(LCD_W/2 - uiS(170), "Cancel", COLOR_THEME_SECONDARY2, COLOR_THEME_PRIMARY1)
+    button(LCD_W/2 + uiS(10), "OK", COLOR_THEME_FOCUS, COLOR_THEME_SECONDARY3)
   end
   return (event == EVT_VIRTUAL_ENTER and "OK") or (event == EVT_VIRTUAL_EXIT and "CANCEL") or nil
 end
@@ -732,9 +738,9 @@ local lcd_title -- holds function that is color/bw version
 local function lcd_title_color()
   lcd.clear(COLOR_THEME_SECONDARY3)
   local ty = math.floor((UI_TOP - 8 - textSize) / 2)
-  local tx = UI_PAD + 56
-  uiBox(UI_PAD, 8, 44, 40, 12, COLOR_THEME_PRIMARY2) -- back, or exit in the first list
-  uiArrow(UI_PAD + 24, 28, -1, COLOR_THEME_PRIMARY1)
+  local tx = UI_PAD + uiS(56)
+  uiBox(UI_PAD, uiS(8), uiS(44), uiS(40), uiS(12), COLOR_THEME_PRIMARY2) -- back, or exit in the first list
+  uiArrow(UI_PAD + uiS(24), uiS(28), -1, COLOR_THEME_PRIMARY1)
   if titleShowWarn then
     lcd.drawText(tx, ty, elrsFlagsInfo, BOLD + COLOR_THEME_WARNING)
   else
@@ -778,11 +784,12 @@ local function lcd_title_bw()
 end
 
 local function lcd_warn()
-  uiBox(150, 130, LCD_W - 300, 220, 16, COLOR_THEME_PRIMARY2)
-  lcd.drawText(LCD_W/2, 154, "Error", CENTER + BOLD + COLOR_THEME_WARNING)
-  lcd.drawText(LCD_W/2, 204, elrsFlagsInfo, CENTER + COLOR_THEME_PRIMARY1)
-  uiBox(LCD_W/2 - 80, 278, 160, 48, 24, COLOR_THEME_FOCUS)
-  lcd.drawText(LCD_W/2, 302 - math.floor(textSize / 2), "OK", CENTER + BOLD + COLOR_THEME_SECONDARY3)
+  local h = UI_SMALL and 38 or 48
+  uiBox(uiS(150), uiY(130), LCD_W - 2 * uiS(150), uiS(220), 16, COLOR_THEME_PRIMARY2)
+  lcd.drawText(LCD_W/2, uiY(154), "Error", CENTER + BOLD + COLOR_THEME_WARNING)
+  lcd.drawText(LCD_W/2, uiY(204), elrsFlagsInfo, CENTER + COLOR_THEME_PRIMARY1)
+  uiBox(LCD_W/2 - uiS(80), uiY(302) - h / 2, uiS(160), h, h / 2, COLOR_THEME_FOCUS)
+  lcd.drawText(LCD_W/2, uiY(302) - math.floor(textSize / 2), "OK", CENTER + BOLD + COLOR_THEME_SECONDARY3)
 end
 
 local function reloadRelatedFields(field)
@@ -981,12 +988,12 @@ local function touch2evt(event, touchState)
   local x, y = down.x, down.y
 
   if popup then -- only the buttons
-    if y < 262 or y > 346 or x < 150 or x > LCD_W - 150 then return end
+    if y < uiY(262) or y > uiY(346) or x < uiS(150) or x > LCD_W - uiS(150) then return end
     if not fieldPopup then return EVT_VIRTUAL_ENTER end
     return fieldPopup.status == 3 and x > LCD_W/2 and EVT_VIRTUAL_ENTER or EVT_VIRTUAL_EXIT
   end
   if y < UI_TOP then
-    if x > 90 then return end
+    if x > uiS(90) then return end
     if edit then return EVT_VIRTUAL_EXIT end
     fieldBackExec(fields[#fields] or {})
     return
@@ -1092,8 +1099,9 @@ local function checkCrsfModule()
 
   -- No CRSF module found, save an error message for run()
   lcd.clear(COLOR_THEME_SECONDARY3)
-  uiBox(110, 90, LCD_W - 220, 300, 16, COLOR_THEME_PRIMARY2)
-  lcd.drawText(LCD_W/2, 122, "No ExpressLRS", CENTER + MIDSIZE + COLOR_THEME_PRIMARY1)
+  local left = UI_SMALL and 20 or 110
+  uiBox(left, uiY(90), LCD_W - 2 * left, uiS(300), 16, COLOR_THEME_PRIMARY2)
+  lcd.drawText(LCD_W/2, uiY(122), "No ExpressLRS", CENTER + MIDSIZE + COLOR_THEME_PRIMARY1)
   local msgs = {
     "Enable a CRSF Internal or External module",
     "in Model Settings.",
@@ -1102,7 +1110,7 @@ local function checkCrsfModule()
     "Internal RF to CRSF in Radio Settings, Hardware.",
   }
   for i, msg in ipairs(msgs) do
-    lcd.drawText(LCD_W/2, 176 + i * 30, msg, CENTER + COLOR_THEME_DISABLED)
+    lcd.drawText(LCD_W/2, uiY(176 + i * 30), msg, CENTER + (UI_SMALL and SMLSIZE or 0) + COLOR_THEME_DISABLED)
   end
 
   return 0

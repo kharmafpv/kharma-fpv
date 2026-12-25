@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: voice selection and interface
+
 // DK translations author: Henrik Thuren <thuren.henrik@gmail.com>
 
 /*
@@ -51,7 +53,7 @@
 #define TR_QM_GLOB_FUNC                "Global\nfunktioner"
 #define TR_QM_TRAINER                  "Træner"
 #define TR_QM_HARDWARE                 "Hardware"
-#define TR_QM_ABOUT                    "Om\nEdgeTX"
+#define TR_QM_ABOUT                    "Om\nKHARMA"
 #define TR_QM_THEMES                   "Temaer"
 #define TR_QM_TOP_BAR                  "Top bjælke"
 #define TR_QM_SCREEN_1                 "Skærm 1"
@@ -82,7 +84,7 @@
 #define TR_MAIN_MENU_RADIO_SETTINGS    "Radio Indstilling"
 #define TR_MAIN_MENU_SCREEN_SETTINGS   "UI Setup"
 #define TR_MAIN_MENU_STATISTICS        "Statistik"
-#define TR_MAIN_MENU_ABOUT_EDGETX      "Om EdgeTX"
+#define TR_MAIN_MENU_ABOUT_EDGETX      "Om KHARMA FPV"
 #define TR_MAIN_VIEW_X                 "Screen "
 #define TR_MAIN_MENU_THEMES            "TEMAER"
 #define TR_MAIN_MENU_APPS              "Apps"

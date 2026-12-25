@@ -176,7 +176,7 @@ void postModelLoad(bool alarms)
     for (int i = 0; i < MAX_TOPBAR_ZONES; i += 1)
       g_model.topbarWidgetWidth[i] = 1;
 
-#if LCD_W >= 800
+#if LCD_W >= 480
     // Radio voltage and status in one row, next to the date and time
     auto topbar = g_model.getTopbarData();
     constexpr int V = MAX_TOPBAR_ZONES - 4;

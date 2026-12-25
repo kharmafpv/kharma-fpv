@@ -45,10 +45,10 @@ static const lv_coord_t dbg_3col_dsc[] = {LV_GRID_FR(1), LV_GRID_FR(1),
 static const lv_coord_t row_dsc[] = {LV_GRID_CONTENT, LV_GRID_TEMPLATE_LAST};
 
 static LAYOUT_ORIENTATION(DBG_COL_CNT, 4, 3)
-static LAYOUT_ORIENTATION(DBG_B_WIDTH, (LCD_W - 20) / 4, (LCD_W - 20) / 2)
+static LAYOUT_ORIENTATION(DBG_B_WIDTH, (LCD_W - 20) * 3 / 11, (LCD_W - 20) / 2)
 static LAYOUT_VAL_SCALED(DBG_B_HEIGHT, 20)
 static constexpr coord_t CV_MAX = 32;  // Highest value in the throttle trace
-static LAYOUT_VAL_SCALED(RST_BTN_H, 24)
+static constexpr coord_t RST_BTN_H = EdgeTxStyles::UI_ELEMENT_HEIGHT;
 
 template <class T>
 class DebugInfoNumber : public Window
@@ -112,7 +112,10 @@ class ThrottleCurveWindow : public Window
   lv_obj_t* line = nullptr;
 };
 
-static LAYOUT_VAL_SCALED(STAT_CARD_H, 48)
+// Everything fits on the screen at 480x272 too
+static constexpr bool LOW_SCREEN = LANDSCAPE && LCD_H < 300;
+static constexpr coord_t STAT_CARD_H = LOW_SCREEN ? 44 : LAYOUT_SCALE(48);
+static constexpr coord_t STAT_PAD = LOW_SCREEN ? PAD_TINY : PAD_SMALL;
 
 static Window* statCard(Window* parent, const rect_t& rect, const char* title,
                         std::function<std::string()> value = nullptr)
@@ -123,10 +126,10 @@ static Window* statCard(Window* parent, const rect_t& rect, const char* title,
   lv_obj_set_style_radius(card->getLvObj(), PAD_LARGE, LV_PART_MAIN);
 
   coord_t w = rect.w - PAD_LARGE * 2;
-  new StaticText(card, {PAD_LARGE, PAD_SMALL, w, LV_SIZE_CONTENT}, title,
+  new StaticText(card, {PAD_LARGE, STAT_PAD, w, LV_SIZE_CONTENT}, title,
                  COLOR_THEME_DISABLED_INDEX, FONT(XS));
   if (value)
-    new DynamicText(card, {PAD_LARGE, (coord_t)(rect.h - EdgeTxStyles::STD_FONT_HEIGHT - PAD_SMALL),
+    new DynamicText(card, {PAD_LARGE, (coord_t)(rect.h - EdgeTxStyles::STD_FONT_HEIGHT - STAT_PAD),
                            w, EdgeTxStyles::STD_FONT_HEIGHT},
                     value, COLOR_THEME_PRIMARY1_INDEX, FONT(BOLD));
   return card;
@@ -173,7 +176,7 @@ void StatisticsViewPage::build(Window* window)
   // Throttle curve
   constexpr coord_t BTN_H = EdgeTxStyles::UI_ELEMENT_HEIGHT;
   constexpr coord_t TITLE_H = EdgeTxStyles::STD_FONT_HEIGHT;
-  coord_t h = max<coord_t>(window->height() - y - GAP * 2 - BTN_H, LAYOUT_SCALE(80));
+  coord_t h = max<coord_t>(window->height() - y - GAP * 2 - BTN_H, LOW_SCREEN ? 56 : LAYOUT_SCALE(80));
   auto card = statCard(window, {PAD_MEDIUM, y, FULL_W, h}, STR_THROTTLE_LABEL);
   new ThrottleCurveWindow(card, {PAD_LARGE, TITLE_H + PAD_SMALL, FULL_W - PAD_LARGE * 2,
                                  (coord_t)(h - TITLE_H - PAD_SMALL - PAD_LARGE)});

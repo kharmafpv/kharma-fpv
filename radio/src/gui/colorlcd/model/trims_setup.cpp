@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "trims_setup.h"
 
 #include "edgetx.h"
@@ -30,7 +32,7 @@ static SetupLineDef setupLines[] = {
     // Reset trims
     nullptr,
     [](Window* parent, coord_t x, coord_t y) {
-      new TextButton(parent, {PAD_TINY, y, LCD_W - PAD_MEDIUM * 2, 0}, STR_RESET_BTN, []() -> uint8_t {
+      new TextButton(parent, {0, y, parent->width() - PAD_LARGE * 2, 0}, STR_RESET_BTN, []() -> uint8_t {
         for (auto &fm : g_model.flightModeData) memclear(&fm.trim, sizeof(fm.trim));
         SET_DIRTY();
         AUDIO_WARNING1();

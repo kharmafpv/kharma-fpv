@@ -129,7 +129,7 @@ void LayoutFactory::loadDefaultLayout()
 {
   if (customScreens[0] != nullptr) return;
 
-#if LCD_W >= 800
+#if LANDSCAPE && LCD_W >= 480
   // 1: Glance with picture, 2: timer, channels and model,
   // 3: Glance without picture, 4: all channels
   static const struct {

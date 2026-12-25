@@ -13,11 +13,13 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 // Added by KHARMA FPV, 2026-12-25: selectable alert screen design
 
 #include "warning_screen.h"
 
-#if LCD_W == 800 && LCD_H == 480
+#if defined(WARNING_SCREEN)
 
 #include <ctype.h>
 
@@ -47,6 +49,22 @@ static const lv_color_t PAPER = LV_COLOR_MAKE(239, 239, 239);
 
 lv_color_t warningRed() { return RED_; }
 
+// Everything below is laid out on 800 x 480 and scaled to fit the screen. The
+// background covers what is left on the sides or at the top and bottom.
+static constexpr bool FIT_HEIGHT = LCD_H * 800 < LCD_W * 480;
+static constexpr int SCALE_NUM = FIT_HEIGHT ? LCD_H : LCD_W;
+static constexpr int SCALE_DEN = FIT_HEIGHT ? 480 : 800;
+static constexpr int OFS_X = (LCD_W - 800 * SCALE_NUM / SCALE_DEN) / 2;
+static constexpr int OFS_Y = (LCD_H - 480 * SCALE_NUM / SCALE_DEN) / 2;
+
+static constexpr int VIEW_X1 = -(OFS_X * SCALE_DEN + SCALE_NUM - 1) / SCALE_NUM, VIEW_X2 = 800 - VIEW_X1 + (OFS_X > 0);
+static constexpr int VIEW_Y1 = -(OFS_Y * SCALE_DEN + SCALE_NUM - 1) / SCALE_NUM, VIEW_Y2 = 480 - VIEW_Y1 + (OFS_Y > 0);
+
+static constexpr lv_coord_t scale(int v) { return (v * SCALE_NUM + (v < 0 ? -SCALE_DEN : SCALE_DEN) / 2) / SCALE_DEN; }
+static constexpr lv_coord_t sx(int x) { return scale(x) + OFS_X; }
+static constexpr lv_coord_t sy(int y) { return scale(y) + OFS_Y; }
+static constexpr lv_coord_t thick(int v) { return scale(v) < 1 ? 1 : scale(v); }
+
 WarningStyle loadWarningStyle()
 {
   FIL file;
@@ -69,13 +87,20 @@ void saveWarningStyle(WarningStyle style)
   }
 }
 
-const WarningLayout& warningLayout(WarningStyle style)
+static constexpr WarningLayout LAYOUTS[] = {
+    {{144, 252, 655, 346}, {240, 352, 559, 395}, true},
+    {{402, 248, 759, 350}, {402, 360, 759, 411}, false},
+};
+
+static lv_area_t toScreen(const lv_area_t& a)
 {
-  static const WarningLayout layouts[] = {
-      {{144, 252, 655, 346}, {240, 352, 559, 395}, true},
-      {{402, 248, 759, 350}, {402, 360, 759, 411}, false},
-  };
-  return layouts[style];
+  return {sx(a.x1), sy(a.y1), (lv_coord_t)(sx(a.x2 + 1) - 1), (lv_coord_t)(sy(a.y2 + 1) - 1)};
+}
+
+WarningLayout warningLayout(WarningStyle style)
+{
+  auto& l = LAYOUTS[style];
+  return {toScreen(l.message), toScreen(l.button), l.centered};
 }
 
 //-----------------------------------------------------------------------------
@@ -85,7 +110,10 @@ static void fillRect(lv_draw_ctx_t* ctx, int x, int y, int w, int h, lv_color_t 
   lv_draw_rect_dsc_t dsc;
   lv_draw_rect_dsc_init(&dsc);
   dsc.bg_color = color;
-  lv_area_t area = {(lv_coord_t)x, (lv_coord_t)y, (lv_coord_t)(x + w - 1), (lv_coord_t)(y + h - 1)};
+  lv_area_t area = {sx(x), sy(y), (lv_coord_t)(sx(x) + thick(w) - 1), (lv_coord_t)(sy(y) + thick(h) - 1)};
+  // Blocks end where the next one starts
+  if (w > 10) area.x2 = sx(x + w) - 1;
+  if (h > 10) area.y2 = sy(y + h) - 1;
   lv_draw_rect(ctx, &dsc, &area);
 }
 
@@ -95,9 +123,9 @@ static void line(lv_draw_ctx_t* ctx, int x1, int y1, int x2, int y2, lv_color_t 
   lv_draw_line_dsc_t dsc;
   lv_draw_line_dsc_init(&dsc);
   dsc.color = color;
-  dsc.width = width;
+  dsc.width = thick(width);
   dsc.round_start = dsc.round_end = rounded;
-  lv_point_t a = {(lv_coord_t)x1, (lv_coord_t)y1}, b = {(lv_coord_t)x2, (lv_coord_t)y2};
+  lv_point_t a = {sx(x1), sy(y1)}, b = {sx(x2), sy(y2)};
   lv_draw_line(ctx, &dsc, &a, &b);
 }
 
@@ -106,7 +134,9 @@ static void fillPolygon(lv_draw_ctx_t* ctx, const lv_point_t* pts, int count, lv
   lv_draw_rect_dsc_t dsc;
   lv_draw_rect_dsc_init(&dsc);
   dsc.bg_color = color;
-  lv_draw_polygon(ctx, &dsc, pts, count);
+  lv_point_t p[8];
+  for (int i = 0; i < count; i++) p[i] = {sx(pts[i].x), sy(pts[i].y)};
+  lv_draw_polygon(ctx, &dsc, p, count);
 }
 
 static void outline(lv_draw_ctx_t* ctx, const lv_point_t* pts, int count, lv_color_t color,
@@ -121,20 +151,20 @@ static void outline(lv_draw_ctx_t* ctx, const lv_point_t* pts, int count, lv_col
 
 // Text centered on cy; x is the center or the left edge
 static void text(lv_draw_ctx_t* ctx, int x, int cy, const char* str, const lv_font_t* font,
-                 lv_color_t color, bool centered, int maxWidth = LCD_W)
+                 lv_color_t color, bool centered, int maxWidth = 800)
 {
   lv_point_t size;
   lv_txt_get_size(&size, str, font, 0, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
-  int w = std::min<int>(size.x, maxWidth);
+  int w = std::min<int>(size.x, scale(maxWidth));
   lv_draw_label_dsc_t dsc;
   lv_draw_label_dsc_init(&dsc);
   dsc.font = font;
   dsc.color = color;
   dsc.flag = LV_TEXT_FLAG_EXPAND;
   lv_area_t area;
-  area.x1 = centered ? x - w / 2 : x;
+  area.x1 = centered ? sx(x) - w / 2 : sx(x);
   area.x2 = area.x1 + w;
-  area.y1 = cy - size.y / 2;
+  area.y1 = sy(cy) - size.y / 2;
   area.y2 = area.y1 + size.y - 1;
   lv_draw_label(ctx, &dsc, &area, str, nullptr);
 }
@@ -161,14 +191,14 @@ static void title(lv_draw_ctx_t* ctx, int x, int cy, const char* str, lv_color_t
 static bool visible(lv_draw_ctx_t* ctx, int x1, int y1, int x2, int y2)
 {
   const lv_area_t* clip = ctx->clip_area;
-  return x2 >= clip->x1 && x1 <= clip->x2 && y2 >= clip->y1 && y1 <= clip->y2;
+  return sx(x2) >= clip->x1 && sx(x1) <= clip->x2 && sy(y2) >= clip->y1 && sy(y1) <= clip->y2;
 }
 
 static void stripes(lv_draw_ctx_t* ctx, int y, int h)
 {
-  if (!visible(ctx, 0, y, LCD_W, y + h)) return;
-  fillRect(ctx, 0, y, LCD_W, h, INK);
-  for (int x = -40; x < LCD_W; x += 44) {
+  if (!visible(ctx, VIEW_X1, y, VIEW_X2, y + h)) return;
+  fillRect(ctx, VIEW_X1, y, VIEW_X2 - VIEW_X1, h, INK);
+  for (int x = VIEW_X1 ? -84 : -40; x < VIEW_X2; x += 44) {
     const lv_point_t pts[] = {{(lv_coord_t)(x + h), (lv_coord_t)y},
                               {(lv_coord_t)(x + h + 22), (lv_coord_t)y},
                               {(lv_coord_t)(x + 22), (lv_coord_t)(y + h)},
@@ -180,9 +210,9 @@ static void stripes(lv_draw_ctx_t* ctx, int y, int h)
 static void drawStyleA(lv_draw_ctx_t* ctx, const char* name)
 {
   // Hexagons, only where the panel does not cover them
-  static const uint8_t lit[][2] = {{0, 1}, {0, 2}, {1, 1}, {1, 3}, {9, 2}, {10, 1}, {10, 3}};
-  fillRect(ctx, 0, 0, LCD_W, LCD_H, LV_COLOR_MAKE(16, 8, 8));
-  for (int i = 0; i < 13; i++) {
+  static const int8_t lit[][2] = {{0, 1}, {0, 2}, {1, 1}, {1, 3}, {9, 2}, {10, 1}, {10, 3}};
+  fillRect(ctx, VIEW_X1, VIEW_Y1, VIEW_X2 - VIEW_X1, VIEW_Y2 - VIEW_Y1, LV_COLOR_MAKE(16, 8, 8));
+  for (int i = -1; i < 13; i++) {
     for (int j = -1; j < 7; j++) {
       int x = i * 69 + 10;
       int y = (j * 7967 + (i % 2 ? 3984 : 0)) / 100 + 26;
@@ -199,8 +229,8 @@ static void drawStyleA(lv_draw_ctx_t* ctx, const char* name)
       if (on) text(ctx, x, y, "ALERT", &lv_font_warning_S, INK, true);
     }
   }
-  stripes(ctx, 0, 30);
-  stripes(ctx, LCD_H - 30, 30);
+  stripes(ctx, VIEW_Y1, 30);
+  stripes(ctx, VIEW_Y2 - 30, 30);
 
   const lv_point_t panel[] = {{150, 66}, {650, 66}, {676, 92}, {676, 388},
                               {650, 414}, {150, 414}, {124, 388}, {124, 92}};
@@ -211,7 +241,7 @@ static void drawStyleA(lv_draw_ctx_t* ctx, const char* name)
   title(ctx, 400, 222, name, RED_, true, 500);
   lv_point_t size;
   lv_txt_get_size(&size, name, &lv_font_warning_L, 0, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
-  if (size.x < 220) {
+  if (size.x < scale(220)) {
     fillRect(ctx, 170, 220, 110, 2, RED_);
     fillRect(ctx, 520, 220, 110, 2, RED_);
   }
@@ -225,16 +255,17 @@ static void arc(lv_draw_ctx_t* ctx, int radius, int start, int end, lv_color_t c
   lv_draw_arc_dsc_t dsc;
   lv_draw_arc_dsc_init(&dsc);
   dsc.color = color;
-  dsc.width = width;
-  lv_point_t center = {RING_X, RING_Y};
-  lv_draw_arc(ctx, &dsc, &center, radius, start, end);
+  dsc.width = thick(width);
+  lv_point_t center = {sx(RING_X), sy(RING_Y)};
+  lv_draw_arc(ctx, &dsc, &center, scale(radius), start, end);
 }
 
 static void drawStyleB(lv_draw_ctx_t* ctx, const char* name, bool hasButton)
 {
-  fillRect(ctx, 0, 0, LCD_W, LCD_H, LV_COLOR_MAKE(16, 16, 16));
-  for (int x = 40; x < LCD_W; x += 40) fillRect(ctx, x, 0, 1, LCD_H, LV_COLOR_MAKE(24, 24, 24));
-  for (int y = 40; y < LCD_H; y += 40) fillRect(ctx, 0, y, LCD_W, 1, LV_COLOR_MAKE(24, 24, 24));
+  constexpr int W = VIEW_X2 - VIEW_X1, H = VIEW_Y2 - VIEW_Y1;
+  fillRect(ctx, VIEW_X1, VIEW_Y1, W, H, LV_COLOR_MAKE(16, 16, 16));
+  for (int x = VIEW_X1 ? 0 : 40; x < VIEW_X2; x += 40) fillRect(ctx, x, VIEW_Y1, 1, H, LV_COLOR_MAKE(24, 24, 24));
+  for (int y = VIEW_Y1 ? 0 : 40; y < VIEW_Y2; y += 40) fillRect(ctx, VIEW_X1, y, W, 1, LV_COLOR_MAKE(24, 24, 24));
 
   if (visible(ctx, RING_X - 176, RING_Y - 176, RING_X + 176, RING_Y + 176)) {
     arc(ctx, 150, 0, 70, MID_RED, 2);
@@ -261,8 +292,8 @@ static void drawStyleB(lv_draw_ctx_t* ctx, const char* name, bool hasButton)
   // Corners
   for (int right = 0; right < 2; right++) {
     for (int bottom = 0; bottom < 2; bottom++) {
-      fillRect(ctx, right ? 746 : 18, bottom ? 459 : 18, 36, 3, RED_);
-      fillRect(ctx, right ? 779 : 18, bottom ? 426 : 18, 3, 36, RED_);
+      fillRect(ctx, right ? VIEW_X2 - 54 : VIEW_X1 + 18, bottom ? VIEW_Y2 - 21 : VIEW_Y1 + 18, 36, 3, RED_);
+      fillRect(ctx, right ? VIEW_X2 - 21 : VIEW_X1 + 18, bottom ? VIEW_Y2 - 54 : VIEW_Y1 + 18, 3, 36, RED_);
     }
   }
 
@@ -294,7 +325,7 @@ void drawWarningChips(lv_draw_ctx_t* ctx, WarningStyle style, const std::string&
     pos = end;
   }
 
-  const WarningLayout& layout = warningLayout(style);
+  const WarningLayout& layout = LAYOUTS[style];
   int areaW = lv_area_get_width(&layout.message);
   bool big = (int)items.size() <= (areaW + 14) / 118;
   int w = big ? 104 : 66, h = big ? 50 : 30, gap = big ? 14 : 6;

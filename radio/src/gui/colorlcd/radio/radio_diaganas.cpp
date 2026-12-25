@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "radio_diaganas.h"
 
 #include "hal/adc_driver.h"
@@ -71,12 +73,15 @@ class AnaViewWindow : public Window
     auto max_inputs =
         adcGetMaxInputs(ADC_INPUT_MAIN) + adcGetMaxInputs(ADC_INPUT_FLEX);
 
+    uint8_t shown = 0;
     for (uint8_t i = 0; i < max_inputs; i++) {
       if (i >= pot_offset && (POT_CONFIG(i - pot_offset) == FLEX_NONE))
         continue;
 
 #if LANDSCAPE
-      if ((i & 1) == 0) {
+      // Inputs that are not used leave no gap
+      uint8_t col = shown++ & 1;
+      if (col == 0) {
         line = newLine(grid);
         lv_obj_set_style_pad_column(line->getLvObj(), PAD_SMALL, LV_PART_MAIN);
       }
@@ -106,7 +111,7 @@ class AnaViewWindow : public Window
             column4prefix());
 #if LANDSCAPE
         lv_obj_set_grid_cell(lbl->getLvObj(), LV_GRID_ALIGN_STRETCH,
-                             3 + (i & 1) * 5, column4size(),
+                             3 + col * 5, column4size(),
                              LV_GRID_ALIGN_CENTER, 0, 1);
 #else
         lv_obj_set_grid_cell(lbl->getLvObj(), LV_GRID_ALIGN_STRETCH, 3,

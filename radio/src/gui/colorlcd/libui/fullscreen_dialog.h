@@ -44,7 +44,7 @@ class FullScreenDialog : public Window
 
   void setMessage(const char* text);
 
-#if LCD_W == 800 && LCD_H == 480
+#if defined(WARNING_SCREEN)
   // Show each word of the message as a block
   void showMessageAsChips();
 #endif
@@ -95,7 +95,7 @@ class FullScreenDialog : public Window
 
   void build();
 
-#if LCD_W == 800 && LCD_H == 480
+#if defined(WARNING_SCREEN)
   WarningStyle style = WARNING_STYLE_A;
   bool chips = false;
   std::string drawnChips;

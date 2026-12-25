@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "radio_hardware.h"
 
 #include "hal/adc_driver.h"
@@ -168,21 +170,21 @@ void RadioHardwarePage::build(Window* window)
   FlexGridLayout grid(col_dsc, row_dsc, PAD_TINY);
 
 #if defined(HARDWARE_INTERNAL_MODULE)
-  new Subtitle(window, STR_INTERNALRF);
+  (new Subtitle(window, STR_INTERNALRF))->padLeft(PAD_LARGE);
   new InternalModuleWindow(window, grid);
 #endif
 
 #if defined(HARDWARE_EXTERNAL_MODULE) && defined(STM32F4)
-  new Subtitle(window, STR_EXTERNALRF);
+  (new Subtitle(window, STR_EXTERNALRF))->padLeft(PAD_LARGE);
   new ExternalModuleWindow(window, grid);
 #endif
 
 #if defined(BLUETOOTH)
-  new Subtitle(window, STR_BLUETOOTH);
+  (new Subtitle(window, STR_BLUETOOTH))->padLeft(PAD_LARGE);
   new BluetoothConfigWindow(window, grid);
 #endif
 
-  new Subtitle(window, STR_AUX_SERIAL_MODE);
+  (new Subtitle(window, STR_AUX_SERIAL_MODE))->padLeft(PAD_LARGE);
   new SerialConfigWindow(window, grid);
 
   // Calibration

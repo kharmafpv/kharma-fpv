@@ -1,4 +1,4 @@
-# KHARMA FPV firmware for RadioMaster TX16S MK3
+# KHARMA FPV firmware for RadioMaster radios
 
 **English** | [한국어](README.ko.md)
 
@@ -13,9 +13,13 @@ by name.
 
 ![White theme](docs/kharma/white.png)
 
-![Model settings and menu](docs/kharma/settings.png)
+![Model settings and model list](docs/kharma/settings.png)
 
 ![Power on, power off, USB, bootloader, channel monitor and statistics](docs/kharma/system.png)
+
+The pictures above show the TX16S MK3. Below: GX15 (top) and TX16S MK2 (bottom).
+
+![Default screens of the GX15 and TX16S MK2](docs/kharma/small-screens.png)
 
 *Images from the simulator.*
 
@@ -26,8 +30,15 @@ by name.
 ## Before you use it
 
 > [!WARNING]
-> **RadioMaster TX16S MK3 only.** Do not install this firmware on a TX16S, TX16S MK2 or any other radio.
-> The hardware is different, and the radio may not start.
+> **Each file is for one radio only.** The hardware is different, and a radio with the wrong file may not start.
+
+| Radio | Screen | File | Status |
+|---|---|---|---|
+| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Used on a radio |
+| RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | **Untested.** Simulator only |
+| RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` | **Untested.** Simulator only |
+
+The GX15 file has not been tried on a GX15 Max. Do not use these files on any other radio.
 
 - **Based on EdgeTX 2.12.5 only.** Fixes and features of newer EdgeTX versions are not included.
 - **Back up first.** Copy the whole SD card, including `MODELS` and `RADIO`, before you install or go back.
@@ -38,11 +49,11 @@ by name.
 
 ## Install
 
-Download both files from the [latest release](https://github.com/kharmafpv/kharma-fpv/releases):
+Download two files from the [latest release](https://github.com/kharmafpv/kharma-fpv/releases):
 
 | File | What it is |
 |---|---|
-| `kharma-tx16smk3-<version>.uf2` | Firmware |
+| `kharma-<radio>-<version>.uf2` or `.bin` | Firmware, see the table above |
 | `kharma-sdcard-<version>.zip` | SD card content: voices, model images and Lua apps |
 
 If you already use KHARMA FPV, the [changelog](docs/kharma/CHANGELOG.md) says which parts changed.
@@ -55,11 +66,23 @@ the card, delete it. An SD card reader is much faster than the radio's USB conne
 
 **3. Install the firmware.**
 
+TX16S MK3 and GX15:
+
 1. Turn the radio off.
 2. Hold both horizontal trims inward (toward each other) and turn the radio on. The bootloader opens.
-3. Connect USB. A drive named `EDGETX_UF2` appears. If it does not, install the official EdgeTX 2.12.5 first.
-4. Copy the `.uf2` file to `EDGETX_UF2`. Do not eject the SD card drive before the copy ends.
+3. Connect USB. A drive named `KHARMA_UF2` appears. If the radio still has EdgeTX or KHARMA FPV 0.2.0 or older, the
+   name is `EDGETX_UF2`. If there is no drive, install the official EdgeTX 2.12.5 first.
+4. Copy the `.uf2` file to that drive. Do not eject the SD card drive before the copy ends.
 5. When the radio shows `Writing complete`, unplug USB. The radio restarts.
+
+TX16S MK2 (it has no installation drive):
+
+1. Copy the `.bin` file to the `FIRMWARE` folder of the SD card.
+2. Turn the radio off, hold both horizontal trims inward and turn it on. The bootloader opens.
+3. Choose *Write firmware*, select the file, and hold **ENTER** to write it.
+4. When it is complete, hold **RTN** to restart. Do not turn off the radio before that.
+5. The bootloader stays the old one. To install the new one too, open the SD card page of the radio, hold **ENTER** on the
+   same `.bin` file and choose *Flash bootloader*.
 
 **4. Check everything with the propellers removed** before you fly.
 
@@ -68,10 +91,10 @@ the card, delete it. An SD card reader is much faster than the radio's USB conne
 | | |
 |---|---|
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV version | **0.2.0**. The version of each part is on the last tab of **Radio Settings** |
+| KHARMA FPV version | **0.3.0**. The version of each part is on the last tab of **Radio Settings** |
 | Base version | **EdgeTX 2.12.5** (tag [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), commit `0ebe2e98b`) |
 | Branches | `main` for releases, `develop` for daily work |
-| Target radio | RadioMaster TX16S MK3 (800x480) |
+| Target radios | RadioMaster TX16S MK3. GX15 and TX16S MK2 are untested |
 
 ### Why not the latest version?
 
@@ -82,8 +105,8 @@ This is the experience on one radio; the cause has not been identified.
 ## Status
 
 The author uses it on a TX16S MK3. Screens, voices and the ExpressLRS script were checked there. That is one radio
-and a short time, so do your own checks before you fly. The *No SD card* and *Emergency mode* screens were only
-checked on a computer.
+and a short time, so do your own checks before you fly. The GX15 and TX16S MK2 files have never been installed on a
+radio. The *No SD card* and *Emergency mode* screens were only checked on a computer.
 
 ## Supported versions
 
@@ -171,6 +194,7 @@ Nine voices are included. All of them are 1.2 times faster than normal speech.
 | `english-bella-radio` | English | Bella | Radio |
 | `korean-female` | Korean | Female voice | None |
 
+The English voices say "Welcome to KHARMA FPV" when the radio starts. The Korean voice keeps the greeting of EdgeTX.
 Nana and Mitama speak English with a Japanese accent. Until you select a voice, the radio uses the folder `en`, which
 holds the same files as `english-nana`.
 
@@ -226,7 +250,7 @@ Like EdgeTX, this firmware is licensed under the **GNU General Public License, v
 [LICENSE](LICENSE). It comes with no warranty. The copyright notices of EdgeTX and of the projects it is based
 on (OpenTX, th9x, er9x, gruvin9x) are kept in the source files. If you share a build of this firmware, you must
 also offer its source code under the same license. Files changed by this fork carry a "Modified by KHARMA FPV"
-note with the date. The icons in `radio/src/bitmaps/800x480` were also replaced in December 2026.
+note with the date. The icons in `radio/src/bitmaps/800x480` and `radio/src/bitmaps/480x272` were also replaced in December 2026.
 
 These parts have their own terms. Sources and full texts are in [docs/kharma/licenses](docs/kharma/licenses/README.md).
 

@@ -75,7 +75,7 @@ void blExit(void)
   lcdRefreshWait();
 }
 
-#if !defined(FIRMWARE_FORMAT_UF2) || LCD_W != 800
+#if !defined(KHARMA_BOOTLOADER)
 
 static void bootloaderDrawTitle(const char* text)
 {
@@ -154,9 +154,9 @@ bool bootloaderRadioMenu(uint32_t menuItem, event_t event)
 #endif
 }
 
-#if defined(FIRMWARE_FORMAT_UF2) && LCD_W == 800
+#if defined(KHARMA_BOOTLOADER)
 
-// KHARMA FPV design. Only text and filled shapes are used here, so that the
+// Only text and filled shapes are used here, so that the
 // bootloader needs no other drawing code than before.
 
 // Shades of grey, from 0 to 255
@@ -168,10 +168,19 @@ static constexpr uint8_t G_BG = 25, G_CARD = 41, G_TRACK = 66, G_TEXT = 239;
 #define BL_TEXT2    GREY(165)
 #define BL_LOGO     "A"  // in lv_font_bl_icons
 #define BL_USB_SIGN "B"
+#define BL_WRITE    "C"
+#define BL_EXIT     "D"
+#define BL_FILE     "E"
 
-static constexpr coord_t CARD_X = 60, CARD_Y = 116, CARD_W = 680, CARD_H = 300;
-static constexpr coord_t DISC_D = 88, USB_SIGN_H = 44;
-static constexpr coord_t BAR_X = CARD_X + 50, BAR_Y = 262, BAR_W = CARD_W - 100, BAR_H = 14;
+// Laid out on 800 x 480, smaller on 480 wide screens
+static constexpr coord_t BL_SIZE(int v) { return LCD_W >= 800 ? v : (v * 3 + 2) / 5; }
+
+static constexpr coord_t CARD_X = BL_SIZE(60), CARD_Y = BL_SIZE(116), CARD_W = LCD_W - CARD_X * 2;
+static constexpr coord_t CARD_H = LCD_H - CARD_Y - BL_SIZE(64);
+static constexpr coord_t DISC_D = BL_SIZE(88), USB_SIGN_H = LCD_W >= 800 ? 44 : 30;
+static constexpr coord_t BAR_X = CARD_X + BL_SIZE(50), BAR_W = CARD_W - BL_SIZE(100), BAR_H = BL_SIZE(14);
+static constexpr coord_t BAR_Y = CARD_Y + CARD_H / 2 - BL_SIZE(4);
+static constexpr coord_t HINT_Y = CARD_Y + CARD_H + BL_SIZE(14);
 
 void bootloaderInitScreen()
 {
@@ -213,7 +222,8 @@ static void drawRounded(coord_t x, coord_t y, coord_t w, coord_t h, coord_t r,
   }
 }
 
-static void bootloaderDrawFrame(bool readVersion)
+static void bootloaderDrawFrame(bool readVersion, const char* title = "Bootloader",
+                                const char* text = nullptr)
 {
   // The flash memory must not be read while it is written
   static char version[48] = "";
@@ -236,20 +246,52 @@ static void bootloaderDrawFrame(bool readVersion)
   }
 
   lcd.clear(BL_BG);
-  lcd.drawText(16, 16, BL_LOGO, FONT(XXL) | BL_TEXT);
-  lcd.drawText(92, 14, "Bootloader", FONT(BOLD) | BL_TEXT);
-  lcd.drawText(92, 52, version, BL_TEXT2);
-  drawRounded(CARD_X, CARD_Y, CARD_W, CARD_H, 24, G_CARD, G_BG);
+  lcd.drawText(BL_SIZE(16), BL_SIZE(16), BL_LOGO, FONT(XXL) | BL_TEXT);
+  lcd.drawText(BL_SIZE(92), BL_SIZE(14), title, FONT(BOLD) | BL_TEXT);
+  lcd.drawText(BL_SIZE(92), BL_SIZE(52), text ? text : version, BL_TEXT2);
+}
+
+static void drawCard()
+{
+  drawRounded(CARD_X, CARD_Y, CARD_W, CARD_H, BL_SIZE(24), G_CARD, G_BG);
 }
 
 static void bootloaderDrawMessage(const char* title, const char* text)
 {
-  constexpr coord_t y = CARD_Y + 36;
+  drawCard();
+  constexpr coord_t y = CARD_Y + (CARD_H - BL_SIZE(228)) / 2;
   drawRounded((LCD_W - DISC_D) / 2, y, DISC_D, DISC_D, DISC_D / 2, G_TEXT, G_CARD);
   lcd.drawText(LCD_W / 2, y + (DISC_D - USB_SIGN_H) / 2, BL_USB_SIGN, FONT(XXL) | CENTERED | BL_BG);
-  lcd.drawText(LCD_W / 2, y + DISC_D + 24, title, FONT(BOLD) | CENTERED | BL_TEXT);
-  lcd.drawText(LCD_W / 2, y + DISC_D + 70, text, CENTERED | BL_TEXT2);
+  lcd.drawText(LCD_W / 2, y + DISC_D + BL_SIZE(24), title, FONT(BOLD) | CENTERED | BL_TEXT);
+  lcd.drawText(LCD_W / 2, y + DISC_D + BL_SIZE(70), text, CENTERED | BL_TEXT2);
 }
+
+static void drawHint(const char* text)
+{
+  lcd.drawText(LCD_W / 2, HINT_Y, text, CENTERED | BL_TEXT2);
+}
+
+static void bootloaderDrawProgress(const char* title, int opt, const char* text,
+                                   LcdFlags color)
+{
+  if (opt > 100) opt = 100;
+  if (opt < 0) opt = 0;
+
+  drawCard();
+  lcd.drawText(BAR_X, BAR_Y - BL_SIZE(60), title, FONT(BOLD) | BL_TEXT);
+  char pct[8];
+  strAppend(strAppendUnsigned(pct, opt), "%");
+  lcd.drawText(BAR_X + BAR_W, BAR_Y - BL_SIZE(60), pct, FONT(BOLD) | RIGHT | BL_TEXT);
+
+  drawRounded(BAR_X, BAR_Y, BAR_W, BAR_H, BAR_H / 2, G_TRACK, G_CARD);
+  coord_t w = BAR_W * opt / 100;
+  if (w > 0)
+    drawRounded(BAR_X, BAR_Y, w < BAR_H ? BAR_H : w, BAR_H, BAR_H / 2, G_TEXT, G_CARD);
+
+  lcd.drawText(BAR_X, BAR_Y + BL_SIZE(38), text, color);
+}
+
+#if defined(FIRMWARE_FORMAT_UF2)
 
 void bootloaderDrawDFUScreen()
 {
@@ -263,30 +305,107 @@ void bootloaderDrawScreen(BootloaderState st, int opt, const char* str)
 
   if (st == ST_START) {
     bootloaderDrawMessage("Connect USB", "Use a USB cable to connect the radio to a computer");
-    lcd.drawText(LCD_W / 2, 430, "Hold " BL_EXIT_KEY " to exit", CENTERED | BL_TEXT2);
+    drawHint("Hold " BL_EXIT_KEY " to exit");
   } else if (st == ST_USB) {
-    bootloaderDrawMessage("Ready to install", "Copy the .uf2 file to the EDGETX_UF2 drive");
-    lcd.drawText(LCD_W / 2, 430, "Do not eject the SD card drive while copying", CENTERED | BL_TEXT2);
-  } else if (st == ST_FLASHING || st == ST_FLASH_DONE) {
-    bool done = (st == ST_FLASH_DONE);
-    if (done || opt > 100) opt = 100;
-    if (opt < 0) opt = 0;
-
-    lcd.drawText(BAR_X, BAR_Y - 60, done ? "Writing complete" : "Writing firmware", FONT(BOLD) | BL_TEXT);
-    char pct[8];
-    strAppend(strAppendUnsigned(pct, opt), "%");
-    lcd.drawText(BAR_X + BAR_W, BAR_Y - 60, pct, FONT(BOLD) | RIGHT | BL_TEXT);
-
-    drawRounded(BAR_X, BAR_Y, BAR_W, BAR_H, BAR_H / 2, G_TRACK, G_CARD);
-    coord_t w = BAR_W * opt / 100;
-    if (w > 0)
-      drawRounded(BAR_X, BAR_Y, w < BAR_H ? BAR_H : w, BAR_H, BAR_H / 2, G_TEXT, G_CARD);
-
-    lcd.drawText(BAR_X, BAR_Y + 38,
-                 done ? "Unplug USB to restart the radio" : "Do not turn off the radio or unplug USB",
-                 done ? BL_TEXT : BL_TEXT2);
+    bootloaderDrawMessage("Ready to install", "Copy the .uf2 file to the KHARMA_UF2 drive");
+    drawHint("Do not eject the SD card drive while copying");
+  } else if (st == ST_FLASHING) {
+    bootloaderDrawProgress("Writing firmware", opt, "Do not turn off the radio or unplug USB", BL_TEXT2);
+  } else if (st == ST_FLASH_DONE) {
+    bootloaderDrawProgress("Writing complete", 100, "Unplug USB to restart the radio", BL_TEXT);
   }
 }
+
+#else
+
+static constexpr coord_t ROW_H = BL_SIZE(63), ROW_STEP = BL_SIZE(73), ROW_Y = BL_SIZE(110);
+static_assert(ROW_Y + ROW_STEP * MAX_NAMES_ON_SCREEN <= HINT_Y, "Too many files on the screen");
+
+static void drawRow(int row, const char* icon, const char* text, bool selected)
+{
+  coord_t y = ROW_Y + row * ROW_STEP;
+  LcdFlags color = selected ? BL_BG : BL_TEXT;
+  drawRounded(CARD_X, y, CARD_W, ROW_H, BL_SIZE(20), selected ? G_TEXT : G_CARD, G_BG);
+  lcd.drawText(CARD_X + 14, y + (ROW_H - 18) / 2, icon, FONT(XXL) | color);
+  lcd.drawSizedText(CARD_X + 44, y + (ROW_H - EdgeTxStyles::STD_FONT_HEIGHT) / 2 + 4, text, 40, color);
+}
+
+void bootloaderDrawFilename(const char* str, uint8_t line, bool selected)
+{
+  drawRow(line, BL_FILE, str, selected);
+}
+
+uint32_t bootloaderGetMenuItemCount(int baseCount) { return baseCount; }
+
+void bootloaderDrawScreen(BootloaderState st, int opt, const char* str)
+{
+  if (st == ST_START) {
+    bootloaderDrawFrame(true);
+    drawRow(0, BL_WRITE, "Write firmware", opt == 0);
+    drawRow(1, BL_EXIT, TR_BL_EXIT, opt == 1);
+
+    constexpr coord_t H = BL_SIZE(140), Y = LCD_H - BL_SIZE(36) - H, X = CARD_X + BL_SIZE(30);
+    drawRounded(CARD_X, Y, CARD_W, H, BL_SIZE(24), G_CARD, G_BG);
+    drawRounded(X, Y + (H - DISC_D) / 2, DISC_D, DISC_D, DISC_D / 2, G_TEXT, G_CARD);
+    lcd.drawText(X + DISC_D / 2, Y + (H - USB_SIGN_H) / 2, BL_USB_SIGN, FONT(XXL) | CENTERED | BL_BG);
+    lcd.drawText(X + DISC_D + BL_SIZE(30), Y + BL_SIZE(30), "Or plug in a USB cable", FONT(BOLD) | BL_TEXT);
+    lcd.drawText(X + DISC_D + BL_SIZE(30), Y + BL_SIZE(74), "to copy files to the SD card", BL_TEXT2);
+  } else if (st == ST_USB) {
+    bootloaderDrawFrame(true);
+    bootloaderDrawMessage("USB storage", "Connected to the computer");
+    drawHint("Eject the drive before you unplug USB");
+  } else if (st == ST_FLASHING) {
+    bootloaderDrawFrame(false);
+    bootloaderDrawProgress("Writing firmware", opt, "Do not turn off the radio", BL_TEXT2);
+  } else if (st == ST_FLASH_DONE) {
+    bootloaderDrawFrame(false);
+    bootloaderDrawProgress("Writing complete", 100, "Hold " BL_EXIT_KEY " to restart the radio", BL_TEXT);
+  } else if (st == ST_FLASH_ERROR) {
+    // The bar stays where the write gave up
+    bootloaderDrawFrame(false);
+    bootloaderDrawProgress("Writing failed", opt, "Press " BL_EXIT_KEY " and write the firmware again", BL_RED);
+  } else {
+    bootloaderDrawFrame(false, "Write firmware", "SD card /FIRMWARE");
+
+    if (st == ST_FILE_LIST) {
+      drawHint(BL_SELECT_KEY " to select, " BL_EXIT_KEY " to go back");
+      return;
+    }
+
+    constexpr coord_t X = CARD_X + BL_SIZE(40), Y = CARD_Y + BL_SIZE(50);
+    const char* title = str;
+    const char* text = "";
+    const char* hint = BL_EXIT_KEY " to go back";
+    LcdFlags color = BL_TEXT2;
+    char version[64];
+
+    drawCard();
+    if (st == ST_DIR_CHECK) {
+      title = "No firmware files";
+      text = "Copy a .bin file to /FIRMWARE on the SD card";
+    } else if (st == ST_FLASH_CHECK && opt == FC_ERROR) {
+      text = "This is not a firmware file";
+      color = BL_RED;
+    } else if (st == ST_FLASH_CHECK && opt == FC_OK) {
+      VersionTag tag;
+      memset(&tag, 0, sizeof(tag));
+      getFileFirmwareVersion(&tag);
+      char* s = strAppend(version, tag.fork, 6);
+      s = strAppend(s, " ");
+      strAppend(s, tag.version, sizeof(version) - 8);
+      text = version;
+      lcd.drawText(X, Y + BL_SIZE(96), "Radio", BL_TEXT2);
+      lcd.drawText(X + BL_SIZE(90), Y + BL_SIZE(96), tag.flavour, BL_TEXT);
+      hint = "Hold " BL_SELECT_KEY " to write, " BL_EXIT_KEY " to go back";
+    }
+    // The bold font does not have all the characters of a file name
+    lcd.drawSizedText(X, Y, title, 40, (title == str ? 0 : FONT(BOLD)) | BL_TEXT);
+    lcd.drawText(X, Y + BL_SIZE(54), text, color);
+    drawHint(hint);
+  }
+}
+
+#endif
 
 #elif defined(FIRMWARE_FORMAT_UF2)
 

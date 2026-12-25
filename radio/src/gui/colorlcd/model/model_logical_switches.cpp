@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2026-12-25: interface redesign
+
 #include "model_logical_switches.h"
 
 #include "list_line_button.h"
@@ -81,7 +83,7 @@ class LogicalSwitchEditPage : public Page
     headerSwitchName = header->setTitle2(
         getSwitchPositionName(SWSRC_FIRST_LOGICAL_SWITCH + index));
 
-    etx_txt_color(headerSwitchName->getLvObj(), COLOR_THEME_ACTIVE_INDEX,
+    etx_txt_color(headerSwitchName->getLvObj(), COLOR_THEME_FOCUS_INDEX,
                   ETX_STATE_LS_ACTIVE);
     etx_font(headerSwitchName->getLvObj(), FONT_BOLD_INDEX, ETX_STATE_LS_ACTIVE);
   }
@@ -492,8 +494,8 @@ class LogicalSwitchButton : public ListLineButton
   static LAYOUT_VAL_SCALED(V1_W, 88)
   static constexpr coord_t V2_X = V1_X + V1_W + PAD_TINY;
   static constexpr coord_t V2_Y = V1_Y;
-  static constexpr coord_t AND_W = V1_W;
-  static LAYOUT_SIZE_SCALED(DUR_W, 40, 54)
+  static LAYOUT_SIZE_SCALED(AND_W, 76, 88)
+  static LAYOUT_SIZE_SCALED(DUR_W, 46, 54)
   static constexpr coord_t DEL_W = DUR_W;
   static constexpr coord_t AND_X = ListLineButton::GRP_W - PAD_BORDER * 2 - AND_W - DUR_W - DEL_W - PAD_TINY * 3;
   static LAYOUT_SIZE_SCALED(AND_Y, 4, 20)
