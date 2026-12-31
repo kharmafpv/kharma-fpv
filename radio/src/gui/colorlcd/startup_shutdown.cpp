@@ -24,9 +24,9 @@
 #include "hal/abnormal_reboot.h"
 #include "inactivity_timer.h"
 #include "edgetx.h"
+#include "startup_shutdown.h"
 #include "os/sleep.h"
 #include "stamp.h"
-#include "startup_shutdown.h"
 #include "theme_manager.h"
 
 extern void checkSpeakerVolume();
@@ -227,13 +227,9 @@ static void addPowerIcon()
 
 void drawSleepBitmap()
 {
-  if (shutdownWindow) {
-    shutdownWindow->clear();
-    lv_obj_clean(shutdownWindow->getLvObj());
-    shutdownRing = nullptr;
-  } else {
-    createShutdownWindow();
-  }
+  cancelShutdownAnimation();
+
+  createShutdownWindow();
 
   addPowerIcon();
 
@@ -243,6 +239,8 @@ void drawSleepBitmap()
 void cancelShutdownAnimation()
 {
   if (shutdownWindow) {
+    // Detach before the parent deletes the canvas
+    if (shutdownSplashImg) shutdownSplashImg->removeCanvas();
     shutdownWindow->deleteLater();
     shutdownWindow = nullptr;
     shutdownRing = nullptr;
@@ -257,12 +255,11 @@ void drawShutdownAnimation(uint32_t duration, uint32_t totalDuration,
   if (shutdownWindow == nullptr) {
     createShutdownWindow();
 
-    if (sdMounted() && !shutdownSplashImg) {
+    if (sdMounted() && !shutdownSplashImg)
       shutdownSplashImg = BitmapBuffer::loadBitmap(
           BITMAPS_PATH "/" SHUTDOWN_SPLASH_FILE, BMP_RGB565);
-      if (shutdownSplashImg)
-        shutdownSplashImg->addCanvas(shutdownWindow);
-    }
+    if (shutdownSplashImg)
+      shutdownSplashImg->addCanvas(shutdownWindow);
 
     shutdownRing = lv_arc_create(shutdownWindow->getLvObj());
     lv_obj_clear_flag(shutdownRing, LV_OBJ_FLAG_CLICKABLE);

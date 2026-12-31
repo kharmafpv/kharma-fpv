@@ -314,6 +314,14 @@
 #define TR_VTELEMUNIT_28       "us"
 #define TR_VTELEMUNIT_29       "km"
 #define TR_VTELEMUNIT_30       "dBm"
+#define TR_VTELEMUNIT_31       ""
+#define TR_VTELEMUNIT_32       ""
+#define TR_VTELEMUNIT_33       ""
+#define TR_VTELEMUNIT_34       ""
+#define TR_VTELEMUNIT_35       ""
+#define TR_VTELEMUNIT_36       "h"
+#define TR_VTELEMUNIT_37       "min"
+#define TR_VTELEMUNIT_38       "s"
 
 #define TR_VTELEMSCREENTYPE_1  "Nada"
 #define TR_VTELEMSCREENTYPE_2  "Números"
@@ -788,6 +796,8 @@
 #define TR_SPECTRUM_ANALYSER_INT       "Espectro (INT)"
 #define TR_GHOST_MODULE_CONFIG         "Ghost module config"
 #define TR_GPS_MODEL_LOCATOR           "GPS model locator"
+#define TR_GPS_URI_STANDARD            "Standard"
+#define TR_GPS_URI_APPLE_MAPS          "Apple Maps"
 #define TR_REFRESH                     "Refresh"
 #define TR_SDCARD_FULL                 "SD Card llena"
 #define TR_SDCARD_FULL_EXT              TR_BW_COL(TR_SDCARD_FULL "\036Logs and " LCDW_128_LINEBREAK "Screenshots disabled", TR_SDCARD_FULL "\nLogs and Screenshots disabled")
@@ -1067,11 +1077,9 @@
 #define TR_UNIT                "Unidad"
 #define TR_TELEMETRY_NEWSENSOR "Añadir sensor..."
 #define TR_CHANNELRANGE        "Canales"
-#define TR_AFHDS3_RX_FREQ              TR("RX freq.", "RX frequencia")
 #define TR_AFHDS3_ONE_TO_ONE_TELEMETRY TR("Unicast/Tel.", "Unicast/Telemetría")
 #define TR_AFHDS3_ONE_TO_MANY          "Multicast"
 #define TR_AFHDS3_ACTUAL_POWER         TR("Act. pow", "Actual power")
-#define TR_AFHDS3_POWER_SOURCE         TR("Power src.", "Power source")
 #define TR_IBUS2_SENSORS_MODE_ONLY     "Only in the iBUS2 mode can the sensors be set."
 #define TR_ANTENNACONFIRM1     "ANTENA EXT."
 #define TR_ANTENNA_MODES_1     "Interna"
@@ -1429,11 +1437,11 @@
 
 #define TR_THEME_EXISTS           "A theme directory with the same name already exists."
 
-#define TR_DATE_TIME_WIDGET       "Date & Time"
-#define TR_RADIO_INFO_WIDGET      "Radio Info"
-#define TR_LOW_BATT_COLOR         "Low battery"
-#define TR_MID_BATT_COLOR         "Mid battery"
-#define TR_HIGH_BATT_COLOR        "High battery"
+#define TR_DATE_TIME_WIDGET       "Fecha & Hora"
+#define TR_RADIO_INFO_WIDGET      "Info Radio"
+#define TR_LOW_BATT_COLOR         "Batería Baja"
+#define TR_MID_BATT_COLOR         "Batería a mitad"
+#define TR_HIGH_BATT_COLOR        "Batería llena"
 
 #define TR_WIDGET_SIZE            "Widget size"
 

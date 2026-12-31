@@ -110,7 +110,7 @@ class TimerWidget : public Widget
       char str[LEN_TIMER_STRING];
       TimerOptions timerOptions;
       timerOptions.options = (abs(val) >= 3600) ? SHOW_TIME : SHOW_TIMER;
-      getTimerString(str, abs(val), timerOptions);
+      getTimerString(str, val, timerOptions);
       lv_label_set_text(valLabel, str);
 
       if (!isLarge && width() <= SMALL_TXT_MAX_W && height() <= SMALL_TXT_MAX_H && abs(val) >= 3600)
@@ -132,9 +132,13 @@ class TimerWidget : public Widget
         else
           lv_obj_add_flag(fill, LV_OBJ_FLAG_HIDDEN);
       }
+    }
 
-      // Set colors if timer has elapsed.
-      if (lastValue < 0 && lastValue % 2) {
+    // Set colors if timer has elapsed.
+    bool warning = (lastValue < 0) && BLINK_ON_PHASE;
+    if (warning != lastWarning) {
+      lastWarning = warning;
+      if (warning) {
         if (isLarge) {
           lv_obj_add_state(nameLabel, ETX_NAME_TXT_WARNING);
           lv_obj_add_state(valLabel, ETX_NAME_TXT_WARNING);
@@ -167,6 +171,7 @@ class TimerWidget : public Widget
  protected:
   tmrval_t lastValue = 0;
   uint32_t lastStartValue = -1;
+  int8_t lastWarning = -1;
   bool isLarge = false;
   lv_style_t style;
   lv_obj_t* nameLabel = nullptr;
@@ -188,6 +193,10 @@ class TimerWidget : public Widget
     TimerData& timerData = g_model.timers[index];
 
     bool hasName = ZLEN(timerData.name) > 0;
+
+    // Force value and color refresh
+    lastStartValue = -1;
+    lastWarning = -1;
 
     if (width() >= TMR_LRG_W && height() >= TMR_LRG_H) {
       isLarge = true;

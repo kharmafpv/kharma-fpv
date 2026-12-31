@@ -29,13 +29,13 @@
 #include "switches.h"
 
 SliderIcon::SliderIcon(Window* parent) :
-    Window(parent, rect_t{0, 0, MainViewSlider::SLIDER_BAR_SIZE, MainViewSlider::SLIDER_BAR_SIZE})
+    Window(parent, rect_t{0, 0, SLIDER_ICON_SIZE, SLIDER_ICON_SIZE})
 {
   setWindowFlag(NO_FOCUS);
 
   knob = lv_obj_create(lvobj);
   lv_obj_set_pos(knob, 1, 1);
-  lv_obj_set_size(knob, MainViewSlider::SLIDER_ICON_SIZE, MainViewSlider::SLIDER_ICON_SIZE);
+  lv_obj_set_size(knob, SliderIcon::SLIDER_MASK_SIZE, SliderIcon::SLIDER_MASK_SIZE);
   lv_obj_clear_flag(knob, LV_OBJ_FLAG_CLICKABLE);
   etx_solid_bg(knob, COLOR_THEME_SECONDARY1_INDEX);
   etx_obj_add_style(knob, styles->circle, LV_PART_MAIN);
@@ -47,8 +47,8 @@ MainViewSlider::MainViewSlider(Window* parent, const rect_t& rect, uint8_t idx,
 {
   potIdx = adcGetInputOffset(ADC_INPUT_FLEX) + idx;
 
-  coord_t ofs = (SLIDER_BAR_SIZE - TRACK_W) / 2;
-  length = (isVertical ? height() : width()) - SLIDER_BAR_SIZE + 1;
+  coord_t ofs = (SliderIcon::SLIDER_ICON_SIZE - TRACK_W) / 2;
+  length = (isVertical ? height() : width()) - SliderIcon::SLIDER_ICON_SIZE + 1;
 
   track = lv_obj_create(lvobj);
   etx_solid_bg(track, COLOR_THEME_SECONDARY2_INDEX);
@@ -57,10 +57,10 @@ MainViewSlider::MainViewSlider(Window* parent, const rect_t& rect, uint8_t idx,
   for (auto o : {track, fill}) {
     etx_obj_add_style(o, styles->circle, LV_PART_MAIN);
     if (isVertical) {
-      lv_obj_set_pos(o, ofs, SLIDER_BAR_SIZE / 2);
+      lv_obj_set_pos(o, ofs, SliderIcon::SLIDER_ICON_SIZE / 2);
       lv_obj_set_size(o, TRACK_W, length);
     } else {
-      lv_obj_set_pos(o, SLIDER_BAR_SIZE / 2, ofs);
+      lv_obj_set_pos(o, SliderIcon::SLIDER_ICON_SIZE / 2, ofs);
       lv_obj_set_size(o, length, TRACK_W);
     }
   }
@@ -73,7 +73,7 @@ void MainViewSlider::setPos()
   // Never shorter than a dot, so the lowest position stays visible
   coord_t l = TRACK_W + divRoundClosest((length - TRACK_W) * limit<int>(0, value + RESX, 2 * RESX), 2 * RESX);
   if (isVertical) {
-    lv_obj_set_pos(fill, (SLIDER_BAR_SIZE - TRACK_W) / 2, SLIDER_BAR_SIZE / 2 + length - l);
+    lv_obj_set_pos(fill, (SliderIcon::SLIDER_ICON_SIZE - TRACK_W) / 2, SliderIcon::SLIDER_ICON_SIZE / 2 + length - l);
     lv_obj_set_height(fill, l);
   } else {
     lv_obj_set_width(fill, l);
@@ -94,7 +94,7 @@ void MainViewSlider::checkEvents()
 MainViewHorizontalSlider::MainViewHorizontalSlider(Window* parent,
                                                    uint8_t idx) :
     MainViewSlider(parent,
-                   rect_t{0, 0, HORIZONTAL_SLIDERS_WIDTH, SLIDER_BAR_SIZE},
+                   rect_t{0, 0, HORIZONTAL_SLIDERS_WIDTH, SliderIcon::SLIDER_ICON_SIZE},
                    idx, false)
 {
 }
@@ -107,10 +107,10 @@ MainViewVerticalSlider::MainViewVerticalSlider(Window* parent,
 }
 
 MainView6POS::MainView6POS(Window* parent, uint8_t idx) :
-    Window(parent, rect_t{0, 0, MULTIPOS_W, MainViewSlider::SLIDER_BAR_SIZE}), idx(idx)
+    Window(parent, rect_t{0, 0, MULTIPOS_W, SliderIcon::SLIDER_ICON_SIZE}), idx(idx)
 {
   char num[] = " ";
-  coord_t x = MULTIPOS_W_SPACING / 4 + MainViewSlider::SLIDER_BAR_SIZE / 4;
+  coord_t x = MULTIPOS_W_SPACING / 4 + SliderIcon::SLIDER_ICON_SIZE / 4;
   for (uint8_t value = 0; value < XPOTS_MULTIPOS_COUNT; value++) {
     num[0] = value + '1';
     auto p = etx_label_create(lvobj, FONT_XS_INDEX);
@@ -123,7 +123,7 @@ MainView6POS::MainView6POS(Window* parent, uint8_t idx) :
 
   posIcon = new SliderIcon(this);
   posVal = etx_label_create(posIcon->getLvObj(), FONT_BOLD_INDEX);
-  lv_obj_set_pos(posVal, PAD_THREE, -PAD_TINY);
+  lv_obj_set_pos(posVal, PAD_SMALL, -PAD_TINY);
   lv_obj_set_size(posVal, MULTIPOS_SZ, MULTIPOS_SZ);
   etx_txt_color(posVal, COLOR_THEME_PRIMARY2_INDEX, LV_PART_MAIN);
 
@@ -137,7 +137,7 @@ void MainView6POS::checkEvents()
   if (value != newValue) {
     value = newValue;
 
-    coord_t x = MULTIPOS_W_SPACING / 4 + MULTIPOS_W_SPACING * value;
+    coord_t x = MULTIPOS_W_SPACING / 4 + MULTIPOS_W_SPACING * value - 1;
     lv_obj_set_pos(posIcon->getLvObj(), x, 0);
 
     char num[] = " ";

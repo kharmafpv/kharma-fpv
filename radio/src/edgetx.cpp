@@ -346,7 +346,8 @@ void generalDefault()
 #if defined(DEFAULT_INTERNAL_MODULE)
     g_eeGeneral.internalModule = DEFAULT_INTERNAL_MODULE;
     if (g_eeGeneral.internalModule == MODULE_TYPE_CROSSFIRE)
-      g_eeGeneral.internalModuleBaudrate = min(1, (int)CROSSFIRE_MAX_INTERNAL_BAUDRATE);  // 921k if possible
+      g_eeGeneral.internalModuleBaudrate = CROSSFIRE_INDEX_TO_STORE(
+          min<int>(DEFAULT_INT_CROSSFIRE_BR_IDX, (int)CROSSFIRE_MAX_INTERNAL_BAUDRATE));
 #endif
 
   adcCalibDefaults();
@@ -1027,6 +1028,16 @@ void checkTrims()
       int16_t tMax = g_model.extendedTrims ? TRIM_EXTENDED_MAX : TRIM_MAX;
       int16_t tMin = g_model.extendedTrims ? TRIM_EXTENDED_MIN : TRIM_MIN;
 
+      // With extended trims, also stop at the normal limit so that holding the
+      // trim does not run straight into the extended range. Releasing and
+      // pressing again continues. Only the normal trim beep is played here, as
+      // the min/max trim announcement is reserved for the extended limits.
+      if (g_model.extendedTrims &&
+          ((before < TRIM_MAX && after >= TRIM_MAX) ||
+           (before > TRIM_MIN && after <= TRIM_MIN))) {
+        killTrimEvents(event);
+      }
+
       // Play warning whe going past limits and remove any buffered trim moves
       if (before >= tMin && after <= tMin) {
         beepTrim = false;
@@ -1540,6 +1551,11 @@ void edgeTxInit()
 
 #if defined(COLORLCD)
   updateSplash();
+#endif
+
+#if defined(GUI) && !defined(COLORLCD) && defined(STARTUP_ANIMATION)
+  // Re-apply in case the early radio settings read failed
+  lcdSetContrast();
 #endif
 
   initSerialPorts();

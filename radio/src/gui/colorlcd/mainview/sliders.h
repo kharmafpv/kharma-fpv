@@ -31,6 +31,9 @@ class SliderIcon : public Window
  public:
   SliderIcon(Window* parent);
 
+  static LAYOUT_VAL_SCALED_ODD(SLIDER_MASK_SIZE, 15)
+  static constexpr coord_t SLIDER_ICON_SIZE = SLIDER_MASK_SIZE + 2;
+
  protected:
   lv_obj_t* knob = nullptr;
 };
@@ -46,10 +49,8 @@ class MainViewSlider : public Window
 #else
   static LAYOUT_SIZE_SCALED_EVEN(SLIDER_SIZE, 160, 120)
 #endif
-  static LAYOUT_VAL_SCALED_ODD(SLIDER_ICON_SIZE, 15)
-  static constexpr coord_t SLIDER_BAR_SIZE = SLIDER_ICON_SIZE + 2;
-  static constexpr coord_t HORIZONTAL_SLIDERS_WIDTH = SLIDER_SIZE + SLIDER_BAR_SIZE;
-  static constexpr coord_t VERTICAL_SLIDERS_HEIGHT = SLIDER_SIZE + SLIDER_BAR_SIZE;
+  static constexpr coord_t HORIZONTAL_SLIDERS_WIDTH = SLIDER_SIZE + SliderIcon::SLIDER_ICON_SIZE;
+  static constexpr coord_t VERTICAL_SLIDERS_HEIGHT = SLIDER_SIZE + SliderIcon::SLIDER_ICON_SIZE;
   static LAYOUT_VAL_SCALED_ODD(TRACK_W, 9)
 
  protected:
