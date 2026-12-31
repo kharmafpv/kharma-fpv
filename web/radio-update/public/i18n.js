@@ -21,7 +21,7 @@ const ko = {
   "warn.risk": "<b>사용에 따른 책임은 사용자에게 있습니다</b> — 수정한 펌웨어에는 공식 배포판에 없는 문제가 생길 수 있습니다. 어떤 보증도 하지 않습니다.",
   "more.title": "시험 상태와 되돌리는 방법",
   "more.body": `<table><thead><tr><th>조종기</th><th>실제 기기 시험</th></tr></thead><tbody>
-    <tr><td>RadioMaster TX16S MK3</td><td>시험 안 함(0.3.1은 시험함)</td></tr>
+    <tr><td>RadioMaster TX16S MK3</td><td>시험함</td></tr>
     <tr><td>RadioMaster GX15</td><td class="bad">시험 안 함</td></tr>
     <tr><td>RadioMaster GX15 Max</td><td class="bad">시험 안 함(예상 지원)</td></tr>
     <tr><td>RadioMaster TX16S MK2</td><td class="bad">시험 안 함</td></tr>
@@ -393,7 +393,7 @@ const en = {
   "warn.risk": "<b>You use it at your own risk</b> — Modified firmware can fail in ways the official release does not. It comes with no warranty.",
   "more.title": "Test status and how to go back",
   "more.body": `<table><thead><tr><th>Radio</th><th>Tested on a real device</th></tr></thead><tbody>
-    <tr><td>RadioMaster TX16S MK3</td><td>No (0.3.1 was tested)</td></tr>
+    <tr><td>RadioMaster TX16S MK3</td><td>Yes</td></tr>
     <tr><td>RadioMaster GX15</td><td class="bad">No</td></tr>
     <tr><td>RadioMaster GX15 Max</td><td class="bad">No (expected to work)</td></tr>
     <tr><td>RadioMaster TX16S MK2</td><td class="bad">No</td></tr>
