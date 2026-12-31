@@ -4,6 +4,10 @@
 
 An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a redesigned interface.
 
+> [!TIP]
+> **Install from your browser: <https://kharmafpv.github.io/kharma-fpv/>** (Radio update page, test version 0.1.0)
+> Writes the firmware and the SD card from Chrome or Edge on a computer, with only the voices and parts you choose. How to use it: [Radio update guide](docs/kharma/RADIO-UPDATE.md). You can also install by hand with the files below.
+
 ## Download (0.4.0)
 
 | Radio | File | Tested on a real device |
@@ -36,11 +40,6 @@ Older versions and checksums are on the [release page](https://github.com/kharma
 > Charge the radio battery before flashing. If power is lost while writing, the radio may not start.
 
 For a first installation, do [all the steps](#first-installation). If you have 0.2.0 or older, the [changelog](docs/kharma/CHANGELOG.md) says which parts changed.
-
-### Radio update page (test version 0.1.0)
-
-A web page that writes the firmware and the SD card from Chrome or Edge, with only the voices and parts you choose. Open
-**<https://kharmafpv.github.io/kharma-fpv/>**. How to use it: [Radio update guide](docs/kharma/RADIO-UPDATE.md).
 
 ### If you have 0.3.1: nothing you must do
 
