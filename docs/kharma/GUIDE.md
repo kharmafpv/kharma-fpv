@@ -10,10 +10,10 @@
 | Radio | Screen | File | Tested on a real device |
 |---|---|---|---|
 | RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Tested |
-| RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | Not tested |
-| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<version>.uf2` | Not tested (expected to work). Same file as the GX15 |
 | RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` | Not tested |
 | RadioMaster TX16S MK1 (the original TX16S) | 480x272 | `kharma-tx16s-<version>.bin` | Not tested (expected to work). Same file as the MK2 |
+| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<version>.uf2` | Not tested (expected to work). Same file as the GX15 |
+| RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | Not tested |
 
 Do not use these files on any other radio.
 
@@ -32,7 +32,7 @@ Do not use these files on any other radio.
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
 | KHARMA FPV version | **0.5.0**. The version of each part is on the last tab of **Radio Settings** |
 | Base version | **EdgeTX 2.12.6** (tag [`v2.12.6`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6), commit `d218bfefc`) |
-| Target radios | RadioMaster TX16S MK3, GX15, GX15 Max, TX16S MK2, TX16S MK1 |
+| Target radios | RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max, GX15 |
 
 ## Supported versions
 

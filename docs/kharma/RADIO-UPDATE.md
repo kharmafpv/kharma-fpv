@@ -28,7 +28,7 @@ voices, the ELRS screen and the images, and it writes only those.
 
 | Radio | Step 1: firmware | Step 2: SD card |
 |---|---|---|
-| TX16S MK3, GX15, GX15 Max | Yes | Yes |
+| TX16S MK3, GX15 Max, GX15 | Yes | Yes |
 | TX16S MK2, MK1 | No, they have no installation drive: [install it on the radio](../../README.md#first-installation) | Yes |
 
 ## Open the page

@@ -13,10 +13,10 @@ An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.6 with a r
 | Radio | File | Tested on a real device |
 |---|---|---|
 | RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16smk3-0.5.0.uf2) | Tested |
-| RadioMaster GX15 | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2) | Not tested |
-| RadioMaster GX15 Max | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2), same file as the GX15 | Not tested (expected to work) |
 | RadioMaster TX16S MK2 | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin) | Not tested |
 | RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin), same file as the MK2 | Not tested (expected to work) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2), same file as the GX15 | Not tested (expected to work) |
+| RadioMaster GX15 | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2) | Not tested |
 | All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.5.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-sdcard-0.5.0.zip) (381 MB) | |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
@@ -62,7 +62,7 @@ the card, delete it. An SD card reader is much faster than the radio's USB conne
 
 **3. Install the firmware.**
 
-TX16S MK3, GX15 and GX15 Max:
+TX16S MK3, GX15 Max and GX15:
 
 1. Turn the radio off.
 2. Hold both horizontal trims inward (toward each other) and turn the radio on. The bootloader opens.

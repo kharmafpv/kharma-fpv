@@ -11,11 +11,11 @@ const sizeOf = (n) => (n < 1e6 ? `${Math.ceil(n / 1e3)} KB` : mb1(n));
 
 const MODELS = [
   { id: "tx16smk3", name: "RadioMaster TX16S MK3", screen: "c800x480", uf2: true },
-  // 제품은 따로 고르지만 펌웨어 파일(file)은 하나: GX15와 GX15 Max, TX16S MK2와 MK1
-  { id: "gx15", file: "gx15", name: "RadioMaster GX15", untested: true, screen: "c480x320", uf2: true },
-  { id: "gx15-max", file: "gx15", name: "RadioMaster GX15 Max", untested: true, screen: "c480x320", uf2: true },
+  // 제품은 따로 고르지만 펌웨어 파일(file)은 하나: GX15 Max와 GX15, TX16S MK2와 MK1
   { id: "tx16s-mk2", file: "tx16s", name: "RadioMaster TX16S MK2", untested: true, screen: "c480x272", uf2: false },
   { id: "tx16s-mk1", file: "tx16s", name: "RadioMaster TX16S MK1", untested: true, screen: "c480x272", uf2: false },
+  { id: "gx15-max", file: "gx15", name: "RadioMaster GX15 Max", untested: true, screen: "c480x320", uf2: true },
+  { id: "gx15", file: "gx15", name: "RadioMaster GX15", untested: true, screen: "c480x320", uf2: true },
 ];
 // 음성 목록의 묶음. 화면 언어의 음성이 먼저, 묶음 안은 이름순
 const voiceLang = (id) => (id.startsWith("korean") ? "ko" : "en");

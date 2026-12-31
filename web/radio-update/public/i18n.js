@@ -22,10 +22,10 @@ const ko = {
   "more.title": "시험 상태와 되돌리는 방법",
   "more.body": `<table><thead><tr><th>조종기</th><th>실제 기기 시험</th></tr></thead><tbody>
     <tr><td>RadioMaster TX16S MK3</td><td>시험함</td></tr>
-    <tr><td>RadioMaster GX15</td><td class="bad">시험 안 함</td></tr>
-    <tr><td>RadioMaster GX15 Max</td><td class="bad">시험 안 함(예상 지원)</td></tr>
     <tr><td>RadioMaster TX16S MK2</td><td class="bad">시험 안 함</td></tr>
-    <tr><td>RadioMaster TX16S MK1</td><td class="bad">시험 안 함(예상 지원)</td></tr></tbody></table>
+    <tr><td>RadioMaster TX16S MK1</td><td class="bad">시험 안 함(예상 지원)</td></tr>
+    <tr><td>RadioMaster GX15 Max</td><td class="bad">시험 안 함(예상 지원)</td></tr>
+    <tr><td>RadioMaster GX15</td><td class="bad">시험 안 함</td></tr></tbody></table>
     <ul><li>표에 없는 조종기에는 쓰지 마세요.</li>
     <li>EdgeTX 2.12.6을 기반으로 합니다.</li>
     <li>되돌리려면 공식 ${a("https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6", "EdgeTX 2.12.6")}를 설치하고 백업을 복원하세요.</li>
@@ -61,7 +61,7 @@ const ko = {
   "fw.latest": (v) => `${v} (최신)`,
   "fw.older": `더 이전 버전: ${a("https://github.com/kharmafpv/kharma-fpv/releases", "배포 페이지")}`,
   "fw.file": (f) => `넣을 파일: ${f}`,
-  "fw.shared": (f) => `넣을 파일: ${f} (GX15와 GX15 Max가 같은 파일을 씁니다)`,
+  "fw.shared": (f) => `넣을 파일: ${f} (GX15 Max와 GX15가 같은 파일을 씁니다)`,
   "fw.nofile": "이 기종의 펌웨어 파일이 없습니다.",
   "fw.nouf2": (f) => `펌웨어 파일: ${f} (TX16S MK1과 MK2가 같은 파일을 씁니다). 이 기종은 UF2 드라이브가 없어 이 시험 페이지에서 펌웨어를 쓸 수 없습니다. SD카드 넣기는 됩니다.`,
   "uf2.h": "② 조종기를 연결하고 펌웨어 쓰기",
@@ -394,10 +394,10 @@ const en = {
   "more.title": "Test status and how to go back",
   "more.body": `<table><thead><tr><th>Radio</th><th>Tested on a real device</th></tr></thead><tbody>
     <tr><td>RadioMaster TX16S MK3</td><td>Yes</td></tr>
-    <tr><td>RadioMaster GX15</td><td class="bad">No</td></tr>
-    <tr><td>RadioMaster GX15 Max</td><td class="bad">No (expected to work)</td></tr>
     <tr><td>RadioMaster TX16S MK2</td><td class="bad">No</td></tr>
-    <tr><td>RadioMaster TX16S MK1</td><td class="bad">No (expected to work)</td></tr></tbody></table>
+    <tr><td>RadioMaster TX16S MK1</td><td class="bad">No (expected to work)</td></tr>
+    <tr><td>RadioMaster GX15 Max</td><td class="bad">No (expected to work)</td></tr>
+    <tr><td>RadioMaster GX15</td><td class="bad">No</td></tr></tbody></table>
     <ul><li>Do not use these files on any other radio.</li>
     <li>Based on EdgeTX 2.12.6.</li>
     <li>To go back, install the official ${a("https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6", "EdgeTX 2.12.6")} and restore your backup.</li>
@@ -431,7 +431,7 @@ const en = {
   "fw.latest": (v) => `${v} (latest)`,
   "fw.older": `Older versions: ${a("https://github.com/kharmafpv/kharma-fpv/releases", "release page")}`,
   "fw.file": (f) => `File to write: ${f}`,
-  "fw.shared": (f) => `File to write: ${f} (the GX15 and GX15 Max use the same file)`,
+  "fw.shared": (f) => `File to write: ${f} (the GX15 Max and GX15 use the same file)`,
   "fw.nofile": "There is no firmware file for this radio.",
   "fw.nouf2": (f) => `Firmware file: ${f} (the TX16S MK1 and MK2 use the same file). This radio has no UF2 drive, so this test page cannot write its firmware. You can still update the SD card.`,
   "uf2.h": "② Connect the radio and write the firmware",

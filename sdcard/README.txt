@@ -1,4 +1,4 @@
-KHARMA FPV - SD card content for RadioMaster TX16S MK3, GX15, GX15 Max, TX16S MK2 and TX16S MK1
+KHARMA FPV - SD card content for RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max and GX15
 https://github.com/kharmafpv/kharma-fpv
 
 INSTALL

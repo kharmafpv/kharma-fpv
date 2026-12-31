@@ -72,16 +72,16 @@ SD카드에 `SCRIPTS/TOOLS/bf.luac`가 있으면 지웁니다.
 | | 공식 1.8.0 | KHARMA 판 |
 |---|---|---|
 | TX16S MK3 (800x480) | **열리지 않음**(`800x480 not supported`) | 열림 |
-| GX15, GX15 Max (480x320) | 열림 | 열림 |
 | TX16S MK2, MK1 (480x272) | 열림 | 열림 |
+| GX15 Max, GX15 (480x320) | 열림 | 열림 |
 | 조작 | 버튼 | 버튼과 터치 |
 | 텔레메트리 모듈이 꺼져 있을 때 | 말없이 닫힘 | 안내 문구 |
 | 기체와의 통신(MSP)과 페이지 구성 | | 같은 코드 |
 
-| GX15 (480x320) | TX16S MK2, MK1 (480x272) |
+| TX16S MK2, MK1 (480x272) | GX15 (480x320) |
 |---|---|
-| ![첫 화면, 480x320](images/betaflight/menu-480x320.png) | ![첫 화면, 480x272](images/betaflight/menu-480x272.png) |
-| ![PIDs 1, 480x320](images/betaflight/pids-480x320.png) | ![PIDs 1, 480x272](images/betaflight/pids-480x272.png) |
+| ![첫 화면, 480x272](images/betaflight/menu-480x272.png) | ![첫 화면, 480x320](images/betaflight/menu-480x320.png) |
+| ![PIDs 1, 480x272](images/betaflight/pids-480x272.png) | ![PIDs 1, 480x320](images/betaflight/pids-480x320.png) |
 
 ## 문제가 있으면
 

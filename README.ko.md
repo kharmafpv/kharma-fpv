@@ -13,10 +13,10 @@
 | 조종기 | 받을 파일 | 실제 기기 시험 |
 |---|---|---|
 | RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16smk3-0.5.0.uf2) | 시험함 |
-| RadioMaster GX15 | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2) | 시험 안 함 |
-| RadioMaster GX15 Max | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2)(GX15와 같은 파일) | 시험 안 함(예상 지원) |
 | RadioMaster TX16S MK2 | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin) | 시험 안 함 |
 | RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin)(MK2와 같은 파일) | 시험 안 함(예상 지원) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2)(GX15와 같은 파일) | 시험 안 함(예상 지원) |
+| RadioMaster GX15 | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2) | 시험 안 함 |
 | 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.5.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-sdcard-0.5.0.zip) (381 MB) | |
 
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
@@ -61,7 +61,7 @@ SD카드 리더기가 훨씬 빠릅니다.
 
 **3. 펌웨어를 설치합니다.**
 
-TX16S MK3, GX15, GX15 Max:
+TX16S MK3, GX15 Max, GX15:
 
 1. 조종기 전원을 끕니다.
 2. 좌우 수평 트림을 모두 안쪽(서로 마주 보는 쪽)으로 민 채 전원을 켭니다. 부트로더 화면이 나옵니다.

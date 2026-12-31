@@ -74,16 +74,16 @@ unchanged original.
 | | Official 1.8.0 | KHARMA version |
 |---|---|---|
 | TX16S MK3 (800x480) | **Does not open** (`800x480 not supported`) | Opens |
-| GX15, GX15 Max (480x320) | Opens | Opens |
 | TX16S MK2, MK1 (480x272) | Opens | Opens |
+| GX15 Max, GX15 (480x320) | Opens | Opens |
 | Control | Buttons | Buttons and touch |
 | Telemetry module off | Closes without a message | Shows a message |
 | Communication with the aircraft (MSP) and pages | | Same code |
 
-| GX15 (480x320) | TX16S MK2 and MK1 (480x272) |
+| TX16S MK2 and MK1 (480x272) | GX15 (480x320) |
 |---|---|
-| ![Main menu, 480x320](images/betaflight/menu-480x320.png) | ![Main menu, 480x272](images/betaflight/menu-480x272.png) |
-| ![PIDs 1, 480x320](images/betaflight/pids-480x320.png) | ![PIDs 1, 480x272](images/betaflight/pids-480x272.png) |
+| ![Main menu, 480x272](images/betaflight/menu-480x272.png) | ![Main menu, 480x320](images/betaflight/menu-480x320.png) |
+| ![PIDs 1, 480x272](images/betaflight/pids-480x272.png) | ![PIDs 1, 480x320](images/betaflight/pids-480x320.png) |
 
 ## If something does not work
 
