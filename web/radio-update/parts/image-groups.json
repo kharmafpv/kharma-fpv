@@ -1,0 +1,61 @@
+[
+ {
+  "name": "FPV 제조사",
+  "files": [
+   "AxisFlying.png",
+   "BetaFPV.png",
+   "Diatone.png",
+   "EMAX.png",
+   "FlySky.png",
+   "Foxeer.png",
+   "GEPRC.png",
+   "HappyModel.png",
+   "iFlight.png",
+   "RadioMastr.png",
+   "SpeedyBee.png",
+   "TBS.png"
+  ]
+ },
+ {
+  "name": "드론 제조사",
+  "files": [
+   "Autel.png",
+   "DJI.png",
+   "Parrot.png",
+   "Skydio.png"
+  ]
+ },
+ {
+  "name": "펌웨어·프로그램",
+  "files": [
+   "ArduPilot.png",
+   "Betaflight.png",
+   "EdgeTX.png",
+   "ExpressLRS.png",
+   "INAV.png"
+  ]
+ },
+ {
+  "name": "애니메이션",
+  "files": [
+   "Alchemist.png",
+   "Bleach.png",
+   "DragonBall.png",
+   "EVA-NERV.png",
+   "GundamZAFT.png",
+   "GundamZeon.png",
+   "Macross.png",
+   "Naruto.png",
+   "OnePiece.png",
+   "TitanWings.png"
+  ]
+ },
+ {
+  "name": "게임 (워크래프트)",
+  "files": [
+   "Alliance.png",
+   "FrostWolf.png",
+   "Horde.png"
+  ]
+ }
+]

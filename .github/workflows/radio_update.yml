@@ -1,0 +1,56 @@
+name: Radio update page
+
+on:
+  push:
+    branches:
+      - 'main'
+    paths:
+      - '.github/workflows/radio_update.yml'
+      - 'web/radio-update/**'
+      - 'sdcard/**'
+  # Run it by hand after a release is published, so that the page gets the new firmware
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.repository == 'kharmafpv/kharma-fpv'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the page and the SD card content
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            sdcard
+            web/radio-update
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Download the release files and build the page
+        run: node web/radio-update/build.mjs _site
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

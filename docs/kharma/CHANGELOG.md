@@ -4,6 +4,34 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.4.0 (2026-12-31)
+
+Based on EdgeTX 2.12.5. **One new voice, a web page that updates the radio, and a Betaflight settings screen.** If you have 0.3.1, there is
+nothing you must do.
+
+> [!WARNING]
+> The 0.4.0 firmware files have not been installed on a radio yet. Their code is the same as in 0.3.1, which was tested on a TX16S MK3; only the
+> version number changed. The files for the **GX15 (and GX15 Max)** and **TX16S MK2 and MK1** are **untested** on a radio, as before.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware, bootloader | 0.3.0 | Same | Nothing. The version page shows 0.4.0 only if you install the new file |
+| Voices | 0.2.0 → **0.3.0** | Added `english-bella` | To use it, copy `SOUNDS/english-bella` |
+| Images | 0.1.0 | Same | Nothing |
+| ExpressLRS settings screen (Lua r18) | 0.3.0 | Same | Nothing |
+| Model Locator (based on 1.12) | 0.2.0 | Same | Nothing |
+| Betaflight settings screen (based on 1.8.0) | **0.1.0** | New, test version | Optional: choose it on the radio update page |
+| Radio update page | **0.1.0** | New, test version | Optional: [guide](RADIO-UPDATE.md) |
+
+**Added**
+
+- `english-bella`: the Bella voice without an effect. There are now ten voices.
+- [Radio update page](RADIO-UPDATE.md) (test version): writes the firmware (TX16S MK3, GX15, GX15 Max) and the SD card from Chrome or Edge on a computer, with
+  only the voices and parts you choose. It can back up the card first. The current version was not tested with a real SD card.
+- [Betaflight settings screen](BETAFLIGHT.md) (test version): PIDs, rates, filters and VTX with the KHARMA design and touch control. It also opens on the
+  TX16S MK3. Checked in the simulator only. It is not in the SD card zip file.
+- The GX15 Max is in the list of radios. It uses the same file as the GX15 and is untested.
+
 ## 0.3.1 (2026-12-25)
 
 Based on EdgeTX 2.12.5. **Only the ELRS settings screen changed.** If you have 0.3.0, you do not need to install the firmware again.

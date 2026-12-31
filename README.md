@@ -4,20 +4,21 @@
 
 An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a redesigned interface.
 
-## Download (0.3.1)
+## Download (0.4.0)
 
 | Radio | File | Tested on a real device |
 |---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16smk3-0.3.1.uf2) | **Yes** |
-| RadioMaster GX15 | [**kharma-gx15-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-gx15-0.3.1.uf2) | **No** (simulator only) |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin) | **No** (simulator only) |
-| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin), same file as the MK2 | **No**. Expected to work: EdgeTX has one firmware for the MK1 and MK2 |
-| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.3.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-sdcard-0.3.1.zip) (357 MB) | |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16smk3-0.4.0.uf2) | **Yes**: 0.3.1. 0.4.0 has the same firmware source except for the version number, and this file is not installed on a radio yet |
+| RadioMaster GX15 | [**kharma-gx15-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-gx15-0.4.0.uf2) | **No** (simulator only) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-gx15-0.4.0.uf2), same file as the GX15 | **No**. Expected to work: only the gimbals and the case differ from the GX15 |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.4.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16s-0.4.0.bin) | **No** (simulator only) |
+| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.4.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16s-0.4.0.bin), same file as the MK2 | **No**. Expected to work: EdgeTX has one firmware for the MK1 and MK2 |
+| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.4.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-sdcard-0.4.0.zip) (381 MB) | |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
 Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
 
-### Versions in 0.3.1
+### Versions in 0.4.0
 
 | Part | Version |
 |---|---|
@@ -31,8 +32,20 @@ Older versions and checksums are on the [release page](https://github.com/kharma
 > [!WARNING]
 > Back up the SD card first, and remove the propellers. [Before you use it](docs/kharma/GUIDE.md#before-you-use-it) explains the risks and how to
 > go back to EdgeTX.
+>
+> Charge the radio battery before flashing. If power is lost while writing, the radio may not start.
 
 For a first installation, do [all the steps](#first-installation). If you have 0.2.0 or older, the [changelog](docs/kharma/CHANGELOG.md) says which parts changed.
+
+### Radio update page (test version 0.1.0)
+
+A web page that writes the firmware and the SD card from Chrome or Edge, with only the voices and parts you choose. Open
+**<https://kharmafpv.github.io/kharma-fpv/>** (opens after the first deployment). How to use it: [Radio update guide](docs/kharma/RADIO-UPDATE.md).
+
+### If you have 0.3.1: nothing you must do
+
+The firmware, the ELRS settings screen, the images and Model Locator are the same. For the new voice, copy `SOUNDS/english-bella` and
+`kharma-versions.txt` from the SD card zip file, or use the radio update page.
 
 ### If you have 0.3.0: two small files only
 
@@ -45,6 +58,8 @@ You do not need the firmware or the SD card zip file again.
 5. Eject the drive on the computer and unplug USB. **The radio does not show an installation message.**
 6. Open the ELRS settings screen. If the **Exit** row at the bottom shows `Lua r18`, you are done. The firmware is the same, so the `KHARMA FPV` row of the version page still shows 0.3.0.
 
+The other changes up to 0.4.0 are optional.
+
 ### First installation
 
 **1. Back up the SD card.** Connect the radio by USB, choose *USB Storage*, and copy everything to your computer.
@@ -55,7 +70,7 @@ the card, delete it. An SD card reader is much faster than the radio's USB conne
 
 **3. Install the firmware.**
 
-TX16S MK3 and GX15:
+TX16S MK3, GX15 and GX15 Max:
 
 1. Turn the radio off.
 2. Hold both horizontal trims inward (toward each other) and turn the radio on. The bootloader opens.
@@ -103,6 +118,13 @@ The ELRS settings screen has the same design. It is in the SD card content, so t
 
 **Model Locator**, which finds a model by its signal strength, is on the same **Apps** tab.
 
+## Betaflight settings (test version)
+
+Change the PIDs, rates, filters and VTX of a Betaflight aircraft on the radio, also on the TX16S MK3. Checked in the simulator only. It is an
+option of the radio update page and not in the SD card zip file: [Betaflight guide](docs/kharma/BETAFLIGHT.md).
+
+<img src="docs/kharma/images/betaflight/pids-800x480.png" width="400" alt="Betaflight settings screen, PIDs page (simulator)">
+
 ## Screens
 
 ![Default screens, Dark theme](docs/kharma/screens.png)
@@ -118,7 +140,7 @@ GX15 (top) and TX16S MK2 (bottom):
 ## Common settings
 
 - **Theme (Dark / White) and warning screen:** logo at the top left › **Radio Settings** › **Themes** tab (palette icon)
-- **Nine voices:** **SYS** button › **Radio Settings** › **Voice**
+- **Ten voices:** **SYS** button › **Radio Settings** › **Voice**
 
 The menus and controls are the same as in EdgeTX 2.12.5. The [guide](docs/kharma/GUIDE.md) has the differences, the screen and
 voice settings and the supported versions. The [changelog](docs/kharma/CHANGELOG.md) lists the changes in each version.

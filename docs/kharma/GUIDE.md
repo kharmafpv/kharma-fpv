@@ -11,13 +11,15 @@
 |---|---|---|---|
 | RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Used on a radio |
 | RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | **Untested.** Simulator only |
+| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<version>.uf2` | **Untested.** Expected to work: same file as the GX15, only the gimbals and the case differ |
 | RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` | **Untested.** Simulator only |
 | RadioMaster TX16S MK1 (the original TX16S) | 480x272 | `kharma-tx16s-<version>.bin` | **Untested.** Expected to work: EdgeTX has one firmware for the MK1 and MK2 |
 
-The GX15 file has not been tried on a GX15 Max. Do not use these files on any other radio.
+Do not use these files on any other radio.
 
 - **Based on EdgeTX 2.12.5 only.** Fixes and features of newer EdgeTX versions are not included.
 - **Back up first.** Copy the whole SD card, including `MODELS` and `RADIO`, before you install or go back.
+- **Charge the radio battery before flashing.** If power is lost while writing, the radio may not start.
 - **Test with the propellers removed**: switches, arming, failsafe, telemetry and voice alerts.
 - Modified firmware can fail in ways the official release does not. You use it at your own risk.
 - To go back, install the official [EdgeTX 2.12.5](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5) and
@@ -28,10 +30,10 @@ The GX15 file has not been tried on a GX15 Max. Do not use these files on any ot
 | | |
 |---|---|
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV version | **0.3.1**. The version of each part is on the last tab of **Radio Settings** |
+| KHARMA FPV version | **0.4.0**. The version of each part is on the last tab of **Radio Settings** |
 | Base version | **EdgeTX 2.12.5** (tag [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), commit `0ebe2e98b`) |
 | Branches | `main` for releases, `develop` for daily work |
-| Target radios | RadioMaster TX16S MK3. GX15, TX16S MK2 and TX16S MK1 are untested |
+| Target radios | RadioMaster TX16S MK3. GX15, GX15 Max, TX16S MK2 and TX16S MK1 are untested |
 
 ### Why not the latest version?
 
@@ -42,8 +44,8 @@ This is the experience on one radio; the cause has not been identified.
 ## Status
 
 The author uses it on a TX16S MK3. Screens, voices and the ExpressLRS script were checked there. That is one radio
-and a short time, so do your own checks before you fly. The GX15 and TX16S (MK1 and MK2) files have never been installed on a
-radio. The *No SD card* and *Emergency mode* screens were only checked on a computer.
+and a short time, so do your own checks before you fly. The GX15 (and GX15 Max) and TX16S (MK1 and MK2) files have never been
+installed on a radio. The *No SD card* and *Emergency mode* screens were only checked on a computer.
 
 ## Supported versions
 
@@ -76,7 +78,7 @@ Menus, page order, keys and touch gestures work as in EdgeTX 2.12.5. These thing
 | Channel monitor | Output and mixer bars in two colors | One card per channel: white bar for the output, gray bar for the mixer |
 | Statistics | Table and throttle graph | Cards for the times, three timers and the throttle graph |
 | Model list | Border on the model in use | Check mark on the model in use, border on the one you selected |
-| Voice | Language list | Nine voices, listed by folder name (see [Voices](#voices)) |
+| Voice | Language list | Ten voices, listed by folder name (see [Voices](#voices)) |
 | Logo button | EdgeTX logo | KHARMA FPV logo. It still opens the quick menu |
 
 ### Change the theme
@@ -121,7 +123,7 @@ Lua version replaces the built-in one.
 
 ## Voices
 
-Nine voices are included. All of them are 1.2 times faster than normal speech.
+Ten voices are included. All of them are 1.2 times faster than normal speech. `english-bella` is new in 0.4.0.
 
 | Folder | Language | Voice | Effect |
 |---|---|---|---|
@@ -131,6 +133,7 @@ Nine voices are included. All of them are 1.2 times faster than normal speech.
 | `english-mitama` | English | Akatsuki Mitama | None |
 | `english-mitama-computer` | English | Akatsuki Mitama | Ship computer |
 | `english-mitama-radio` | English | Akatsuki Mitama | Radio |
+| `english-bella` | English | Bella | None |
 | `english-bella-computer` | English | Bella | Ship computer |
 | `english-bella-radio` | English | Bella | Radio |
 | `korean-female` | Korean | Female voice | None |
@@ -170,7 +173,7 @@ The folder [`sdcard`](../../sdcard) in this repository and `kharma-sdcard-<versi
 - `SCRIPTS`: the ExpressLRS settings script and Model Locator
 - `kharma-versions.txt`: versions of these parts, shown on the version page
 
-Copying thousands of small sound files over the radio's USB connection is slow: about 270 MB took half an hour.
+Copying many small files over the radio's USB connection can be slow.
 You can leave out the voices you do not want.
 
 ## Apps

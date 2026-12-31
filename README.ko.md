@@ -4,20 +4,21 @@
 
 [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5의 화면을 새로 디자인한 비공식 포크입니다.
 
-## 다운로드 (0.3.1)
+## 다운로드 (0.4.0)
 
 | 조종기 | 받을 파일 | 실제 기기 시험 |
 |---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16smk3-0.3.1.uf2) | **시험함** |
-| RadioMaster GX15 | [**kharma-gx15-0.3.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-gx15-0.3.1.uf2) | **시험 안 함**(시뮬레이터로만 확인) |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin) | **시험 안 함**(시뮬레이터로만 확인) |
-| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.3.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-tx16s-0.3.1.bin)(MK2와 같은 파일) | **시험 안 함**. 예상 지원: EdgeTX가 MK1과 MK2에 같은 펌웨어를 씀 |
-| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.3.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-sdcard-0.3.1.zip) (357 MB) | |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16smk3-0.4.0.uf2) | **0.3.1로 시험함**. 0.4.0은 펌웨어 소스에서 판 번호만 다르고, 이 파일은 조종기에 아직 넣어 보지 않음 |
+| RadioMaster GX15 | [**kharma-gx15-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-gx15-0.4.0.uf2) | **시험 안 함**(시뮬레이터로만 확인) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-gx15-0.4.0.uf2)(GX15와 같은 파일) | **시험 안 함**. 예상 지원: GX15와 짐벌, 외장만 다름 |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.4.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16s-0.4.0.bin) | **시험 안 함**(시뮬레이터로만 확인) |
+| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.4.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16s-0.4.0.bin)(MK2와 같은 파일) | **시험 안 함**. 예상 지원: EdgeTX가 MK1과 MK2에 같은 펌웨어를 씀 |
+| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.4.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-sdcard-0.4.0.zip) (381 MB) | |
 
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
 이전 버전과 체크섬은 [배포 페이지](https://github.com/kharmafpv/kharma-fpv/releases)에 있습니다.
 
-### 0.3.1에 들어 있는 버전
+### 0.4.0에 들어 있는 버전
 
 | 부품 | 버전 |
 |---|---|
@@ -30,8 +31,20 @@
 
 > [!WARNING]
 > 먼저 SD카드를 백업하고, 프로펠러를 빼고 하세요. 책임과 되돌리는 방법은 [사용하기 전에](docs/kharma/GUIDE.ko.md#사용하기-전에)에 있습니다.
+>
+> 펌웨어를 쓰기 전에 조종기 배터리를 충분히 충전하세요. 쓰는 도중 전원이 꺼지면 조종기가 켜지지 않을 수 있습니다.
 
 처음 설치하면 [1번](#처음-설치)부터 모두 합니다. 0.2.0 이하를 쓰고 있다면 [변경 이력](docs/kharma/CHANGELOG.ko.md)에서 바뀐 부품을 확인하세요.
+
+### 조종기 업데이트 페이지 (시험판 0.1.0)
+
+Chrome이나 Edge에서 펌웨어와 SD카드를 넣는 웹 페이지입니다. 음성과 부품을 골라 필요한 것만 넣습니다. 주소는
+**<https://kharmafpv.github.io/kharma-fpv/>** 입니다(첫 배포 뒤에 열림). 쓰는 법: [조종기 업데이트 안내](docs/kharma/RADIO-UPDATE.ko.md).
+
+### 0.3.1을 쓰고 있다면: 꼭 할 일 없음
+
+펌웨어, ELRS 설정 화면, 이미지, Model Locator는 그대로입니다. 새 음성을 쓰려면 SD카드 zip에서 `SOUNDS/english-bella`와 `kharma-versions.txt`를
+복사하거나, 조종기 업데이트 페이지에서 고르세요.
 
 ### 0.3.0을 쓰고 있다면: 작은 파일 2개만
 
@@ -44,6 +57,8 @@
 5. 컴퓨터에서 드라이브를 추출하고 USB를 뽑습니다. **설치 완료 화면은 나오지 않습니다.**
 6. ELRS 설정 화면을 열어 맨 아래 **Exit** 줄에 `Lua r18`이 보이면 끝입니다. 펌웨어는 그대로라서 버전 화면의 `KHARMA FPV` 줄에는 0.3.0이 나옵니다.
 
+0.4.0까지의 다른 변화는 필요할 때만 넣으면 됩니다.
+
 ### 처음 설치
 
 **1. SD카드를 백업합니다.** 조종기를 USB로 연결하고 *USB Storage*를 고른 뒤 전체를 컴퓨터에 복사합니다.
@@ -54,7 +69,7 @@ SD카드 리더기가 훨씬 빠릅니다.
 
 **3. 펌웨어를 설치합니다.**
 
-TX16S MK3와 GX15:
+TX16S MK3, GX15, GX15 Max:
 
 1. 조종기 전원을 끕니다.
 2. 좌우 수평 트림을 모두 안쪽(서로 마주 보는 쪽)으로 민 채 전원을 켭니다. 부트로더 화면이 나옵니다.
@@ -100,6 +115,13 @@ ELRS 설정 화면도 같은 디자인입니다. SD카드 묶음에 들어 있�
 
 신호 세기로 기체를 찾는 **Model Locator**도 같은 **Apps** 탭에 있습니다.
 
+## Betaflight 설정 (시험판)
+
+조종기에서 Betaflight 기체의 PID, 레이트, 필터, VTX를 바꿉니다. TX16S MK3 화면에서도 열립니다. 시뮬레이터로만 확인했습니다. 조종기 업데이트
+페이지에서 고르는 옵션이고 SD카드 zip에는 없습니다: [Betaflight 안내](docs/kharma/BETAFLIGHT.ko.md).
+
+<img src="docs/kharma/images/betaflight/pids-800x480.png" width="400" alt="Betaflight 설정 화면, PID 페이지(시뮬레이터)">
+
 ## 화면
 
 ![기본 화면, Dark 테마](docs/kharma/screens.png)
@@ -115,7 +137,7 @@ GX15(위)와 TX16S MK2(아래):
 ## 자주 쓰는 설정
 
 - **테마(Dark / White), 경고 화면:** 왼쪽 위 로고 › **Radio Settings** › **Themes** 탭(팔레트 아이콘)
-- **음성 9가지:** **SYS** 버튼 › **Radio Settings** › **Voice**
+- **음성 10가지:** **SYS** 버튼 › **Radio Settings** › **Voice**
 
 메뉴와 조작 방법은 EdgeTX 2.12.5와 같습니다. 달라진 점, 화면과 음성 설정, 지원 버전은 [안내](docs/kharma/GUIDE.ko.md)에,
 버전마다 바뀐 점은 [변경 이력](docs/kharma/CHANGELOG.ko.md)에 있습니다.

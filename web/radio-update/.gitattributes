@@ -1,0 +1,3 @@
+# Keep the files exactly as they were released: the patch and the checks depend on it
+parts/** -text
+public/ui/** -text

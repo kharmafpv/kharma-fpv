@@ -1,0 +1,16 @@
+{
+  "firmware": ["tx16smk3.uf2", "gx15.uf2", "tx16s.bin"],
+  "voices": [
+    {"id": "korean-edgetx", "from": "ko", "zip": "https://github.com/EdgeTX/edgetx-sdcard-sounds/releases/download/v2.12.3/edgetx-sdcard-sounds-ko-2.12.3.zip", "sha256": "aabeeaf1c76f9d82285dfa73e1937c36e6718982b4f25a1e2b22aa773f50412d"},
+    {"id": "english-joshua-bardwell", "from": "en", "zip": "https://github.com/EdgeTX/edgetx-sdcard-sounds/releases/download/v2.12.3/edgetx-sdcard-sounds-en_us-joshua-bardwell-2.12.3.zip", "sha256": "9831e862703693486b390a00afcdc9ec0469f4e0997ce11527f633f4deee3629"},
+    {"id": "english-glados", "from": "en", "zip": "https://github.com/EdgeTX/edgetx-sdcard-sounds/releases/download/v2.12.3/edgetx-sdcard-sounds-en_gb-glados-2.12.3.zip", "sha256": "7264f498b9b189fcf008779c2f66e59e883dc156e4c10587d9764cd71cc67298"}
+  ],
+  "parts": [
+    {"to": "base/c800x480", "zip": "https://github.com/EdgeTX/edgetx-sdcard/releases/download/v2.12.3/c800x480.zip", "sha256": "d28879858832d3152ace45fc94eb9b182fc0eddefc730d33eb31e41c822aa62f"},
+    {"to": "base/c480x320", "zip": "https://github.com/EdgeTX/edgetx-sdcard/releases/download/v2.12.3/c480x320.zip", "sha256": "98a169823fa28ec1b0b628b8cb1354c034257e501a738f338b4c4708e47e7cb1"},
+    {"to": "base/c480x272", "zip": "https://github.com/EdgeTX/edgetx-sdcard/releases/download/v2.12.3/c480x272.zip", "sha256": "b116f3875a3d82e4da18d9b4a4da77a2555596e14039bd7184e790354acf48dc"},
+    {"to": "elrs/v1.2.0", "zip": "https://github.com/ExpressLRS/Lua/releases/download/v1.2.0/expresslrs-lua-v1.2.0.zip", "sha256": "91999bb00203ce23ea4073fec557901616e01ee766d66c67529a93ed25b65d84"},
+    {"to": "elrs/legacy", "zip": "https://github.com/ExpressLRS/Lua/releases/download/v1.2.0/expresslrs-lua-legacy.zip", "sha256": "f4d0a92c0355a367614c76ba33bf70ac9cc74193990aaea4e0cff6ae4c03ffbb"},
+    {"to": "betaflight/v1.8.0", "from": "obj", "zip": "https://github.com/betaflight/betaflight-tx-lua-scripts/releases/download/1.8.0/betaflight-tx-lua-scripts_1.8.0.zip", "sha256": "79406ddbfefe68971eaff2746c2e57c9347829bd406f8d43c313995a4c8370ac"}
+  ]
+}
