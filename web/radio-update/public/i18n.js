@@ -741,7 +741,7 @@ const en = {
 
 export const TEXT = { ko, en };
 const saved = () => { try { return localStorage.getItem("kharma-lang"); } catch { return null; } };
-export let lang = TEXT[saved()] ? saved() : /^ko\b/i.test(navigator.language) ? "ko" : "en";
+export let lang = TEXT[saved()] ? saved() : "ko"; // 처음 열면 한국어, 고른 언어는 기억
 
 export const has = (key) => key in TEXT[lang];
 export function t(key, ...args) {
