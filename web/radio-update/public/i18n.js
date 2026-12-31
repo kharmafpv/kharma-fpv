@@ -1,5 +1,5 @@
 // 화면의 모든 문구. ko와 en의 이름(key)은 같아야 함. 값은 글자, 또는 값을 받아 글자를 돌려주는 함수.
-export const VERSION = "0.2.0"; // 「조종기 업데이트」 페이지의 판. 바꾸면 저장소 docs/kharma/VERSIONS.md도 맞춤
+export const VERSION = "0.3.0"; // 「조종기 업데이트」 페이지의 판. 바꾸면 저장소 docs/kharma/VERSIONS.md도 맞춤
 // 주의와 라이선스 문구는 저장소의 README, GUIDE(ko, en), docs/kharma/licenses/README.md에서 옮김
 const REPO = "https://github.com/kharmafpv/kharma-fpv/blob/main";
 const a = (href, text) => `<a href="${href}" target="_blank" rel="noreferrer">${text}</a>`;
@@ -21,7 +21,7 @@ const ko = {
   "warn.risk": "<b>사용에 따른 책임은 사용자에게 있습니다</b> — 수정한 펌웨어에는 공식 배포판에 없는 문제가 생길 수 있습니다. 어떤 보증도 하지 않습니다.",
   "more.title": "시험 상태와 되돌리는 방법",
   "more.body": `<table><thead><tr><th>조종기</th><th>실제 기기 시험</th></tr></thead><tbody>
-    <tr><td>RadioMaster TX16S MK3</td><td>시험함</td></tr>
+    <tr><td>RadioMaster TX16S MK3</td><td>시험함(0.5.0)</td></tr>
     <tr><td>RadioMaster TX16S MK2</td><td class="bad">시험 안 함</td></tr>
     <tr><td>RadioMaster TX16S MK1</td><td class="bad">시험 안 함(예상 지원)</td></tr>
     <tr><td>RadioMaster GX15 Max</td><td class="bad">시험 안 함(예상 지원)</td></tr>
@@ -169,16 +169,28 @@ const ko = {
   "bf.official": "Betaflight 공식<br><small>원본 그대로, 버튼으로만 조작합니다. TX16S MK3에서는 열리지 않고, 1.7.0 이하는 TX16S MK2와 MK1에서만 열립니다.</small>",
   "bf.none": "넣지 않음",
   "bf.note": `조종기에서 PID, 레이트, 필터, VTX를 바꿉니다. ExpressLRS 2.0.1 이상과 텔레메트리가 필요합니다. 처음 한 번은 준비만 하고 닫히니 다시 여세요. 출처: ${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases", "betaflight-tx-lua-scripts")} · GPL-3.0 · ${a("betaflight/SOURCE.md", "이용 조건")}`,
+  /* 내 로고 */
+  "logo.h": "내 로고",
+  "logo.how": "조종기에 나오는 KHARMA 로고 3개를 내 그림으로 바꿉니다. 그림을 고른 뒤 끌어서 옮기고 확대해 자르세요. 틀 안이 그대로 조종기에 나옵니다.",
+  "logo.model": "기종 (로고의 크기)",
+  "logo.splash": "시작 화면", "logo.menu": "메뉴 버튼 (왼쪽 위)", "logo.quick": "빠른 메뉴",
+  "logo.add": "그림 고르기", "logo.fix": "기본 로고로", "logo.undo": "SD카드의 로고 그대로", "logo.zoom": "확대", "logo.real": "실제 크기",
+  "logo.base": "기본 로고", "logo.card": "SD카드에 있는 내 로고", "logo.new": "넣을 로고", "logo.reset": "넣을 때 내 로고를 지웁니다",
+  "logo.wrong": "크기가 이 기종과 달라 기본 로고가 나옵니다",
+  "logo.err.empty": "그림에서 모양을 찾을 수 없습니다. 바탕이 투명하거나 한 가지 색인 그림을 쓰세요.",
+  "logo.note": "메뉴 버튼과 빠른 메뉴는 테마 색으로 칠하므로 모양만 쓰고, 한 가지 색 바탕은 지웁니다. 펌웨어 0.6.0부터 나옵니다. 그림은 SD카드에 넣으므로 펌웨어를 업데이트해도 남습니다. 서버로 보내지 않습니다.",
+  "usage.logo": "내 로고의 빨간 안내를 확인하세요",
+  "item.logo": (x) => `로고 · ${x}`,
+
   "images.h": "모델 이미지",
   "images.how": "넣을 묶음을 고르세요. 이미 SD카드에 있는 이미지는 지우지 않습니다.",
   "mine.h": "내 이미지",
   "mine.how": "PC의 그림을 끌어다 놓거나 고르세요. 이 브라우저 안에서 PNG로 바꿔 SD카드에 바로 넣고, 서버로 보내지 않습니다.",
   "mine.add": "내 이미지 더하기",
   "mine.use": "모델 이미지는 조종기의 모델 설정 › 모델 이미지에서 고릅니다. 이름은 영문, 숫자, _ -로 10글자까지입니다.",
-  "mine.screen": "기종 (시작·종료 화면의 크기)",
+  "mine.screen": "기종 (종료 화면의 크기)",
   "mine.kind": "종류",
   "mine.kind.model": "모델 이미지",
-  "mine.kind.splash": "시작 화면",
   "mine.kind.shutdown": "종료 화면",
   "mine.name": "파일 이름",
   "mine.remove": (f) => `빼기: ${f}`,
@@ -192,7 +204,7 @@ const ko = {
   "mine.err.name": (n) => `이름은 영문, 숫자, _ -로 ${n}글자까지 쓰세요.`,
   "mine.err.reserved": (n) => `「${n}」은 모델 이미지 이름으로 쓸 수 없습니다.`,
   "mine.err.twice": "내 이미지 중에 같은 이름이 있습니다.",
-  "mine.err.one": "시작 화면과 종료 화면은 하나씩만 넣을 수 있습니다.",
+  "mine.err.one": "종료 화면은 하나만 넣을 수 있습니다.",
   "mine.err.kharma": "고른 KHARMA 이미지와 이름이 같습니다.",
   "mine.err.model": "기종을 고르세요.",
   "usage.mine": "내 이미지의 빨간 안내를 확인하세요",
@@ -217,7 +229,7 @@ const ko = {
   "scope.settings": "설정과 모델만 (<code>RADIO</code>, <code>MODELS</code>)",
   "scope.warn": "모두 지우면 설정과 모델 말고는 이 백업으로 되돌릴 수 없습니다.",
   "wipe": "모두 지우고 넣기<br><small>포맷 대신 파일을 모두 지웁니다. 켜면 넣을 범위가 「전체」로 바뀝니다.</small>",
-  "keep": "조종기 설정과 모델은 남기기<br><small>끄면 스틱 보정값과 모델까지 지워집니다.</small>",
+  "keep": "조종기 설정과 모델, 내 로고는 남기기<br><small>끄면 스틱 보정값과 모델, 내 로고까지 지워집니다.</small>",
   "skip": "이미 있는 파일 건너뛰기<br><small>이름과 크기가 같은 파일은 지우지도 쓰지도 않습니다. 내용은 비교하지 않으므로, 크기가 같은 옛 파일은 그대로 남습니다.</small>",
   "lanes": "동시 처리<br><small>SD카드에 한꺼번에 쓰고 지우는 파일 수입니다. 자동은 속도를 보며 1~8개로 맞춥니다.</small>", "lanes.auto": "자동 (추천)", "lanes.now": (n) => `동시 ${n}개`, "lanes.files": (n) => `초당 ${n}개`,
   "err.check": (n) => `넣은 뒤 확인하니 없거나 크기가 다른 파일이 ${n}개 있습니다.`,
@@ -256,7 +268,7 @@ const ko = {
   "pending.write": (w) => `${w}에 시작한 넣기가 끝나지 않았습니다. 같은 SD카드로 「이어서 넣기」를 누르면 남은 것만 넣습니다.`,
   "pending.off": "백업은 이미 했거나 하지 않기로 해서 꺼 두었습니다.",
   "pending.off.erased": "이미 지웠으므로 백업과 「모두 지우고 넣기」는 꺼 두었습니다.",
-  "pending.mine": (n) => `내 이미지 ${n}개는 새로 고치면서 빠졌습니다. 다시 더해 주세요.`,
+  "pending.mine": (n) => `내 이미지와 로고 ${n}개는 새로 고치면서 빠졌습니다. 다시 더해 주세요.`,
   "pending.drop": "이어서 하지 않기",
   "newer": "새 판이 있습니다. 새로 고치면 새 파일로 넣습니다.", "newer.go": "새로 고침",
   "err.newer": "이 페이지를 연 뒤 서버의 파일이 새 판으로 바뀌었습니다. 페이지를 새로 고친 뒤 다시 하세요.",
@@ -291,7 +303,7 @@ const ko = {
   "usage.counting": "SD카드 사용량을 세는 중",
   "usage.failed": "SD카드 사용량을 읽지 못했습니다",
   "usage.after": (x, y) => `넣은 뒤 SD카드 전체 약 ${x} (지금 ${y})`,
-  "usage.wipe.keep": "모두 지우기: 설정과 모델만 남기고 지운 뒤 넣습니다.",
+  "usage.wipe.keep": "모두 지우기: 설정과 모델, 내 로고만 남기고 지운 뒤 넣습니다.",
   "usage.wipe.all": "모두 지우기: 설정과 모델까지 지운 뒤 넣습니다.",
   "usage.wipe.no": "지우지 않음: 이름이 같은 파일은 바꾸고 나머지는 그대로 둡니다. 카드에 있던 것을 끄면 그것만 지웁니다.",
   "usage.wiped": (x) => ` 지워지는 용량 약 ${x}.`,
@@ -316,7 +328,7 @@ const ko = {
   "left.sec": (n) => `약 ${n}초 남음`, "left.min": (n) => `약 ${n}분 남음`,
   "sd.check": (i, n) => `넣은 파일 확인 중 ${i} / ${n}`,
   "sd.ask": (n) => `「${n}」의 파일을 지울까요?`,
-  "sd.ask.keep": "RADIO와 MODELS(설정, 모델)는 남기고 나머지를 모두 지웁니다.",
+  "sd.ask.keep": "RADIO와 MODELS(설정, 모델), 내 로고는 남기고 나머지를 모두 지웁니다.",
   "sd.ask.same": (n) => `이름과 크기가 같은 파일 ${n}개는 지우지 않고 그대로 둡니다.`,
   "sd.ask.all": "조종기 설정, 스틱 보정값, 모델까지 모두 지웁니다.",
   "sd.ask.nobackup": "백업하지 않았습니다. 되돌릴 수 없습니다.",
@@ -393,7 +405,7 @@ const en = {
   "warn.risk": "<b>You use it at your own risk</b> — Modified firmware can fail in ways the official release does not. It comes with no warranty.",
   "more.title": "Test status and how to go back",
   "more.body": `<table><thead><tr><th>Radio</th><th>Tested on a real device</th></tr></thead><tbody>
-    <tr><td>RadioMaster TX16S MK3</td><td>Yes</td></tr>
+    <tr><td>RadioMaster TX16S MK3</td><td>Yes (0.5.0)</td></tr>
     <tr><td>RadioMaster TX16S MK2</td><td class="bad">No</td></tr>
     <tr><td>RadioMaster TX16S MK1</td><td class="bad">No (expected to work)</td></tr>
     <tr><td>RadioMaster GX15 Max</td><td class="bad">No (expected to work)</td></tr>
@@ -538,16 +550,28 @@ const en = {
   "bf.official": "Betaflight official<br><small>The unchanged original, controlled with the buttons only. Does not open on the TX16S MK3. Versions 1.7.0 and older open only on the TX16S MK2 and MK1.</small>",
   "bf.none": "Do not write",
   "bf.note": `Changes PIDs, rates, filters and VTX from the radio. Needs ExpressLRS 2.0.1 or newer and telemetry. The first start only prepares the files and closes, so open it again. Source: ${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases", "betaflight-tx-lua-scripts")} · GPL-3.0 · ${a("betaflight/SOURCE.en.md", "Terms")}`,
+  /* My logos */
+  "logo.h": "My logos",
+  "logo.how": "Replace the three KHARMA logos on the radio with your own pictures. Choose a picture, then drag to move it and zoom to crop. The radio shows exactly what is inside the frame.",
+  "logo.model": "Radio (size of the logos)",
+  "logo.splash": "Start screen", "logo.menu": "Menu button (top left)", "logo.quick": "Quick menu",
+  "logo.add": "Choose picture", "logo.fix": "Use default logo", "logo.undo": "Keep the logo on the card", "logo.zoom": "Zoom", "logo.real": "Actual size",
+  "logo.base": "Default logo", "logo.card": "Your logo on the SD card", "logo.new": "Will be written", "logo.reset": "Your logo will be deleted when you write",
+  "logo.wrong": "The size does not match this radio, so the default logo is shown",
+  "logo.err.empty": "No shape found in this picture. Use one with a transparent or single-color background.",
+  "logo.note": "The menu button and the quick menu use the theme color, so only the shape is used and a single-color background is removed. They need firmware 0.6.0 or later. The pictures are stored on the SD card and stay after a firmware update. Nothing is sent to the server.",
+  "usage.logo": "Check the red notes of your logos",
+  "item.logo": (x) => `Logo · ${x}`,
+
   "images.h": "Model images",
   "images.how": "Choose the sets to write. Images already on the SD card are not deleted.",
   "mine.h": "My images",
   "mine.how": "Drop pictures from this computer here or choose them. They are converted to PNG in this browser and written straight to the SD card. Nothing is sent to the server.",
   "mine.add": "Add my images",
   "mine.use": "Select a model image on the radio in Model settings › Model image. Names can have up to 10 letters, digits, _ or -.",
-  "mine.screen": "Radio (size of the start and shutdown screens)",
+  "mine.screen": "Radio (size of the shutdown screen)",
   "mine.kind": "Type",
   "mine.kind.model": "Model image",
-  "mine.kind.splash": "Start screen",
   "mine.kind.shutdown": "Shutdown screen",
   "mine.name": "File name",
   "mine.remove": (f) => `Remove: ${f}`,
@@ -561,7 +585,7 @@ const en = {
   "mine.err.name": (n) => `Use up to ${n} letters, digits, _ or - in the name.`,
   "mine.err.reserved": (n) => `"${n}" cannot be the name of a model image.`,
   "mine.err.twice": "Another image of yours has the same name.",
-  "mine.err.one": "There can be only one start screen and one shutdown screen.",
+  "mine.err.one": "There can be only one shutdown screen.",
   "mine.err.kharma": "A chosen KHARMA image has the same name.",
   "mine.err.model": "Choose your radio.",
   "usage.mine": "Check the red notes of your images",
@@ -586,7 +610,7 @@ const en = {
   "scope.settings": "Settings and models only (<code>RADIO</code>, <code>MODELS</code>)",
   "scope.warn": "If you erase everything, this backup can restore only settings and models.",
   "wipe": "Erase everything first<br><small>Deletes all files instead of formatting. Turning this on changes \"What to write\" to \"Everything\".</small>",
-  "keep": "Keep radio settings and models<br><small>If off, stick calibration and models are deleted too.</small>",
+  "keep": "Keep radio settings, models and my logos<br><small>If off, stick calibration, models and your logos are deleted too.</small>",
   "skip": "Skip files that are already there<br><small>Files with the same name and size are neither erased nor written. The content is not compared, so an old file of the same size stays.</small>",
   "lanes": "Files at once<br><small>How many files are written or erased on the SD card at the same time. Automatic adjusts from 1 to 8 by speed.</small>", "lanes.auto": "Automatic (recommended)", "lanes.now": (n) => `${n} at once`, "lanes.files": (n) => `${n} files/s`,
   "err.check": (n) => `After writing, ${n} files are missing or have the wrong size.`,
@@ -625,7 +649,7 @@ const en = {
   "pending.write": (w) => `The write started on ${w} did not finish. Press \"Continue writing\" with the same SD card to write only the rest.`,
   "pending.off": "The backup is off because it was already done or you chose not to make one.",
   "pending.off.erased": "The card is already erased, so the backup and \"Erase everything first\" are off.",
-  "pending.mine": (n) => `Your ${n} own images were lost when the page was reloaded. Add them again.`,
+  "pending.mine": (n) => `Your ${n} own images and logos were lost when the page was reloaded. Add them again.`,
   "pending.drop": "Do not continue",
   "newer": "A new version is available. Reload to write the new files.", "newer.go": "Reload",
   "err.newer": "The files on the server changed to a new version after you opened this page. Reload the page and try again.",
@@ -659,7 +683,7 @@ const en = {
   "usage.counting": "Counting the files on the SD card",
   "usage.failed": "Could not read the used space of the SD card",
   "usage.after": (x, y) => `SD card total after writing: about ${x} (now ${y})`,
-  "usage.wipe.keep": "Erase first: everything except settings and models is deleted before writing.",
+  "usage.wipe.keep": "Erase first: everything except settings, models and your logos is deleted before writing.",
   "usage.wipe.all": "Erase first: everything including settings and models is deleted before writing.",
   "usage.wipe.no": "No erase: files with the same name are replaced, the rest stays. If you turn off a part that was on the card, only that part is deleted.",
   "usage.wiped": (x) => ` Space freed: about ${x}.`,
@@ -683,7 +707,7 @@ const en = {
   "left.sec": (n) => `about ${n} s left`, "left.min": (n) => `about ${n} min left`,
   "sd.check": (i, n) => `Checking the written files ${i} / ${n}`,
   "sd.ask": (n) => `Erase the files on "${n}"?`,
-  "sd.ask.keep": "Everything except RADIO and MODELS (settings and models) will be deleted.",
+  "sd.ask.keep": "Everything except RADIO and MODELS (settings and models) and your logos will be deleted.",
   "sd.ask.same": (n) => `${n} files with the same name and size stay as they are.`,
   "sd.ask.all": "Everything will be deleted, including radio settings, stick calibration and models.",
   "sd.ask.nobackup": "There is no backup. This cannot be undone.",

@@ -1,5 +1,6 @@
 // 고른 SD카드에 무엇이 들어 있는지 읽음. 폴더 목록과 작은 파일만 보므로 금방 끝남
 import * as core from "./core.js";
+import { paths as logos } from "./logo.js";
 const BOARDS = { tx16smk3: ["tx16smk3"], gx15: ["gx15", "gx15-max"], tx16s: ["tx16s-mk2", "tx16s-mk1"] }; // radio.yml의 board. 파일이 같은 기종은 구별되지 않음
 // 한 부품이 차지하는 폴더나 파일: SCRIPTS/TOOLS/x, WIDGETS/x처럼 다른 것과 섞이지 않는 가장 위
 export function tops(paths) {
@@ -44,7 +45,7 @@ export async function read(root, known) {
     others: {
       widgets: own(widgets, "WIDGETS"), themes: own(themes, "THEMES"),
       tools: own(tools, "SCRIPTS/TOOLS", (x) => x.dir || /\.lua$/i.test(x.name)).concat(elrsText && !/KHARMA/.test(elrsText) ? ["elrsV3.lua"] : []),
-      images: images.filter((x) => !x.dir && /\.(png|bmp|jpe?g)$/i.test(x.name) && !ourImages.has(x.name.toLowerCase())).map((x) => x.name),
+      images: images.filter((x) => !x.dir && /\.(png|bmp|jpe?g)$/i.test(x.name) && !ourImages.has(x.name.toLowerCase()) && !logos.includes(`IMAGES/${x.name.toLowerCase()}`)).map((x) => x.name),
     },
   };
 }

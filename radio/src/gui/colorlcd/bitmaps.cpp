@@ -19,12 +19,13 @@
  * GNU General Public License for more details.
  */
 
-// Modified by KHARMA FPV, 2026-12-25: interface redesign
+// Modified by KHARMA FPV, 2027-01-01: interface redesign, logos from the SD card
 
 #include "bitmaps.h"
 
 #include "lz4/lz4.h"
 #include "edgetx_helpers.h"
+#include "sdcard.h"
 
 LZ4BitmapBuffer::LZ4BitmapBuffer(uint8_t format) :
     BitmapBuffer(format, 0, 0, nullptr)
@@ -507,12 +508,36 @@ static const _BuiltinIcon _builtinIcons[EDGETX_ICONS_COUNT] __FLASH = {
 
 static MaskBitmap* _builtinIconsDecompressed[EDGETX_ICONS_COUNT] = {0};
 
+// A logo from the SD card in place of the built-in one: black on white, in the
+// size of the built-in logo. Any other size (card of another radio) is not used.
+static MaskBitmap* _logoFromSD(const char* filename, const uint8_t* builtin)
+{
+  if (!sdMounted()) return nullptr;
+
+  auto bm = BitmapBuffer::loadBitmap(filename, BMP_RGB565);
+  if (!bm) return nullptr;
+
+  MaskBitmap* mask = nullptr;
+  auto size = (const uint16_t*)builtin;
+  if (bm->width() == size[0] && bm->height() == size[1]) {
+    size_t len;
+    mask = bm->to8bitMask(&len);
+  }
+  delete bm;
+  return mask;
+}
+
 const MaskBitmap* getBuiltinIcon(EdgeTxIcon id)
 {
   // Icons are stored LZ4 compressed and de-compresssed on first use
   if (_builtinIconsDecompressed[id] == nullptr) {
-    _builtinIconsDecompressed[id] =
-        _decompressed_mask(_builtinIcons[id].lz4_compressed_bitmap);
+    auto lz4 = _builtinIcons[id].lz4_compressed_bitmap;
+    MaskBitmap* logo = nullptr;
+    if (id == ICON_EDGETX)
+      logo = _logoFromSD(BITMAPS_PATH "/" LOGO_MENU_FILE, lz4);
+    else if (id == ICON_TOP_LOGO)
+      logo = _logoFromSD(BITMAPS_PATH "/" LOGO_QUICK_FILE, lz4);
+    _builtinIconsDecompressed[id] = logo ? logo : _decompressed_mask(lz4);
   }
 
   return _builtinIconsDecompressed[id];

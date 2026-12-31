@@ -1,6 +1,7 @@
 import * as core from "./core.js";
 import * as cards from "./card.js";
 import * as listen from "./listen.js";
+import * as logo from "./logo.js";
 import * as mine from "./mine.js";
 import * as work from "./work.js";
 import { fail, has, lang, onLang, put, render, setLang, t } from "./i18n.js";
@@ -128,6 +129,7 @@ function plan() {
   for (const g of groups) add(2, t("item.image", groupName(g)), g.files, "sdcard/");
   // 내 이미지는 url 대신 브라우저에 있는 내용(data)을 씀
   for (const j of mine.jobs()) files.set(j.path, { rank: 2, item: t("item.image", t("mine.h")), ...j });
+  for (const j of logo.jobs()) files.set(j.path, { rank: 2, item: t("item.logo", j.name), ...j });
   if (groups.length) add(SMALL, small, [parts.imagesReadme], "sdcard/");
   for (const v of chosen()) {
     if (officialVoice(v)) add(0, t("item.voice", voiceName(v)), officialVoice(v).files, "voices/", "", "SOUNDS/");
@@ -156,14 +158,14 @@ function showUsage() {
   $("usage-rows").replaceChildren(...[...rows].sort((a, b) => a[1][0].rank - b[1][0].rank).map(([n, f]) => [n, grows(f)]).filter(([, size]) => size || !diff).map(([n, size]) => row(n, size)), ...drops.map(([r, size]) => row(t("usage.drop", r.label), diff ? `−${mb1(size)}` : t("usage.counting"))), row(t("usage.sum"), diff ? t("usage.diff", mb1(total), mb1(less)) : total, true));
   put($("need"), diff ? t("usage.diff", mb1(total), mb1(less)) : t("about", mb1(total)));
   const wipe = $("wipe").checked, keep = $("keep").checked;
-  let after = !usable().length ? t("usage.novoice") : full() && !sdModel() ? t("usage.nomodel") : !mine.ready() ? t("usage.mine") : !card ? t("usage.nocard") : "";
+  let after = !usable().length ? t("usage.novoice") : full() && !sdModel() ? t("usage.nomodel") : !mine.ready() ? t("usage.mine") : !logo.ready() ? t("usage.logo") : !card ? t("usage.nocard") : "";
   let wipeText = wipe ? (keep ? t("usage.wipe.keep") : t("usage.wipe.all")) : t("usage.wipe.no");
   if (busy) after = "";
   else if (card && onCardNow === null) after ||= t("usage.counting");
   else if (card && onCardNow === "failed") after ||= t("usage.failed");
   else if (card) {
     const sum = (m) => core.onCard([...m.values()].map((size) => ({ size })));
-    const left = new Map([...onCardNow].filter(([p]) => !wipe || (keep && core.KEEP.includes(p.split("/")[0].toUpperCase()))));
+    const left = new Map([...onCardNow].filter(([p]) => !wipe || (keep && (core.KEEP.includes(p.split("/")[0].toUpperCase()) || logo.keeps().includes(p)))));
     if (wipe) wipeText += t("usage.wiped", mb1(sum(onCardNow) - sum(left)));
     for (const p of [...elrsLeftovers(elrsPick()), ...bfLeftovers(), ...removals().flatMap((r) => r.paths)]) for (const k of [...left.keys()]) if (k === p.toLowerCase() || k.startsWith(p.toLowerCase() + "/")) left.delete(k);
     for (const j of jobs) left.set(j.path.toLowerCase(), j.size);
@@ -200,8 +202,10 @@ let found = null, synced = false;
 const usable = () => [...chosen(), ...(found && !$("wipe").checked ? found.otherVoices : [])]; // 조종기에서 쓸 수 있는 음성: 고른 것과 카드에만 있는 것
 // 카드에 있던 것 중 끈 것. paths는 폴더나 파일
 function removals() {
-  if (!found || !synced || $("wipe").checked) return [];
+  if (!found || $("wipe").checked) return [];
   const out = [], add = (label, paths, key) => out.push({ label, paths, key });
+  for (const r of logo.resets()) add(t("item.logo", r.label), [r.path]);
+  if (!synced) return out;
   for (const v of found.voices) if (!chosen().includes(v)) add(t("item.voice", voiceName(v)), [`SOUNDS/${v}`]);
   // 「넣지 않음」으로 바꾸면 카드의 ELRS 화면을 모두, 다른 것으로 바꾸면 있던 것만
   if (found.elrs !== "none" && elrsPick() !== found.elrs) add(t(`item.elrs.${found.elrs}`), cards.tops((elrsPick() === "none" ? Object.values(parts.elrs).flat() : parts.elrs[found.elrs]).map((f) => f.path.replace(VERSION_DIR, ""))), elrsPick() === "none" && "elrs-script");
@@ -235,9 +239,10 @@ function sync() {
   if (f.kharma && f.active && usable().includes(f.active)) $("active").value = f.active;
   return settings() !== before;
 }
-async function readCard() {
+async function readCard(done = false) {
   found = null; synced = false;
   found = await cards.read(card, parts);
+  await logo.readCard(card, done);
   cardVersions = found.versions;
 }
 function showFound() {
@@ -293,7 +298,8 @@ const missing = (s) =>
   : s === "fw" ? (!fwModel() ? [() => t("model.pick"), "fw-model"] : null)
   : !usable().length ? [() => t("usage.novoice"), "voices"]
   : full() && !sdModel() ? [() => t("usage.needmodel"), "sd-model"]
-  : !mine.ready() ? [() => t("usage.mine"), "my-drop"] : null;
+  : !mine.ready() ? [() => t("usage.mine"), "my-drop"]
+  : !logo.ready() ? [() => t("usage.logo"), "logo-box"] : null;
 function tell(s) {
   const m = missing(s);
   if (!m) return false;
@@ -306,11 +312,11 @@ let pending = null, reloaded = false;
 let mineScreen = "";
 function refresh() {
   if (!parts) return;
-  // 기종이 바뀌면 시작과 종료 화면을 그 화면 크기로 다시 만듦
-  $("my-model").value = $("sd-model").value;
+  // 기종이 바뀌면 종료 화면과 로고를 그 화면 크기로 다시 만듦
+  $("my-model").value = $("logo-model").value = $("sd-model").value;
   $("my-screen").hidden = !mine.needsScreen();
-  if (mineScreen !== (sdModel()?.screen ?? "")) { mineScreen = sdModel()?.screen ?? ""; mine.reconvert(); }
-  mine.update();
+  if (mineScreen !== (sdModel()?.screen ?? "")) { mineScreen = sdModel()?.screen ?? ""; mine.reconvert(); logo.reconvert(); }
+  mine.update(); logo.update();
   const v = usable(), before = $("active").value;
   $("active").replaceChildren(...v.map((n) => new Option(voiceName(n), n)));
   if (v.includes(before)) $("active").value = before;
@@ -344,7 +350,7 @@ function refresh() {
   $("go-sd").classList.toggle("main", nextUp);
   $("fw-pick").disabled = !canWrite || busy;
   $("sd-pick").disabled = !canWrite || busy;
-  for (const i of document.querySelectorAll("#sd input:not([type=text]), #sd-model, #lanes, #my-model, #my-add, #fw-model, #fw-version, #elrs-version, #bf-version, nav button, #go-sd, #go-fw")) i.disabled = busy;
+  for (const i of document.querySelectorAll("#sd input:not([type=text]), #sd-model, #lanes, #my-model, #logo-model, #my-add, #fw-model, #fw-version, #elrs-version, #bf-version, nav button, #go-sd, #go-fw")) i.disabled = busy;
 }
 
 async function run(task) {
@@ -417,7 +423,7 @@ async function pickSave(options) {
 
 $("sd-go").onclick = async () => {
   if (busy) return;
-  await mine.settled();
+  await Promise.all([mine.settled(), logo.settled()]);
   if (busy || tell("sd")) return;
   let changed = false;
   await run(async () => { if (!card) changed = await pickCard(); });
@@ -441,7 +447,7 @@ $("lanes").onchange = () => { try { localStorage.setItem(LANES, $("lanes").value
 const laneText = (tune, erasing) => { const n = tune.limit, s = tune.speed(); return () => `${t("lanes.now", n)}${!s ? "" : ` · ${erasing ? t("lanes.files", Math.round(s.files)) : `${mb1(s.bytes)}/s`}`}`; };
 const snapshot = () => ({
   voices: chosen(), active: $("active").value, elrs: elrsPick(), elrsVersion: officialVersion("elrs"), bf: bfPick(), bfVersion: officialVersion("bf"), groups: pickedGroups().map((g) => g.name), range: full() ? "full" : "kharma", model: $("sd-model").value,
-  scope: document.querySelector("[name=scope]:checked").value, mine: mine.count(), ...Object.fromEntries(["locator", "backup", "wipe", "keep", "skip"].map((i) => [i, $(i).checked])),
+  scope: document.querySelector("[name=scope]:checked").value, mine: mine.count() + logo.count(), ...Object.fromEntries(["locator", "backup", "wipe", "keep", "skip"].map((i) => [i, $(i).checked])),
 });
 function keepPending() {
   const { got, saved, ...rest } = pending;
@@ -491,7 +497,7 @@ async function writeCard() {
   scanId++;
   $("usage-more").open = false;
   done("sd", false);
-  const wipe = $("wipe").checked, keep = $("keep").checked, skip = $("skip").checked, elrs = elrsPick(), active = $("active").value, screen = full() ? sdModel().screen : null, images = pickedGroups(), myCount = mine.count();
+  const wipe = $("wipe").checked, keep = $("keep").checked, skip = $("skip").checked, elrs = elrsPick(), active = $("active").value, screen = full() ? sdModel().screen : null, images = pickedGroups(), myCount = mine.count(), logos = logo.jobs().map((j) => t("item.logo", j.name));
   const jobs = plan(), again = !wipe && pending?.phase === "write" ? pending : null, settingsOnly = document.querySelector("[name=scope]:checked").value === "settings";
   // 끈 것 지우기. 지우다 멈춘 것을 이어서 할 때는 그때 정한 것
   const drops = wipe ? [] : again ? again.drops ?? [] : pending?.drops?.length ? pending.drops : removals(), dropActive = found?.active && synced && !wipe && !usable().includes(found.active) ? voiceName(found.active) : null;
@@ -559,7 +565,7 @@ async function writeCard() {
       log(() => t("log.diff", jobs.length, had.size, jobs.length - had.size));
       lap("diff");
     }
-    const todo = jobs.filter((j) => !had.has(j)), size = todo.reduce((n, j) => n + j.size, 0), skipped = had.size, same = new Set([...had].map((j) => j.path.toLowerCase()));
+    const todo = jobs.filter((j) => !had.has(j)), size = todo.reduce((n, j) => n + j.size, 0), skipped = had.size, same = new Set([...[...had].map((j) => j.path.toLowerCase()), ...(keep ? logo.keeps() : [])]);
     if (wipe) {
       step = "erase";
       work.go("erase", () => t("work.confirm"));
@@ -623,11 +629,11 @@ async function writeCard() {
     lap("check");
     const sec = (performance.now() - t0) / 1000;
     log(() => t("log.time", spent.map(([k, s]) => `${t(`work.step.${k}`)} ${s.toFixed(1)}`).join(", "), lanes.map(([k, n]) => `${t(`work.step.${k}`)} ${n}`).join(", ")));
-    log(() => t("log.sd.done", todo.length, sec.toFixed(0), screen ? t("log.range.full", screen) : t("log.range.kharma"), active, elrs, bfPick(), [...images.map(groupName), ...(myCount ? [t("images.count", t("mine.h"), myCount)] : [])].join(", ")), "good");
+    log(() => t("log.sd.done", todo.length, sec.toFixed(0), screen ? t("log.range.full", screen) : t("log.range.kharma"), active, elrs, bfPick(), [...images.map(groupName), ...(myCount ? [t("images.count", t("mine.h"), myCount)] : []), ...logos].join(", ")), "good");
     done("sd", true);
     $("backup").checked = now.ui.backup;
     forget(); received = new Map();
-    await readCard(); sync(); // 다음에는 지금 카드와 견줌
+    await readCard(true); sync(); // 다음에는 지금 카드와 견줌
     work.end(left.length ? "warn" : "done", () => (left.length ? t("sd.done.bad", left.length) : t("sd.done")), { next: savedAt(saved), bad: { title: () => t("work.bad.erase", left.length), paths: left.map((b) => b.path) } });
   } catch (e) {
     if (e.stopped) { log(() => t("log.stopped")); if (touched) keepPending(); return cancel(); }
@@ -722,28 +728,31 @@ put($("copy"), () => t("copy"));
 next("next.before");
 show(location.hash === "#sd" ? "sd" : "fw");
 $("sd-link").textContent = `${location.origin}/#sd`;
-for (const s of ["sd-model", "my-model", "fw-model"]) $(s).append(new Option("", ""), ...MODELS.map((m) => new Option("", m.id)));
+for (const s of ["sd-model", "my-model", "logo-model", "fw-model"]) $(s).append(new Option("", ""), ...MODELS.map((m) => new Option("", m.id)));
 // 말을 바꾸면 다시 만들 것
 onLang(() => {
-  for (const s of ["sd-model", "my-model", "fw-model"]) for (const o of $(s).options) o.textContent = o.value ? modelName(MODELS.find((m) => m.id === o.value)) : t("model.pick");
+  for (const s of ["sd-model", "my-model", "logo-model", "fw-model"]) for (const o of $(s).options) o.textContent = o.value ? modelName(MODELS.find((m) => m.id === o.value)) : t("model.pick");
   if (parts) { if (!busy) firstVoice(); listVersions(); showMatch(); refresh(); }
 });
 for (const b of document.querySelectorAll("[data-lang]")) b.onclick = () => setLang(b.dataset.lang);
+const screenSize = () => sdModel()?.screen.slice(1).split("x").map(Number);
+logo.init({ list: $("logos"), busy: () => busy, changed: () => refresh(), screen: screenSize });
 render();
 const imagePaths = (all) => parts.images.filter((g, i) => !all || document.querySelector(`[name=group][value="${i}"]`).checked).flatMap((g) => g.files.map((f) => f.path));
 mine.init({
   list: $("mine"), busy: () => busy, changed: () => refresh(),
-  screen: () => sdModel()?.screen.slice(1).split("x").map(Number),
+  screen: screenSize,
   taken: (chosenOnly) => (parts ? imagePaths(chosenOnly) : []),
   onCard: (p) => onCardNow instanceof Map && !$("wipe").checked && onCardNow.has(p.toLowerCase()),
 });
 $("my-add").onclick = () => $("my-file").click();
 $("my-file").onchange = async () => { const f = [...$("my-file").files]; $("my-file").value = ""; await mine.add(f); };
-$("my-model").onchange = () => { $("sd-model").value = $("my-model").value; refresh(); };
+for (const s of ["my-model", "logo-model"]) $(s).onchange = () => { $("sd-model").value = $(s).value; refresh(); };
+const notOver = () => { for (const x of document.querySelectorAll(".over")) x.classList.remove("over"); };
 // 그림을 칸 밖에 놓아도 브라우저가 그 파일을 열어 페이지가 사라지지 않게 함
-addEventListener("dragover", (e) => { if (!e.dataTransfer.types.includes("Files")) return; e.preventDefault(); const on = !!e.target.closest?.("#my-drop") && !busy; e.dataTransfer.dropEffect = on ? "copy" : "none"; $("my-drop").classList.toggle("over", on); });
-addEventListener("dragleave", (e) => { if (!e.relatedTarget) $("my-drop").classList.remove("over"); });
-addEventListener("drop", (e) => { if (!e.dataTransfer.types.includes("Files")) return; e.preventDefault(); $("my-drop").classList.remove("over"); if (!busy && parts && e.target.closest?.("#my-drop")) mine.add([...e.dataTransfer.files]); });
+addEventListener("dragover", (e) => { if (!e.dataTransfer.types.includes("Files")) return; e.preventDefault(); const at = e.target.closest?.("#my-drop, .logo"), on = !!at && !busy; e.dataTransfer.dropEffect = on ? "copy" : "none"; for (const x of document.querySelectorAll("#my-drop, .logo")) x.classList.toggle("over", on && x === at); });
+addEventListener("dragleave", (e) => { if (!e.relatedTarget) notOver(); });
+addEventListener("drop", (e) => { if (!e.dataTransfer.types.includes("Files")) return; e.preventDefault(); notOver(); if (busy || !parts || logo.dropOn(e.target, e.dataTransfer.files)) return; if (e.target.closest?.("#my-drop")) mine.add([...e.dataTransfer.files]); });
 { const m = MODELS.find((x) => x.name === flashed()?.model); if (m) $("sd-model").value = m.id; }
 $("fw-model").onchange = () => { $("sd-model").value ||= $("fw-model").value; showBoard(); refresh(); };
 for (const i of ["locator", "backup", "keep", "sd-model", "fw-version"]) $(i).onchange = refresh;

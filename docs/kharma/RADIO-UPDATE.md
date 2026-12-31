@@ -68,10 +68,11 @@ Then open `http://localhost:8230`. The build downloads about 140 MB, and the `si
 | Voices | At least one. Press ▶ to hear a few messages of a voice. *In use* marks the voice the radio uses now. Choose the voice to use after writing |
 | ELRS settings screen | KHARMA, official (choose the version), or none |
 | Betaflight settings screen | KHARMA, official (choose the version) or none (default). [Betaflight guide](BETAFLIGHT.md) |
+| My logos | Replaces the logos of the start screen, the menu button and the quick menu with your own pictures. Drag to move, zoom to crop. The menu button and the quick menu use only the shape, in the theme color, and need firmware 0.6.0. To go back, press **Use default logo** and write |
 | Model images | Groups of images, and your own images |
 | What to write | Only what you chose, or also the official EdgeTX SD files (widgets, themes, templates) |
 | Back up to this computer first | Saves a zip of the whole card, or of settings and models only |
-| Erase everything first | Deletes the files on the card. `RADIO` and `MODELS` are kept unless you turn that off |
+| Erase everything first | Deletes the files on the card. `RADIO`, `MODELS` and your logos are kept unless you turn that off |
 | Skip files that are already there | Off by default. If on, files with the same name and size are neither erased nor written. The content is not compared, so an old file of the same size stays |
 | Files at once | Automatic (1 to 8, by speed), or 1, 2, 4 or 8. The browser remembers it |
 

@@ -9,7 +9,7 @@
 
 | 조종기 | 화면 | 파일 | 실제 기기 시험 |
 |---|---|---|---|
-| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<버전>.uf2` | 시험함 |
+| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<버전>.uf2` | 시험함(0.5.0) |
 | RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<버전>.bin` | 시험 안 함 |
 | RadioMaster TX16S MK1(처음 나온 TX16S) | 480x272 | `kharma-tx16s-<버전>.bin` | 시험 안 함(예상 지원). MK2와 같은 파일 |
 | RadioMaster GX15 Max | 480x320 | `kharma-gx15-<버전>.uf2` | 시험 안 함(예상 지원). GX15와 같은 파일 |
@@ -29,7 +29,7 @@
 | | |
 |---|---|
 | 원본 | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV 버전 | **0.5.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
+| KHARMA FPV 버전 | **0.6.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
 | 기반 버전 | **EdgeTX 2.12.6** (태그 [`v2.12.6`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6), 커밋 `d218bfefc`) |
 | 지원 조종기 | RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max, GX15 |
 
@@ -64,12 +64,25 @@
 | 통계 | 표와 스로틀 그래프 | 시간, 타이머 3개, 스로틀 그래프를 카드로 표시 |
 | 모델 목록 | 쓰는 모델에 테두리 | 쓰는 모델에 체크 표시, 고른 모델에 테두리 |
 | 음성 | 언어 목록 | 음성 10가지를 폴더 이름으로 선택([음성](#음성) 참고) |
-| 로고 버튼 | EdgeTX 로고 | KHARMA FPV 로고. 누르면 똑같이 빠른 메뉴가 열림 |
+| 로고 버튼 | EdgeTX 로고 | KHARMA FPV 로고([내 로고](#내-로고로-바꾸기)로 바꿀 수 있음). 누르면 똑같이 빠른 메뉴가 열림 |
 
 ### 테마 바꾸기
 
 왼쪽 위 로고를 눌러 빠른 메뉴를 열고 **Radio Settings**의 **Themes** 탭(팔레트 아이콘)으로 갑니다. **Dark**나 **White**를
 누르면 바로 바뀌고 저장됩니다.
+
+### 내 로고로 바꾸기
+
+[조종기 업데이트 페이지](RADIO-UPDATE.ko.md)의 2단계 **내 로고**에서 시작 화면, 메뉴 버튼, 빠른 메뉴의 로고를 내 그림으로 바꿉니다. 그림은
+SD카드의 `IMAGES`에 들어가므로 펌웨어를 업데이트해도 남습니다. 조종기를 다시 켜면 나옵니다. 같은 곳에서 **기본 로고로**를 누르고 넣으면 되돌아갑니다.
+
+| 로고 | 파일 | TX16S MK3 | TX16S MK2, MK1 | GX15 Max, GX15 | 색 |
+|---|---|---|---|---|---|
+| 시작 화면 | `splash.png` | 800x480 | 480x272 | 480x320 | 그림의 색 |
+| 메뉴 버튼 | `logo_menu_button.png` | 44x47 | 32x35 | 32x35 | 테마 색 |
+| 빠른 메뉴 | `logo_quick_menu.png` | 168x60 | 122x44 | 122x44 | 테마 색 |
+
+메뉴 버튼과 빠른 메뉴의 파일은 흰 바탕의 검은 모양이고, 크기가 표와 같아야 합니다. 페이지는 이 모양으로 바꿔 넣습니다.
 
 ### 경고 화면 바꾸기
 
@@ -152,7 +165,7 @@ Lua 위젯이 나옵니다.
 이 저장소의 [`sdcard`](../../sdcard) 폴더와 배포 페이지의 `kharma-sdcard-<버전>.zip`은 내용이 같습니다.
 
 - `SOUNDS`: 음성
-- `IMAGES`: 모델 이미지
+- `IMAGES`: 모델 이미지. [내 로고](#내-로고로-바꾸기)도 여기에 들어감
 - `SCRIPTS`: ExpressLRS 설정 화면과 Model Locator
 - `kharma-versions.txt`: 위 부품들의 버전. 버전 화면에 나옵니다
 

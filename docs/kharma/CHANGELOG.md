@@ -4,6 +4,22 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.6.0 (2027-01-01)
+
+Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-version) has the steps to update from an older version.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware | 0.4.0 → **0.5.0** | Changed | Install the firmware file of your radio |
+| Bootloader | 0.4.0 | Same | Nothing |
+| Voices, images, ExpressLRS settings screen, Model Locator | | Same | Nothing. Copy only `kharma-versions.txt` |
+| Radio update page | 0.2.0 → **0.3.0** | Changed | Nothing |
+
+**Added**
+
+- You can replace the logos of the start screen, the menu button and the quick menu with your own pictures. Move, zoom and crop them under
+  **My logos** on the radio update page. The [guide](GUIDE.md#use-your-own-logos) explains how.
+
 ## 0.5.0 (2026-12-31)
 
 Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-version) has the steps to update from an older version.

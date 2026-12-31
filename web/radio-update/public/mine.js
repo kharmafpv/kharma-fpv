@@ -1,11 +1,11 @@
 // 내 이미지: PC의 그림을 펌웨어가 읽는 모양으로 바꿈. 파일은 서버로 보내지 않고 브라우저 안에서만 다룸
 // 펌웨어 규칙(저장소 radio/src):
-// - 폴더는 /IMAGES, 시작 화면은 splash.png, 종료 화면은 shutdown.png (sdcard.h)
+// - 폴더는 /IMAGES, 종료 화면은 shutdown.png (sdcard.h). 시작 화면(splash.png)은 logo.js
 // - 모델 이미지 이름은 확장자까지 14글자(dataconstants.h LEN_BITMAP_NAME), 길면 목록에 안 나옴(filechoice.cpp)
 // - 파일 이름은 코드 페이지 437이라 한글을 못 씀(ffconf.h). 그래서 영문, 숫자, _ -만
-// - 시작 화면은 화면에 맞춰 늘리지만(static.cpp), 종료 화면은 그대로 가운데에 그리고 투명도를 버림(startup_shutdown.cpp)
+// - 종료 화면은 그대로 가운데에 그리고 투명도를 버림(startup_shutdown.cpp)
 import { fail, put, t } from "./i18n.js";
-const FIXED = { splash: "splash", shutdown: "shutdown" };
+const FIXED = { shutdown: "shutdown" };
 const BOX = [280, 150]; // 모델 이미지: KHARMA가 함께 주는 이미지와 같은 크기
 const MAX_FILE = 40e6, KEEP_BELOW = 500e3, NAME = 10;
 const RESERVED = /^(splash|shutdown|con|prn|aux|nul|com\d|lpt\d)$/i;
@@ -52,7 +52,7 @@ async function work(i) {
     try {
       const pic = await createImageBitmap(new Blob([i.bytes])).catch(() => { throw fail("mine.err.read"); });
       const [bw, bh] = fixed ? screen : BOX;
-      // 비율은 그대로. 모델 이미지는 줄이기만 하고, 시작과 종료 화면은 화면에 맞게 키우기도 함
+      // 비율은 그대로. 모델 이미지는 줄이기만 하고, 종료 화면은 화면에 맞게 키우기도 함
       const scale = Math.min(bw / pic.width, bh / pic.height, fixed ? Infinity : 1);
       const w = Math.max(1, Math.round(pic.width * scale)), h = Math.max(1, Math.round(pic.height * scale));
       const resized = w !== pic.width || h !== pic.height, png = isPng(i.bytes);
@@ -112,7 +112,7 @@ export async function add(files) {
   for (const f of files) {
     const i = { file: f.name, kind: "model", name: freeName(f.name) };
     i.img = el("img", { alt: "" });
-    i.select = el("select"); i.select.append(...["model", "splash", "shutdown"].map((k) => new Option("", k)));
+    i.select = el("select"); i.select.append(...["model", "shutdown"].map((k) => new Option("", k)));
     i.input = el("input", { type: "text", maxLength: NAME, spellcheck: false, autocomplete: "off" });
     i.remove = el("button", { type: "button", className: "remove", textContent: "×" });
     i.text = el("small");

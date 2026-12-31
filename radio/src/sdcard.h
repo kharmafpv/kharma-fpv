@@ -75,6 +75,9 @@ const char RADIO_SETTINGS_ERRORFILE_YAML_PATH[] = RADIO_PATH PATH_SEPARATOR "rad
 const char YAMLFILE_CHECKSUM_TAG_NAME[] = "checksum";
 #define    SPLASH_FILE             "splash.png"
 #define    SHUTDOWN_SPLASH_FILE    "shutdown.png"
+// Longer than LEN_BITMAP_NAME, so they are not offered as model images
+#define    LOGO_MENU_FILE          "logo_menu_button.png"
+#define    LOGO_QUICK_FILE         "logo_quick_menu.png"
 
 #define LOGS_EXT            ".csv"
 #define SOUNDS_EXT          ".wav"

@@ -5,24 +5,24 @@
 [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.6의 화면을 새로 디자인한 비공식 포크입니다.
 
 > [!TIP]
-> **브라우저로 설치: <https://kharmafpv.github.io/kharma-fpv/>** (조종기 업데이트 페이지, 시험판 0.2.0)
+> **브라우저로 설치: <https://kharmafpv.github.io/kharma-fpv/>** (조종기 업데이트 페이지, 시험판 0.3.0)
 > 컴퓨터의 Chrome이나 Edge에서 펌웨어와 SD카드를 넣습니다. 음성과 부품을 골라 필요한 것만 넣습니다. 쓰는 법: [조종기 업데이트 안내](docs/kharma/RADIO-UPDATE.ko.md). 아래 파일로 직접 설치해도 됩니다.
 
-## 다운로드 (0.5.0)
+## 다운로드 (0.6.0)
 
 | 조종기 | 받을 파일 | 실제 기기 시험 |
 |---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16smk3-0.5.0.uf2) | 시험함 |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin) | 시험 안 함 |
-| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin)(MK2와 같은 파일) | 시험 안 함(예상 지원) |
-| RadioMaster GX15 Max | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2)(GX15와 같은 파일) | 시험 안 함(예상 지원) |
-| RadioMaster GX15 | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2) | 시험 안 함 |
-| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.5.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-sdcard-0.5.0.zip) (381 MB) | |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.6.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-tx16smk3-0.6.0.uf2) | 시험함(0.5.0) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.6.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-tx16s-0.6.0.bin) | 시험 안 함 |
+| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.6.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-tx16s-0.6.0.bin)(MK2와 같은 파일) | 시험 안 함(예상 지원) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.6.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-gx15-0.6.0.uf2)(GX15와 같은 파일) | 시험 안 함(예상 지원) |
+| RadioMaster GX15 | [**kharma-gx15-0.6.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-gx15-0.6.0.uf2) | 시험 안 함 |
+| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.6.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-sdcard-0.6.0.zip) (381 MB) | |
 
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
 이전 버전과 체크섬은 [배포 페이지](https://github.com/kharmafpv/kharma-fpv/releases)에 있습니다.
 
-### 0.5.0에 들어 있는 버전
+### 0.6.0에 들어 있는 버전
 
 | 부품 | 버전 |
 |---|---|
@@ -42,14 +42,14 @@
 
 | 쓰고 있는 버전 | 할 일 |
 |---|---|
-| 0.4.0 | 펌웨어 설치([처음 설치](#처음-설치)의 3번). SD카드에는 `kharma-versions.txt`만 복사 |
+| 0.5.0, 0.4.0 | 펌웨어 설치([처음 설치](#처음-설치)의 3번). SD카드에는 `kharma-versions.txt`만 복사 |
 | 0.3.1 | 위와 같음. 새 음성을 쓰려면 `SOUNDS/english-bella`도 복사 |
 | 0.3.0 | 위와 같음. `SCRIPTS/TOOLS/elrsV3.lua`도 복사하고, 같은 폴더의 `elrsV3.luac`는 삭제 |
 | 0.2.0 이하 | [처음 설치](#처음-설치)를 모두 하기 |
 
 복사할 파일은 모두 SD카드 zip 안에 있습니다. `kharma-versions.txt`는 SD카드 맨 위에 둡니다.
 
-설치한 뒤에는 모델마다 **Model Settings**의 *Pre-start Checks*에서 스위치 경고 위치를 확인하세요.
+0.4.0 이하에서 올렸다면, 설치한 뒤 모델마다 **Model Settings**의 *Pre-start Checks*에서 스위치 경고 위치를 확인하세요.
 
 ### 처음 설치
 

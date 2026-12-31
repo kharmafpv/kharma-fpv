@@ -104,6 +104,12 @@
   .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 8px 0 24px; } .thumbs figure { margin: 0; padding: 8px 6px; background: var(--primary2); border-radius: var(--radius); text-align: center; }
   .thumbs img { width: 100%; aspect-ratio: 280 / 150; object-fit: contain; display: block; } .thumbs figcaption { margin-top: 4px; font-size: 12px; } .thumbs.off { opacity: .35; }
 
+  /* 내 로고: 세 칸. 틀 안이 그대로 조종기에 나옴 */
+  #logos { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 12px; align-items: start; margin-top: 12px; } .logo { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 12px 14px; border: 1.5px solid transparent; background: var(--primary2); border-radius: var(--radius); } .logo.over { border: 1.5px dashed var(--focus); }
+  .logo figcaption { font-weight: 700; } .logo .stage { display: block; width: 100%; border-radius: 6px; outline: 1px solid var(--secondary2); background: var(--secondary3); } .logo.edit .stage { outline-color: var(--edge); cursor: move; touch-action: none; } .logo .stage:focus-visible { outline: 3px solid var(--focus); }
+  .real { display: flex; align-items: center; gap: 10px; } .real canvas { flex: none; max-width: 100%; border-radius: 4px; } .zoom { display: flex; align-items: center; gap: 10px; } .zoom input { flex: 1; min-width: 0; accent-color: var(--focus); } .logo .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { #logos { grid-template-columns: 1fr; } .logo .stage { width: auto; max-width: 100%; max-height: 260px; margin: 0 auto; } }
+
   /* 내 이미지: 끌어다 놓는 칸 */
   #my-drop { margin-bottom: 20px; padding: 6px 14px 10px; border: 1.5px dashed var(--secondary2); border-radius: var(--radius); } #my-drop.over { border-color: var(--focus); background: var(--primary2); }
   #my-drop :is(h3, p) { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } #my-drop h3 { color: var(--primary1); font-size: 13px; font-weight: 700; } #my-add { margin: 4px 0; }
@@ -261,6 +267,13 @@
         <label><input type="radio" name="bf" value="none" checked><span data-t="bf.none"></span></label>
       </div>
       <p style="margin-top: 8px"><small data-t="bf.note"></small></p>
+    </section>
+    <section id="logo-box">
+      <h2 data-t="logo.h"></h2>
+      <p class="sub" data-t="logo.how"></p>
+      <label><span data-t="logo.model"></span><select id="logo-model"></select></label>
+      <div id="logos"></div>
+      <p style="margin-top: 8px"><small data-t="logo.note"></small></p>
     </section>
     <section>
       <h2 data-t="images.h"></h2>
