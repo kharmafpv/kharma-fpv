@@ -9,7 +9,7 @@
 
 | Radio | Screen | File | Tested on a real device |
 |---|---|---|---|
-| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Not tested (0.3.1 was tested) |
+| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Tested |
 | RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | Not tested |
 | RadioMaster GX15 Max | 480x320 | `kharma-gx15-<version>.uf2` | Not tested (expected to work). Same file as the GX15 |
 | RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` | Not tested |

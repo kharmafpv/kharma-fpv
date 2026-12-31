@@ -12,7 +12,7 @@ An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.6 with a r
 
 | Radio | File | Tested on a real device |
 |---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16smk3-0.5.0.uf2) | Not tested (0.3.1 was tested) |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16smk3-0.5.0.uf2) | Tested |
 | RadioMaster GX15 | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2) | Not tested |
 | RadioMaster GX15 Max | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2), same file as the GX15 | Not tested (expected to work) |
 | RadioMaster TX16S MK2 | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin) | Not tested |

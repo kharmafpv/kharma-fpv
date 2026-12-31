@@ -9,7 +9,7 @@
 
 | 조종기 | 화면 | 파일 | 실제 기기 시험 |
 |---|---|---|---|
-| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<버전>.uf2` | 시험 안 함(0.3.1은 시험함) |
+| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<버전>.uf2` | 시험함 |
 | RadioMaster GX15 | 480x320 | `kharma-gx15-<버전>.uf2` | 시험 안 함 |
 | RadioMaster GX15 Max | 480x320 | `kharma-gx15-<버전>.uf2` | 시험 안 함(예상 지원). GX15와 같은 파일 |
 | RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<버전>.bin` | 시험 안 함 |

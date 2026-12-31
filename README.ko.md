@@ -12,7 +12,7 @@
 
 | 조종기 | 받을 파일 | 실제 기기 시험 |
 |---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16smk3-0.5.0.uf2) | 시험 안 함(0.3.1은 시험함) |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16smk3-0.5.0.uf2) | 시험함 |
 | RadioMaster GX15 | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2) | 시험 안 함 |
 | RadioMaster GX15 Max | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2)(GX15와 같은 파일) | 시험 안 함(예상 지원) |
 | RadioMaster TX16S MK2 | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin) | 시험 안 함 |

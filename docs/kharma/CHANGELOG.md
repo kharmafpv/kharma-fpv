@@ -4,7 +4,7 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
-## 0.5.0
+## 0.5.0 (2026-12-31)
 
 Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-version) has the steps to update from an older version.
 
