@@ -33,7 +33,7 @@ voices, the ELRS screen and the images, and it writes only those.
 
 ## Open the page
 
-Open **<https://kharmafpv.github.io/kharma-fpv/>** in Chrome or Edge. There is nothing to install. *It opens after the first deployment.*
+Open **<https://kharmafpv.github.io/kharma-fpv/>** in Chrome or Edge. There is nothing to install.
 
 The files come from this repository and from the release pages of KHARMA FPV, EdgeTX, ExpressLRS and Betaflight. GitHub Actions
 collects them and publishes the page: [source](../../web/radio-update).
@@ -114,7 +114,7 @@ To go back to EdgeTX, see the [guide](GUIDE.md#before-you-use-it).
 | Firmware on a GX15 or GX15 Max | Not tested |
 | SD card, version 0.1.0 | Virtual folders in Chrome and a FAT32 disk image on a Mac only. **Not tested with a real SD card or through the USB of a radio** |
 | Backup, erasing, continuing after the card was removed | Earlier builds, FAT32 disk image only |
-| The published page on GitHub Pages | Not tested yet. The same files were checked on a local web server |
+| The published page on GitHub Pages | Opened in Chrome on a Mac, and the SD card files were written to a virtual folder |
 | Edge, Windows, Linux | Not tested |
 
 ## Version and license

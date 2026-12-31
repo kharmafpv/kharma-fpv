@@ -39,7 +39,7 @@
 ### 조종기 업데이트 페이지 (시험판 0.1.0)
 
 Chrome이나 Edge에서 펌웨어와 SD카드를 넣는 웹 페이지입니다. 음성과 부품을 골라 필요한 것만 넣습니다. 주소는
-**<https://kharmafpv.github.io/kharma-fpv/>** 입니다(첫 배포 뒤에 열림). 쓰는 법: [조종기 업데이트 안내](docs/kharma/RADIO-UPDATE.ko.md).
+**<https://kharmafpv.github.io/kharma-fpv/>** 입니다. 쓰는 법: [조종기 업데이트 안내](docs/kharma/RADIO-UPDATE.ko.md).
 
 ### 0.3.1을 쓰고 있다면: 꼭 할 일 없음
 

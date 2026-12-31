@@ -40,7 +40,7 @@ For a first installation, do [all the steps](#first-installation). If you have 0
 ### Radio update page (test version 0.1.0)
 
 A web page that writes the firmware and the SD card from Chrome or Edge, with only the voices and parts you choose. Open
-**<https://kharmafpv.github.io/kharma-fpv/>** (opens after the first deployment). How to use it: [Radio update guide](docs/kharma/RADIO-UPDATE.md).
+**<https://kharmafpv.github.io/kharma-fpv/>**. How to use it: [Radio update guide](docs/kharma/RADIO-UPDATE.md).
 
 ### If you have 0.3.1: nothing you must do
 

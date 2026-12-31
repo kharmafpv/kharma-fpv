@@ -33,7 +33,7 @@
 
 ## 페이지 열기
 
-Chrome이나 Edge에서 **<https://kharmafpv.github.io/kharma-fpv/>** 를 엽니다. 설치할 것은 없습니다. *첫 배포 뒤에 열립니다.*
+Chrome이나 Edge에서 **<https://kharmafpv.github.io/kharma-fpv/>** 를 엽니다. 설치할 것은 없습니다.
 
 파일은 이 저장소와 KHARMA FPV, EdgeTX, ExpressLRS, Betaflight의 배포 페이지에서 가져옵니다. GitHub Actions가 모아서 페이지로
 올립니다: [소스](../../web/radio-update).
@@ -113,7 +113,7 @@ EdgeTX로 되돌리는 방법은 [안내](GUIDE.ko.md#사용하기-전에)에 �
 | GX15, GX15 Max 펌웨어 쓰기 | 시험 안 함 |
 | 0.1.0의 SD카드 넣기 | Chrome의 가상 폴더와 맥의 FAT32 디스크 이미지로만 확인. **실제 SD카드와 조종기 USB로는 시험 안 함** |
 | 백업, 지우기, 카드가 빠진 뒤 이어서 넣기 | 이전 판을 FAT32 디스크 이미지로만 확인 |
-| GitHub Pages에 올린 페이지 | 아직 시험 안 함. 같은 파일을 로컬 웹 서버로 확인 |
+| GitHub Pages에 올린 페이지 | Mac의 Chrome에서 열어 SD카드 파일을 가상 폴더에 넣는 것까지 확인 |
 | Edge, Windows, Linux | 시험 안 함 |
 
 ## 판과 라이선스
