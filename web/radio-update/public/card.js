@@ -21,6 +21,7 @@ export async function read(root, known) {
   ]);
   const has = (list, name) => list.some((x) => x.name.toLowerCase() === name.toLowerCase());
   const [elrsText, locatorText] = await Promise.all([has(tools, "elrsV3.lua") ? text("SCRIPTS/TOOLS/elrsV3.lua") : "", has(tools, "locator_by_rssi") ? text("SCRIPTS/TOOLS/locator_by_rssi/app.lua") : ""]);
+  const elrsVersion = has(tools, "ExpressLRS") ? (await text("SCRIPTS/ELRS/version.lua"))?.match(/"([\d.]+)"/)?.[1] : null;
   const dirs = sounds.filter((x) => x.dir), ids = [...Object.keys(known.voices), ...known.official.map((v) => v.id)];
   const id = (name) => ids.find((i) => i.toLowerCase() === name.toLowerCase()) ?? name;
   // 조종기가 쓰는 음성: KHARMA는 voice.txt, 공식 EdgeTX는 radio.yml의 언어(기본 en). 폴더가 있을 때만
@@ -35,6 +36,7 @@ export async function read(root, known) {
     otherVoices: dirs.map((x) => id(x.name)).filter((n) => !ids.includes(n)),
     active: active ? id(active) : null,
     elrs: has(tools, "ExpressLRS") ? "official" : /KHARMA/.test(elrsText ?? "") ? "kharma" : has(tools, "elrs.lua") ? "legacy" : "none",
+    elrsVersion, bfVersion: versions?.match(/^betaflight-script=([\d.]+) Betaflight official/m)?.[1], // 공식 화면의 판. 모르면 없음
     bf: !has(tools, "bf.lua") ? "none" : has(bf, "ui_kharma.lua") ? "kharma" : "official",
     groups: known.images.filter((g) => onCard(g) * 2 > g.files.length).map((g) => g.name), // 절반 넘게 있으면 넣은 묶음으로 봄
     locator: /KHARMA/.test(locatorText ?? ""),

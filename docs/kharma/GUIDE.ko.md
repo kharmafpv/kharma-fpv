@@ -7,53 +7,40 @@
 > [!WARNING]
 > **표에서 자기 조종기의 파일만 쓰세요.** 하드웨어가 달라, 다른 조종기의 파일을 넣으면 켜지지 않을 수 있습니다.
 
-| 조종기 | 화면 | 파일 | 상태 |
+| 조종기 | 화면 | 파일 | 실제 기기 시험 |
 |---|---|---|---|
-| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<버전>.uf2` | 조종기에서 사용 중 |
-| RadioMaster GX15 | 480x320 | `kharma-gx15-<버전>.uf2` | **시험하지 않은 버전.** 시뮬레이터로만 확인 |
-| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<버전>.uf2` | **시험하지 않은 버전.** 예상 지원: GX15와 같은 파일을 쓰며 짐벌, 외장만 다름 |
-| RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<버전>.bin` | **시험하지 않은 버전.** 시뮬레이터로만 확인 |
-| RadioMaster TX16S MK1(처음 나온 TX16S) | 480x272 | `kharma-tx16s-<버전>.bin` | **시험하지 않은 버전.** 예상 지원: EdgeTX가 MK1과 MK2에 같은 펌웨어를 씀 |
+| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<버전>.uf2` | 시험 안 함(0.3.1은 시험함) |
+| RadioMaster GX15 | 480x320 | `kharma-gx15-<버전>.uf2` | 시험 안 함 |
+| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<버전>.uf2` | 시험 안 함(예상 지원). GX15와 같은 파일 |
+| RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<버전>.bin` | 시험 안 함 |
+| RadioMaster TX16S MK1(처음 나온 TX16S) | 480x272 | `kharma-tx16s-<버전>.bin` | 시험 안 함(예상 지원). MK2와 같은 파일 |
 
 표에 없는 조종기에는 쓰지 마세요.
 
-- **EdgeTX 2.12.5를 기반으로 합니다.** 더 새로운 EdgeTX의 수정과 기능은 들어 있지 않습니다.
+- **EdgeTX 2.12.6을 기반으로 합니다.**
 - **먼저 백업하세요.** 설치하거나 되돌리기 전에 `MODELS`와 `RADIO`를 포함한 SD카드 전체를 복사해 두세요.
 - **펌웨어를 쓰기 전에 조종기 배터리를 충분히 충전하세요.** 쓰는 도중 전원이 꺼지면 조종기가 켜지지 않을 수 있습니다.
 - **프로펠러를 빼고 시험하세요.** 스위치, 시동(arming), 페일세이프, 텔레메트리, 음성 경고를 확인하세요.
 - 수정한 펌웨어에는 공식 배포판에 없는 문제가 생길 수 있습니다. 사용에 따른 책임은 사용자에게 있습니다.
-- 되돌리려면 공식 [EdgeTX 2.12.5](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5)를 설치하고 백업을 복원하세요.
+- 되돌리려면 공식 [EdgeTX 2.12.6](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6)를 설치하고 백업을 복원하세요.
 
 ## 버전
 
 | | |
 |---|---|
 | 원본 | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV 버전 | **0.4.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
-| 기반 버전 | **EdgeTX 2.12.5** (태그 [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), 커밋 `0ebe2e98b`) |
-| 브랜치 | 배포 `main`, 개발 `develop` |
-| 지원 조종기 | RadioMaster TX16S MK3. GX15, GX15 Max, TX16S MK2, TX16S MK1은 시험하지 않음 |
-
-### 최신 버전이 아닌 이유
-
-지금은 **2.12.5만** 지원합니다. 더 새로운 2.12.6에서는 제작자의 TX16S MK3를 쓰는 중에 스위치와 화면이 멈췄습니다.
-2.12.5로 되돌린 뒤 멈춤이 사라져 이 버전으로 만들고 있습니다. 조종기 한 대에서 겪은 일이고, 원인은 밝혀지지 않았습니다.
-
-### 현재 상태
-
-제작자의 TX16S MK3에서 쓰고 있으며 화면, 음성, ExpressLRS 설정 화면을 확인했습니다. 조종기 한 대에서 짧은 시간
-시험한 것이니, 비행하기 전에 직접 확인하세요. GX15(GX15 Max 포함)와 TX16S(MK1, MK2)용 파일은 조종기에 설치해 본 적이 없습니다.
-*No SD card*와 *Emergency mode* 화면은 컴퓨터에서만 확인했습니다.
+| KHARMA FPV 버전 | **0.5.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
+| 기반 버전 | **EdgeTX 2.12.6** (태그 [`v2.12.6`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6), 커밋 `d218bfefc`) |
+| 지원 조종기 | RadioMaster TX16S MK3, GX15, GX15 Max, TX16S MK2, TX16S MK1 |
 
 ### 지원하는 버전
 
-| 항목 | 지원 | 다음 버전 |
-|---|---|---|
-| EdgeTX | 2.12.5 | 조종기에서 시험한 뒤 추가 |
-| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r18: 예상 지원 3.0.0~4.1.0, 실제 기기 시험은 3.6.4만([버전별 표](../../README.ko.md#expresslrs-elrs)) | 버전마다 파일 하나씩 추가: [tools/elrs-theme](../../tools/elrs-theme/README.md) (영문) |
-| Model Locator by RSSI | 1.12 | |
+| 항목 | 지원 |
+|---|---|
+| EdgeTX | 2.12.6 |
+| ExpressLRS 설정 화면(`elrsV3.lua`) | Lua r18: 예상 지원 3.0.0~4.1.0, 실제 기기 시험은 3.6.4만([버전별 표](../../README.ko.md#expresslrs-elrs)) |
+| Model Locator by RSSI | 1.12 |
 
-브랜치와 배포 이름, 버전을 추가하는 방법은 [docs/kharma/VERSIONS.md](VERSIONS.md)(영문)에 있습니다.
 배포마다 바뀐 점은 [변경 이력](CHANGELOG.ko.md)에 있습니다.
 
 ## EdgeTX와 다른 점
@@ -62,9 +49,9 @@
 
 ![켤 때, 끌 때, USB 연결, 부트로더, 채널 모니터, 통계](system.png)
 
-메뉴, 페이지 순서, 버튼, 터치 조작은 EdgeTX 2.12.5와 같습니다. 다른 점은 아래와 같습니다.
+메뉴, 페이지 순서, 버튼, 터치 조작은 EdgeTX 2.12.6와 같습니다. 다른 점은 아래와 같습니다.
 
-| | EdgeTX 2.12.5 | 이 펌웨어 |
+| | EdgeTX 2.12.6 | 이 펌웨어 |
 |---|---|---|
 | 테마 | SD카드의 테마 파일 | **Dark**와 **White** 내장. SD카드의 테마 파일은 쓰지 않음 |
 | 새 모델의 화면 | 빈 화면 하나 | 만들어 둔 화면 4개 |
@@ -121,7 +108,7 @@ Lua 위젯이 나옵니다.
 
 ## 음성
 
-음성 10가지가 들어 있습니다. 모두 보통 말하기보다 1.2배 빠릅니다. `english-bella`는 0.4.0에서 더했습니다.
+음성 10가지가 들어 있습니다. 모두 보통 말하기보다 1.2배 빠릅니다.
 
 | 폴더 | 언어 | 목소리 | 효과 |
 |---|---|---|---|

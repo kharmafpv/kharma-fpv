@@ -1,5 +1,5 @@
 // 화면의 모든 문구. ko와 en의 이름(key)은 같아야 함. 값은 글자, 또는 값을 받아 글자를 돌려주는 함수.
-export const VERSION = "0.1.0"; // 「조종기 업데이트」 페이지의 판. 바꾸면 저장소 docs/kharma/VERSIONS.md도 맞춤
+export const VERSION = "0.2.0"; // 「조종기 업데이트」 페이지의 판. 바꾸면 저장소 docs/kharma/VERSIONS.md도 맞춤
 // 주의와 라이선스 문구는 저장소의 README, GUIDE(ko, en), docs/kharma/licenses/README.md에서 옮김
 const REPO = "https://github.com/kharmafpv/kharma-fpv/blob/main";
 const a = (href, text) => `<a href="${href}" target="_blank" rel="noreferrer">${text}</a>`;
@@ -21,21 +21,20 @@ const ko = {
   "warn.risk": "<b>사용에 따른 책임은 사용자에게 있습니다</b> — 수정한 펌웨어에는 공식 배포판에 없는 문제가 생길 수 있습니다. 어떤 보증도 하지 않습니다.",
   "more.title": "시험 상태와 되돌리는 방법",
   "more.body": `<table><thead><tr><th>조종기</th><th>실제 기기 시험</th></tr></thead><tbody>
-    <tr><td>RadioMaster TX16S MK3</td><td>시험함</td></tr>
-    <tr><td>RadioMaster GX15</td><td class="bad">시험 안 함(시뮬레이터로만 확인)</td></tr>
-    <tr><td>RadioMaster GX15 Max</td><td class="bad">시험 안 함. 예상 지원: GX15와 짐벌, 외장이 다르고 펌웨어는 같은 것을 씀</td></tr>
-    <tr><td>RadioMaster TX16S MK2</td><td class="bad">시험 안 함(시뮬레이터로만 확인)</td></tr>
-    <tr><td>RadioMaster TX16S MK1</td><td class="bad">시험 안 함. 예상 지원: EdgeTX가 MK1과 MK2에 같은 펌웨어를 씀</td></tr></tbody></table>
+    <tr><td>RadioMaster TX16S MK3</td><td>시험 안 함(0.3.1은 시험함)</td></tr>
+    <tr><td>RadioMaster GX15</td><td class="bad">시험 안 함</td></tr>
+    <tr><td>RadioMaster GX15 Max</td><td class="bad">시험 안 함(예상 지원)</td></tr>
+    <tr><td>RadioMaster TX16S MK2</td><td class="bad">시험 안 함</td></tr>
+    <tr><td>RadioMaster TX16S MK1</td><td class="bad">시험 안 함(예상 지원)</td></tr></tbody></table>
     <ul><li>표에 없는 조종기에는 쓰지 마세요.</li>
-    <li>TX16S MK3도 조종기 한 대에서 짧은 시간 시험한 것이니, 비행하기 전에 직접 확인하세요.</li>
-    <li>EdgeTX 2.12.5를 기반으로 합니다. 더 새로운 EdgeTX의 수정과 기능은 들어 있지 않습니다.</li>
-    <li>되돌리려면 공식 ${a("https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5", "EdgeTX 2.12.5")}를 설치하고 백업을 복원하세요.</li>
+    <li>EdgeTX 2.12.6을 기반으로 합니다.</li>
+    <li>되돌리려면 공식 ${a("https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6", "EdgeTX 2.12.6")}를 설치하고 백업을 복원하세요.</li>
     <li>비공식 포크이며 EdgeTX 팀과 RadioMaster는 지원하지 않습니다. 문제를 EdgeTX에 신고하지 마세요.</li>
     <li>음성처럼 작은 파일이 많으면 조종기 USB로 복사할 때 느려질 수 있습니다.</li></ul>
     <p>자세한 내용: ${a(`${REPO}/README.ko.md`, "README")} · ${a(`${REPO}/docs/kharma/GUIDE.ko.md`, "안내")}</p>`,
   "license.title": "라이선스와 출처",
   "license.body": `<table><tbody>
-    <tr><td>펌웨어</td><td>EdgeTX와 같은 ${a(`${REPO}/LICENSE`, "GPL-2.0")}. ${a("https://github.com/EdgeTX/edgetx", "EdgeTX")} 2.12.5의 비공식 포크. ${a("https://github.com/kharmafpv/kharma-fpv", "소스 코드")}</td></tr>
+    <tr><td>펌웨어</td><td>EdgeTX와 같은 ${a(`${REPO}/LICENSE`, "GPL-2.0")}. ${a("https://github.com/EdgeTX/edgetx", "EdgeTX")} 2.12.6의 비공식 포크. ${a("https://github.com/kharmafpv/kharma-fpv", "소스 코드")}</td></tr>
     <tr><td>음성</td><td>음성마다 다름. 나나와 미타마는 GPL이 아니며, 미타마는 비상업 용도만 가능. VOICEVOX:春歌ナナ, VOICEVOX:暁記ミタマ, Kokoro-82M, EdgeTX 음성팩. ${a("sdcard/SOUNDS/CREDITS.md", "CREDITS")}(영문)</td></tr>
     <tr><td>모델 로고와 문양</td><td>GPL이 아님. 각 소유자의 자산. ${a("sdcard/IMAGES/README.md", "안내")}(영문)</td></tr>
     <tr><td>ExpressLRS 설정 화면, Model Locator</td><td>GPL-2.0, 고친 내용은 파일에 표시. ExpressLRS 프로젝트 자체는 GPL-3.0</td></tr>
@@ -58,6 +57,9 @@ const ko = {
   /* 1단계 */
   "fw.h": "펌웨어",
   "radio.h": "① 조종기 고르기",
+  "fw.version": "버전",
+  "fw.latest": (v) => `${v} (최신)`,
+  "fw.older": `더 이전 버전: ${a("https://github.com/kharmafpv/kharma-fpv/releases", "배포 페이지")}`,
   "fw.file": (f) => `넣을 파일: ${f}`,
   "fw.shared": (f) => `넣을 파일: ${f} (GX15와 GX15 Max가 같은 파일을 씁니다)`,
   "fw.nofile": "이 기종의 펌웨어 파일이 없습니다.",
@@ -78,10 +80,10 @@ const ko = {
   "picked": (n) => `${n} · 바꾸기`,
   "fw.checking": "펌웨어 파일을 확인하는 중",
   "fw.ask": "펌웨어를 쓸까요?",
-  "fw.ask.text": (n) => `${n}\n끝날 때까지 USB를 뽑거나 전원을 끄지 마세요.`,
+  "fw.ask.text": (n, v) => `${n}\nKHARMA FPV ${v}\n끝날 때까지 USB를 뽑거나 전원을 끄지 마세요.`,
   "fw.ask.yes": "쓰기",
   "fw.askdiff": "기종이 다릅니다. 그래도 쓸까요?",
-  "fw.askdiff.text": (m, b) => `고른 기종: ${m}\n조종기: ${b}\n잘못된 펌웨어를 쓰면 조종기가 켜지지 않을 수 있습니다.`,
+  "fw.askdiff.text": (m, b, v) => `고른 기종: ${m}\n조종기: ${b}\nKHARMA FPV ${v}\n잘못된 펌웨어를 쓰면 조종기가 켜지지 않을 수 있습니다.`,
   "fw.askdiff.yes": "그래도 쓰기",
   "fw.cancelled": "취소했습니다. 조종기는 바뀌지 않았습니다.",
   "fw.writing": "쓰는 중입니다. 조종기 화면도 보세요.",
@@ -93,7 +95,7 @@ const ko = {
   "next.before": "1단계 다음: 2단계 SD카드 넣기",
   "next.done": "1단계 끝 — 다음: 2단계 SD카드 넣기",
   "next.maybe": "조종기에 Writing complete가 나왔으면 1단계 끝 — 다음: 2단계 SD카드 넣기",
-  "next.why": "펌웨어를 바꾼 뒤에는 SD카드 데이터도 같은 판으로 넣어야 정상 동작합니다.",
+  "next.why": "펌웨어를 바꾼 뒤에는 SD카드 데이터도 최신으로 맞추세요.",
   "next.1": "조종기에 <code>Writing complete</code>가 나왔는지 확인하고 USB를 뽑습니다. 조종기가 다시 켜집니다.",
   "next.2": "SD카드를 리더기에 꽂습니다(빠름). 또는 USB를 다시 연결해 <i>USB Storage</i>를 고릅니다.",
   "next.3": "아래 단추로 2단계로 갑니다.",
@@ -106,7 +108,7 @@ const ko = {
   "match.data": (v) => `넣을 SD카드 데이터: KHARMA ${v}`,
   "match.none": (v) => `펌웨어: 이 브라우저로 넣은 기록이 없습니다. 조종기 버전 화면의 KHARMA FPV가 ${v} 이상인지 확인하세요. 낮거나 KHARMA가 아니면 1단계부터 하세요.`,
   "match.same": (v, m, w) => `펌웨어: 이 브라우저로 KHARMA ${v}을 넣었습니다 (${m}, ${w}). SD카드 데이터와 같은 판입니다.`,
-  "match.old": (v) => `펌웨어: 마지막으로 넣은 것은 KHARMA ${v}이라 SD카드 데이터와 판이 다릅니다. 1단계부터 하세요.`,
+  "match.old": (v, n) => `펌웨어: 이 브라우저로 마지막에 넣은 것은 KHARMA ${v}입니다. 최신은 ${n}입니다.`,
   "match.card.same": (v) => `SD카드: 이미 KHARMA ${v}입니다.`,
   "match.card.old": (v, n) => `SD카드: 지금은 KHARMA ${v}입니다. 넣으면 ${n}이 됩니다.`,
   "match.card.none": "SD카드: KHARMA 데이터가 없습니다.",
@@ -158,15 +160,15 @@ const ko = {
   "source.korean-edgetx": `출처: Google Cloud Text-to-Speech로 만든 합성 음성. 제작·기여 @siyeongjang. ${a(`${SOUNDS}#korean-ko-kr`, "배포 위치")}`,
   "elrs.h": "ELRS 설정 화면",
   "elrs.kharma": "KHARMA (Lua r18)<br><small>KHARMA 디자인과 터치 조작. ExpressLRS 3.0.0~4.1.0 예상 지원, 3.6.4로 시험했습니다.</small>",
-  "elrs.official": "ExpressLRS 공식 최신 (v1.2.0)<br><small>설정, Bind 도구와 위젯 2개. ExpressLRS 3.5.4 이상이 필요합니다.</small>",
-  "elrs.legacy": "ExpressLRS 공식 이전 화면 (Lua r18)<br><small>파일 하나짜리 원본. 3.5.4보다 낮은 모듈용입니다.</small>",
+  "elrs.official": "ExpressLRS 공식<br><small>설정, Bind 도구와 위젯 2개. ExpressLRS 3.5.4 이상이 필요합니다. 더 낮은 모듈은 이전 화면(Lua r18)을 고르세요.</small>",
+  "elrs.legacy": "이전 화면 (Lua r18)",
   "elrs.none": "넣지 않음",
-  "elrs.note": `하나를 고르면 SD카드에 있던 다른 ELRS 설정 화면은 지워 겹치지 않게 합니다. 공식 파일: ${a("https://github.com/ExpressLRS/Lua/releases/tag/v1.2.0", "ExpressLRS/Lua v1.2.0")} · GPL-3.0 · ${a("elrs/SOURCE.md", "이용 조건")}`,
+  "elrs.note": `하나를 고르면 SD카드에 있던 다른 ELRS 설정 화면은 지워 겹치지 않게 합니다. 공식 파일: ${a("https://github.com/ExpressLRS/Lua/releases", "ExpressLRS/Lua")} · GPL-3.0 · ${a("elrs/SOURCE.md", "이용 조건")}`,
   "bf.h": "Betaflight 설정 화면 (Lua)",
   "bf.kharma": "KHARMA (1.8.0 기반, 시험판)<br><small>KHARMA 디자인과 터치 조작. TX16S MK3 화면도 됩니다. 실제 기체로는 아직 시험하지 않았습니다.</small>",
-  "bf.official": "Betaflight 공식 (1.8.0)<br><small>원본 그대로, 버튼으로만 조작합니다. TX16S MK3에서는 열리지 않습니다.</small>",
+  "bf.official": "Betaflight 공식<br><small>원본 그대로, 버튼으로만 조작합니다. TX16S MK3에서는 열리지 않고, 1.7.0 이하는 TX16S MK2와 MK1에서만 열립니다.</small>",
   "bf.none": "넣지 않음",
-  "bf.note": `조종기에서 PID, 레이트, 필터, VTX를 바꿉니다. ExpressLRS 2.0.1 이상과 텔레메트리가 필요합니다. 처음 한 번은 준비만 하고 닫히니 다시 여세요. 출처: ${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0", "betaflight-tx-lua-scripts 1.8.0")} · GPL-3.0 · ${a("betaflight/SOURCE.md", "이용 조건")}`,
+  "bf.note": `조종기에서 PID, 레이트, 필터, VTX를 바꿉니다. ExpressLRS 2.0.1 이상과 텔레메트리가 필요합니다. 처음 한 번은 준비만 하고 닫히니 다시 여세요. 출처: ${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases", "betaflight-tx-lua-scripts")} · GPL-3.0 · ${a("betaflight/SOURCE.md", "이용 조건")}`,
   "images.h": "모델 이미지",
   "images.how": "넣을 묶음을 고르세요. 이미 SD카드에 있는 이미지는 지우지 않습니다.",
   "mine.h": "내 이미지",
@@ -296,7 +298,7 @@ const ko = {
   "item.small": "안내와 판 표시 파일",
   "item.base": "EdgeTX 공식 기본 파일",
   "item.elrs.kharma": "ELRS 설정 화면 · KHARMA",
-  "item.elrs.official": "ELRS 설정 화면 · 공식 최신",
+  "item.elrs.official": "ELRS 설정 화면 · 공식",
   "item.elrs.legacy": "ELRS 설정 화면 · 공식 이전",
   "item.bf.kharma": "Betaflight 설정 화면 · KHARMA",
   "item.bf.official": "Betaflight 설정 화면 · 공식",
@@ -391,21 +393,20 @@ const en = {
   "warn.risk": "<b>You use it at your own risk</b> — Modified firmware can fail in ways the official release does not. It comes with no warranty.",
   "more.title": "Test status and how to go back",
   "more.body": `<table><thead><tr><th>Radio</th><th>Tested on a real device</th></tr></thead><tbody>
-    <tr><td>RadioMaster TX16S MK3</td><td>Yes</td></tr>
-    <tr><td>RadioMaster GX15</td><td class="bad">No (simulator only)</td></tr>
-    <tr><td>RadioMaster GX15 Max</td><td class="bad">No. Expected to work: it has different gimbals and trim, and uses the same firmware as the GX15</td></tr>
-    <tr><td>RadioMaster TX16S MK2</td><td class="bad">No (simulator only)</td></tr>
-    <tr><td>RadioMaster TX16S MK1</td><td class="bad">No. Expected to work: EdgeTX has one firmware for the MK1 and MK2</td></tr></tbody></table>
+    <tr><td>RadioMaster TX16S MK3</td><td>No (0.3.1 was tested)</td></tr>
+    <tr><td>RadioMaster GX15</td><td class="bad">No</td></tr>
+    <tr><td>RadioMaster GX15 Max</td><td class="bad">No (expected to work)</td></tr>
+    <tr><td>RadioMaster TX16S MK2</td><td class="bad">No</td></tr>
+    <tr><td>RadioMaster TX16S MK1</td><td class="bad">No (expected to work)</td></tr></tbody></table>
     <ul><li>Do not use these files on any other radio.</li>
-    <li>The TX16S MK3 test is one radio and a short time, so do your own checks before you fly.</li>
-    <li>Based on EdgeTX 2.12.5 only. Fixes and features of newer EdgeTX versions are not included.</li>
-    <li>To go back, install the official ${a("https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5", "EdgeTX 2.12.5")} and restore your backup.</li>
+    <li>Based on EdgeTX 2.12.6.</li>
+    <li>To go back, install the official ${a("https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6", "EdgeTX 2.12.6")} and restore your backup.</li>
     <li>This is an unofficial fork, not supported by the EdgeTX team or RadioMaster. Do not report its problems to EdgeTX.</li>
     <li>Copying many small files, such as voices, over the radio's USB connection can be slow.</li></ul>
     <p>More: ${a(`${REPO}/README.md`, "README")} · ${a(`${REPO}/docs/kharma/GUIDE.md`, "Guide")}</p>`,
   "license.title": "Licenses and sources",
   "license.body": `<table><tbody>
-    <tr><td>Firmware</td><td>${a(`${REPO}/LICENSE`, "GPL-2.0")}, like EdgeTX. Unofficial fork of ${a("https://github.com/EdgeTX/edgetx", "EdgeTX")} 2.12.5. ${a("https://github.com/kharmafpv/kharma-fpv", "Source code")}</td></tr>
+    <tr><td>Firmware</td><td>${a(`${REPO}/LICENSE`, "GPL-2.0")}, like EdgeTX. Unofficial fork of ${a("https://github.com/EdgeTX/edgetx", "EdgeTX")} 2.12.6. ${a("https://github.com/kharmafpv/kharma-fpv", "Source code")}</td></tr>
     <tr><td>Voices</td><td>Different terms for each voice. Nana and Mitama are not GPL, and Mitama is for non-commercial use only. VOICEVOX:春歌ナナ, VOICEVOX:暁記ミタマ, Kokoro-82M, EdgeTX sound pack. ${a("sdcard/SOUNDS/CREDITS.md", "CREDITS")}</td></tr>
     <tr><td>Model logos and emblems</td><td>Not GPL, property of their owners. ${a("sdcard/IMAGES/README.md", "Details")}</td></tr>
     <tr><td>ExpressLRS script, Model Locator</td><td>GPL-2.0, changes are marked in the files. The ExpressLRS project itself is GPL-3.0</td></tr>
@@ -426,6 +427,9 @@ const en = {
 
   "fw.h": "Firmware",
   "radio.h": "① Choose your radio",
+  "fw.version": "Version",
+  "fw.latest": (v) => `${v} (latest)`,
+  "fw.older": `Older versions: ${a("https://github.com/kharmafpv/kharma-fpv/releases", "release page")}`,
   "fw.file": (f) => `File to write: ${f}`,
   "fw.shared": (f) => `File to write: ${f} (the GX15 and GX15 Max use the same file)`,
   "fw.nofile": "There is no firmware file for this radio.",
@@ -446,10 +450,10 @@ const en = {
   "picked": (n) => `${n} · Change`,
   "fw.checking": "Checking the firmware file",
   "fw.ask": "Write the firmware?",
-  "fw.ask.text": (n) => `${n}\nDo not unplug USB or turn off the radio until it is complete.`,
+  "fw.ask.text": (n, v) => `${n}\nKHARMA FPV ${v}\nDo not unplug USB or turn off the radio until it is complete.`,
   "fw.ask.yes": "Write",
   "fw.askdiff": "The radio is different. Write anyway?",
-  "fw.askdiff.text": (m, b) => `You chose: ${m}\nRadio: ${b}\nWith the wrong firmware, the radio may not start.`,
+  "fw.askdiff.text": (m, b, v) => `You chose: ${m}\nRadio: ${b}\nKHARMA FPV ${v}\nWith the wrong firmware, the radio may not start.`,
   "fw.askdiff.yes": "Write anyway",
   "fw.cancelled": "Cancelled. The radio was not changed.",
   "fw.writing": "Writing. Watch the screen of the radio too.",
@@ -461,7 +465,7 @@ const en = {
   "next.before": "After step 1: step 2, SD card",
   "next.done": "Step 1 done. Next: step 2, SD card",
   "next.maybe": "If the radio shows Writing complete, step 1 is done. Next: step 2, SD card",
-  "next.why": "After a firmware change, the SD card data must be the same version for the radio to work properly.",
+  "next.why": "After a firmware change, update the SD card data to the latest version too.",
   "next.1": "Check that the radio shows <code>Writing complete</code>, then unplug USB. The radio restarts.",
   "next.2": "Put the SD card in a card reader (faster), or connect USB again and choose <i>USB Storage</i>.",
   "next.3": "Go to step 2 with the button below.",
@@ -473,7 +477,7 @@ const en = {
   "match.data": (v) => `SD card data to write: KHARMA ${v}`,
   "match.none": (v) => `Firmware: this browser has no record of an installation. Check that the version page of the radio shows KHARMA FPV ${v} or newer. If it is older or not KHARMA, start with step 1.`,
   "match.same": (v, m, w) => `Firmware: KHARMA ${v} was written with this browser (${m}, ${w}). It is the same version as the SD card data.`,
-  "match.old": (v) => `Firmware: the last one written was KHARMA ${v}, which does not match the SD card data. Start with step 1.`,
+  "match.old": (v, n) => `Firmware: the last one written with this browser was KHARMA ${v}. The latest is ${n}.`,
   "match.card.same": (v) => `SD card: already KHARMA ${v}.`,
   "match.card.old": (v, n) => `SD card: now KHARMA ${v}. It will become ${n}.`,
   "match.card.none": "SD card: no KHARMA data.",
@@ -525,15 +529,15 @@ const en = {
   "source.korean-edgetx": `Source: synthetic voice made with Google Cloud Text-to-Speech, contributed by @siyeongjang. ${a(`${SOUNDS}#korean-ko-kr`, "Repository")}`,
   "elrs.h": "ELRS settings screen",
   "elrs.kharma": "KHARMA (Lua r18)<br><small>KHARMA design and touch control. Expected to work with ExpressLRS 3.0.0 to 4.1.0, tested with 3.6.4.</small>",
-  "elrs.official": "ExpressLRS official, latest (v1.2.0)<br><small>Settings, Bind tool and two widgets. Needs ExpressLRS 3.5.4 or newer.</small>",
-  "elrs.legacy": "ExpressLRS official, older screen (Lua r18)<br><small>The original single file, for modules older than 3.5.4.</small>",
+  "elrs.official": "ExpressLRS official<br><small>Settings, Bind tool and two widgets. Needs ExpressLRS 3.5.4 or newer. For older modules, choose the older screen (Lua r18).</small>",
+  "elrs.legacy": "Older screen (Lua r18)",
   "elrs.none": "Do not write",
-  "elrs.note": `When you choose one, other ELRS settings screens on the SD card are deleted to avoid duplicates. Official files: ${a("https://github.com/ExpressLRS/Lua/releases/tag/v1.2.0", "ExpressLRS/Lua v1.2.0")} · GPL-3.0 · ${a("elrs/SOURCE.en.md", "Terms")}`,
+  "elrs.note": `When you choose one, other ELRS settings screens on the SD card are deleted to avoid duplicates. Official files: ${a("https://github.com/ExpressLRS/Lua/releases", "ExpressLRS/Lua")} · GPL-3.0 · ${a("elrs/SOURCE.en.md", "Terms")}`,
   "bf.h": "Betaflight settings screen (Lua)",
   "bf.kharma": "KHARMA (based on 1.8.0, test version)<br><small>KHARMA design and touch control. Also works on the TX16S MK3 screen. Not tested with a real aircraft yet.</small>",
-  "bf.official": "Betaflight official (1.8.0)<br><small>The unchanged original, controlled with the buttons only. Does not open on the TX16S MK3.</small>",
+  "bf.official": "Betaflight official<br><small>The unchanged original, controlled with the buttons only. Does not open on the TX16S MK3. Versions 1.7.0 and older open only on the TX16S MK2 and MK1.</small>",
   "bf.none": "Do not write",
-  "bf.note": `Changes PIDs, rates, filters and VTX from the radio. Needs ExpressLRS 2.0.1 or newer and telemetry. The first start only prepares the files and closes, so open it again. Source: ${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0", "betaflight-tx-lua-scripts 1.8.0")} · GPL-3.0 · ${a("betaflight/SOURCE.en.md", "Terms")}`,
+  "bf.note": `Changes PIDs, rates, filters and VTX from the radio. Needs ExpressLRS 2.0.1 or newer and telemetry. The first start only prepares the files and closes, so open it again. Source: ${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases", "betaflight-tx-lua-scripts")} · GPL-3.0 · ${a("betaflight/SOURCE.en.md", "Terms")}`,
   "images.h": "Model images",
   "images.how": "Choose the sets to write. Images already on the SD card are not deleted.",
   "mine.h": "My images",
@@ -662,7 +666,7 @@ const en = {
   "item.small": "Notes and version files",
   "item.base": "Official EdgeTX base files",
   "item.elrs.kharma": "ELRS settings screen · KHARMA",
-  "item.elrs.official": "ELRS settings screen · official, latest",
+  "item.elrs.official": "ELRS settings screen · official",
   "item.elrs.legacy": "ELRS settings screen · official, older",
   "item.bf.kharma": "Betaflight settings screen · KHARMA",
   "item.bf.official": "Betaflight settings screen · official",

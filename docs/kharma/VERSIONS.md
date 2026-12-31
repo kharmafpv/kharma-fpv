@@ -11,8 +11,8 @@
 
 ## Version numbers
 
-KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.4.0, based on EdgeTX 2.12.5**. The tag is
-`kharma-v0.4.0`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
+KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.5.0, based on EdgeTX 2.12.6**. The tag is
+`kharma-v0.5.0`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
 and counts as 0.1.0.
 
 Each part has its own version too:
@@ -26,7 +26,7 @@ Each part has its own version too:
 | ExpressLRS script | SD card, `SCRIPTS/TOOLS` | `elrs-script` |
 | Model Locator | SD card, `SCRIPTS/TOOLS` | `model-locator` |
 | [Betaflight settings screen](BETAFLIGHT.md) | [`web/radio-update/parts/betaflight`](../../web/radio-update/parts/betaflight), option of the radio update page, not in the SD card zip file | `betaflight-script` |
-| [Radio update page](RADIO-UPDATE.md), now **0.1.0** (test version) | [`web/radio-update`](../../web/radio-update), published on GitHub Pages | Not in the file. Change `VERSION` in `public/i18n.js` |
+| [Radio update page](RADIO-UPDATE.md), now **0.2.0** (test version) | [`web/radio-update`](../../web/radio-update), published on GitHub Pages | Not in the file. Change `VERSION` in `public/i18n.js` |
 
 - `kharma` is the version of the whole release and goes up with every release.
 - A part goes up only when that part changes.
@@ -44,7 +44,8 @@ file names and the version page on the radio use it.
    what users have to do.
 3. Build each radio with `tools/kharma-build.sh <new folder> <radio>` (`tx16smk3`, `gx15`, `tx16s`), install the TX16S MK3
    file on a radio and check it. Check the screens of the other radios in the simulator.
-4. Change the version and the links in the download table at the top of both README files, and the version in both guides (`GUIDE.md`, `GUIDE.ko.md`).
+4. Add the previous version to `olderFirmware` in `web/radio-update/downloads.json`, so that it can still be chosen on the radio update page.
+   Change the version and the links in the download table at the top of both README files, and the version in both guides (`GUIDE.md`, `GUIDE.ko.md`).
 5. Commit, merge into `main`, tag `kharma-v<version>`, and build the release files from that commit.
 6. The release notes come from the changelog and start with the download links. Say what was tested on a radio and what was not:
    the GX15 (and GX15 Max) and TX16S (MK2 and MK1) files are marked **untested** until someone has checked them on the radio. For radios and ExpressLRS versions,

@@ -4,14 +4,36 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.5.0
+
+Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-version) has the steps to update from an older version.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware | 0.3.0 → **0.4.0** | Changed | Install the firmware file of your radio |
+| Bootloader | 0.3.0 → **0.4.0** | Changed | TX16S MK3 and GX15: installed with the firmware. TX16S MK2 and MK1: see the [README](../../README.md#first-installation) |
+| Voices, images, ExpressLRS settings screen, Model Locator | | Same | Nothing. Copy only `kharma-versions.txt` |
+| Radio update page | 0.1.0 → **0.2.0** | Changed | Nothing |
+
+**Added**
+
+- You can choose the version of the firmware and of the official ELRS and Betaflight settings screens on the radio update page. The latest version is selected at first.
+
+**Changed**
+
+- Includes the fixes and improvements of EdgeTX 2.12.6. The full list is in [EdgeTX 2.12.6](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6).
+- With extended trims, a trim first stops at the end of the normal range. Press the button again to go further.
+
+**Fixed**
+
+- Switch warning positions were wrong after opening models and templates in the old format. If a model was already saved with wrong
+  positions, choose them again under *Pre-start Checks* in **Model Settings**.
+- Timers below zero did not show the `-` sign.
+
 ## 0.4.0 (2026-12-31)
 
 Based on EdgeTX 2.12.5. **One new voice, a web page that updates the radio, and a Betaflight settings screen.** If you have 0.3.1, there is
 nothing you must do.
-
-> [!WARNING]
-> The 0.4.0 firmware files have not been installed on a radio yet. Their code is the same as in 0.3.1, which was tested on a TX16S MK3; only the
-> version number changed. The files for the **GX15 (and GX15 Max)** and **TX16S MK2 and MK1** are **untested** on a radio, as before.
 
 | Part | Version | Change | What to do |
 |---|---|---|---|
@@ -27,10 +49,10 @@ nothing you must do.
 
 - `english-bella`: the Bella voice without an effect. There are now ten voices.
 - [Radio update page](RADIO-UPDATE.md) (test version): writes the firmware (TX16S MK3, GX15, GX15 Max) and the SD card from Chrome or Edge on a computer, with
-  only the voices and parts you choose. It can back up the card first. The current version was not tested with a real SD card.
+  only the voices and parts you choose. It can back up the card first.
 - [Betaflight settings screen](BETAFLIGHT.md) (test version): PIDs, rates, filters and VTX with the KHARMA design and touch control. It also opens on the
-  TX16S MK3. Checked in the simulator only. It is not in the SD card zip file.
-- The GX15 Max is in the list of radios. It uses the same file as the GX15 and is untested.
+  TX16S MK3. It is not in the SD card zip file.
+- The GX15 Max is in the list of radios. It uses the same file as the GX15.
 
 ## 0.3.1 (2026-12-25)
 
@@ -44,29 +66,24 @@ Based on EdgeTX 2.12.5. **Only the ELRS settings screen changed.** If you have 0
 | ExpressLRS settings screen | 0.2.0 (Lua r16) → **0.3.0 (Lua r18)** | Changed | Copy `SCRIPTS/TOOLS/elrsV3.lua` and delete `elrsV3.luac` in the same folder |
 | Model Locator (based on 1.12) | 0.2.0 | Same | Nothing |
 
-Also copy `kharma-versions.txt` to the root of the SD card. The [README](../../README.md#if-you-have-030-two-small-files-only) has the steps. If you
+Also copy `kharma-versions.txt` to the root of the SD card. If you
 do not install the firmware again, the `KHARMA FPV` row of the version page still shows 0.3.0.
 
 **Changed**
 
 - The ELRS settings screen is based on the official **Lua r18** and is expected to work with ExpressLRS 4.1.0 too. The
-  [README](../../README.md#expresslrs-elrs) lists the expected versions and the ones tested on a real device.
+  [README](../../README.md#expresslrs-elrs) lists the supported versions.
 - The title shows the name of the open folder, and Back goes up one level in a folder inside a folder.
 - With ExpressLRS 4.0.1 or older the list has one more row, `Bad/Good`, as in the official r18.
-- The TX16S MK1 (the original TX16S) is in the list of radios. It uses the same file as the MK2 and is untested.
+- The TX16S MK1 (the original TX16S) is in the list of radios. It uses the same file as the MK2.
 
 **Fixed**
 
-- The ELRS settings screen could close with an error or stop when a value was changed while the list was loading. The official script
-  has this problem too.
+- The ELRS settings screen could close with an error when a value was changed while the list was loading.
 
 ## 0.3.0 (2026-12-25)
 
 Based on EdgeTX 2.12.5.
-
-> [!WARNING]
-> The files for the **GX15** and the **TX16S MK2** are **untested**: nobody has installed them on a radio yet. Their
-> screens were checked in the simulator only.
 
 | Part | Version | Change | What to do |
 |---|---|---|---|
@@ -82,7 +99,7 @@ Copy `kharma-versions.txt` to the root of the SD card too, so that the version p
 **Added**
 
 - Firmware for the RadioMaster **GX15** (480x320) and **TX16S MK2** (480x272), with the same design: default screens,
-  Glance, warning screens, bootloader and both apps. The GX15 Max has not been checked either.
+  Glance, warning screens, bootloader and both apps.
 
 **Changed**
 

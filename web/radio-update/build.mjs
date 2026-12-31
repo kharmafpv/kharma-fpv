@@ -48,16 +48,21 @@ await cp(parts, out, { recursive: true, filter: (s) => skip(s) && !s.endsWith("i
 // en은 english-nana와 내용이 같아 뺌
 await cp(sdcard, to("sdcard"), { recursive: true, filter: (s) => skip(s) && s !== path.join(sdcard, "SOUNDS/en") });
 
-const release = `https://github.com/${REPO}/releases/download/kharma-v${version}`, sums = (await get(`${release}/SHA256SUMS.txt`)).toString();
+// 최신 판과 이전 판을 모두 합쳐 5개까지(판이 늘어도 목록과 페이지 용량이 늘지 않게). 이전 판은 페이지에서 쓸 수 있는 uf2만
 await mkdir(to("firmware"));
-for (const f of downloads.firmware) {
-  const name = `kharma-${f.replace(".", `-${version}.`)}`, want = sums.split("\n").map((l) => l.trim().split(/\s+\*?/)).find(([, n]) => n === name)?.[0];
-  if (!want) throw new Error(`SHA256SUMS.txt에 없습니다: ${name}`);
-  await writeFile(to("firmware", name), await get(`${release}/${name}`, want));
+for (const v of [...new Set([version, ...downloads.olderFirmware])].slice(0, 5)) {
+  const release = `https://github.com/${REPO}/releases/download/kharma-v${v}`, sums = (await get(`${release}/SHA256SUMS.txt`)).toString();
+  for (const f of downloads.firmware) {
+    if (v !== version && !f.endsWith(".uf2")) continue;
+    const name = `kharma-${f.replace(".", `-${v}.`)}`, want = sums.split("\n").map((l) => l.trim().split(/\s+\*?/)).find(([, n]) => n === name)?.[0];
+    if (!want) throw new Error(`SHA256SUMS.txt에 없습니다: ${name}`);
+    await writeFile(to("firmware", name), await get(`${release}/${name}`, want));
+  }
 }
 for (const v of downloads.voices) await unpack({ ...v, from: `SOUNDS/${v.from}` }, to("voices", v.id));
 for (const p of downloads.parts) await unpack(p, to(p.to));
-for (const f of ["LICENSE.txt", "SOURCE.txt"]) await cp(path.join(parts, "betaflight/kharma/SCRIPTS/BF", f), to("betaflight/v1.8.0/SCRIPTS/BF", f));
+const officialOf = (kind) => downloads.parts.map((p) => p.to.split("/")).filter(([k, v]) => k === kind && /^v\d/.test(v)).map(([, v]) => v); // 공식 판의 폴더: v1.2.0, v1.1.0 ...
+for (const v of officialOf("betaflight")) for (const f of ["LICENSE.txt", "SOURCE.txt"]) await cp(path.join(parts, "betaflight/kharma/SCRIPTS/BF", f), to("betaflight", v, "SCRIPTS/BF", f));
 
 // 페이지가 읽는 목록
 const all = await list(to("sdcard")), voices = {}, images = [], kharma = [], locator = [];
@@ -87,8 +92,8 @@ const official = [];
 for (const v of downloads.voices) official.push({ id: v.id, files: await list(to("voices"), v.id) });
 const manifest = {
   voices, official, locator, versions, base, firmware,
-  elrs: { kharma, official: await list(to("elrs"), "v1.2.0"), legacy: await list(to("elrs"), "legacy") },
-  betaflight: { kharma: await scripts("kharma"), official: await scripts("v1.8.0") },
+  elrs: { kharma, official: (await Promise.all(officialOf("elrs").map((v) => list(to("elrs"), v)))).flat(), legacy: await list(to("elrs"), "legacy") },
+  betaflight: { kharma: await scripts("kharma"), official: (await Promise.all(officialOf("betaflight").map(scripts))).flat() },
   credits: all.find((f) => f.path === "SOUNDS/CREDITS.md"),
   images: groups.filter((g) => g.files.length), imagesReadme: images.find((f) => f.path === "IMAGES/README.md"),
 };

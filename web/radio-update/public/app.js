@@ -64,7 +64,8 @@ function explain(e) {
 const detail = (e) => `${e.name}: ${e.text?.() ?? e.message}${e.path ? ` (${e.path})` : ""}`;
 
 const chosen = () => [...document.querySelectorAll("[name=voice]:checked")].map((i) => i.value);
-const elrsPick = () => document.querySelector("[name=elrs]:checked").value;
+const LEGACY = "r18"; // ELRS 공식 이전 화면. 버전 목록의 맨 끝에 둠
+const elrsPick = () => { const v = document.querySelector("[name=elrs]:checked").value; return v === "official" && $("elrs-version").value === LEGACY ? "legacy" : v; };
 const bfPick = () => document.querySelector("[name=bf]:checked").value;
 const pickedGroups = () => parts.images.filter((g, i) => document.querySelector(`[name=group][value="${i}"]`).checked);
 const officialVoice = (id) => parts.official.find((v) => v.id === id);
@@ -78,7 +79,34 @@ const setRange = (v) => (document.querySelector(`[name=range][value=${v}]`).chec
 const sdModel = () => MODELS.find((m) => m.id === $("sd-model").value);
 const fwModel = () => MODELS.find((m) => m.id === $("fw-model").value);
 const board = (m) => m?.file ?? m?.id; // 펌웨어 파일 이름과 조종기 Board-ID에 쓰는 이름
-const fwPart = () => parts?.firmware.find((f) => f.path.startsWith(`kharma-${board(fwModel())}-`));
+const fwVersion = () => $("fw-version").value || part(parts.versions, "kharma"); // 처음에는 최신
+const fwPart = () => parts?.firmware.find((f) => f.path.startsWith(`kharma-${board(fwModel())}-${fwModel()?.uf2 ? fwVersion() : part(parts.versions, "kharma")}.`));
+// 받아 둔 펌웨어의 판을 새것부터
+function listVersions() {
+  const now = part(parts.versions, "kharma"), before = fwVersion();
+  options($("fw-version"), parts.firmware.map((f) => f.path.match(/-(\d+\.\d+\.\d+)\.\w+$/)[1]), now, before);
+  const legacy = $("elrs-version").value === LEGACY;
+  for (const kind of ["elrs", "bf"]) options($(`${kind}-version`), officialVersions(kind), officialVersions(kind)[0], officialVersion(kind));
+  $("elrs-version").append(new Option(t("elrs.legacy"), LEGACY));
+  if (legacy) $("elrs-version").value = LEGACY;
+  for (const s of ["elrs-version", "bf-version"]) $(s).setAttribute("aria-label", t("fw.version"));
+}
+const newest = (list) => [...new Set(list)].sort((a, b) => b.localeCompare(a, "en", { numeric: true }));
+function options(select, list, now, value) {
+  select.replaceChildren(...newest(list).map((v) => new Option(v === now ? t("fw.latest", v) : v, v)));
+  select.value = value;
+}
+// ELRS와 Betaflight 공식 화면의 판. 파일 목록은 판마다 v1.2.0/ 같은 폴더로 시작
+const official = (kind) => parts[kind === "bf" ? "betaflight" : kind].official;
+const officialVersions = (kind) => newest(official(kind).map((f) => f.path.slice(1, f.path.indexOf("/"))));
+const officialVersion = (kind) => { const all = officialVersions(kind), v = $(`${kind}-version`).value; return all.includes(v) ? v : all[0]; }; // 처음에는 최신
+const officialFiles = (kind) => official(kind).filter((f) => f.path.startsWith(`v${officialVersion(kind)}/`));
+const VERSION_DIR = /^(v[\d.]+|legacy|kharma)\//;
+// 다른 공식 판에만 있는 파일. 판을 바꾸면 지움
+function otherVersions(kind) {
+  const keep = new Set(officialFiles(kind).map((f) => f.path.replace(VERSION_DIR, "")));
+  return [...new Set(official(kind).map((f) => f.path.replace(VERSION_DIR, "")).flatMap((p) => (p.endsWith(".lua") ? [p, `${p}c`] : [p])))].filter((p) => !keep.has(p) && !keep.has(p.replace(/c$/, "")));
+}
 
 const SMALL = 5; // 용량 내역의 순서: 음성, ELRS와 Betaflight, 이미지, Locator, EdgeTX 파일, 안내
 // 이 판의 파일만 받게 파일의 시각을 붙임
@@ -92,11 +120,11 @@ function plan() {
   if ($("locator").checked) add(3, "Model Locator", parts.locator, "sdcard/");
   const e = elrsPick(), groups = pickedGroups();
   if (e === "kharma") add(1, t("item.elrs.kharma"), parts.elrs.kharma, "sdcard/");
-  if (e === "official") add(1, t("item.elrs.official"), parts.elrs.official, "elrs/", "v1.2.0/");
+  if (e === "official") add(1, `${t("item.elrs.official")} ${officialVersion("elrs")}`, officialFiles("elrs"), "elrs/", `v${officialVersion("elrs")}/`);
   if (e === "legacy") add(1, t("item.elrs.legacy"), parts.elrs.legacy, "elrs/", "legacy/");
   const b = bfPick();
   if (b === "kharma") add(1, t("item.bf.kharma"), parts.betaflight.kharma, "betaflight/", "kharma/");
-  if (b === "official") add(1, t("item.bf.official"), parts.betaflight.official, "betaflight/", "v1.8.0/");
+  if (b === "official") add(1, `${t("item.bf.official")} ${officialVersion("bf")}`, officialFiles("bf"), "betaflight/", `v${officialVersion("bf")}/`);
   for (const g of groups) add(2, t("item.image", groupName(g)), g.files, "sdcard/");
   // 내 이미지는 url 대신 브라우저에 있는 내용(data)을 씀
   for (const j of mine.jobs()) files.set(j.path, { rank: 2, item: t("item.image", t("mine.h")), ...j });
@@ -152,8 +180,8 @@ function versionsText(before, gone = []) {
   const set = {
     voices: [v.some((x) => !officialVoice(x)) && ours("voices"), v.some(officialVoice) && "2.12.3 EdgeTX official"].filter(Boolean).join(", "),
     images: pickedGroups().length ? ours("images") : part(old, "images"),
-    "elrs-script": { kharma: ours("elrs-script"), official: "1.2.0 ExpressLRS official", legacy: "r18 ExpressLRS official", none: part(old, "elrs-script") }[e],
-    "betaflight-script": { kharma: ours("betaflight-script"), official: "1.8.0 Betaflight official", none: part(old, "betaflight-script") }[bfPick()],
+    "elrs-script": { kharma: ours("elrs-script"), official: `${officialVersion("elrs")} ExpressLRS official`, legacy: "r18 ExpressLRS official", none: part(old, "elrs-script") }[e],
+    "betaflight-script": { kharma: ours("betaflight-script"), official: `${officialVersion("bf")} Betaflight official`, none: part(old, "betaflight-script") }[bfPick()],
     "model-locator": $("locator").checked ? ours("model-locator") : full() ? "1.12 EdgeTX official" : part(old, "model-locator"),
   };
   return ["# Written by the KHARMA FPV web page.", ...["kharma", "firmware", "bootloader"].map((k) => `${k}=${ours(k)}`), ...Object.entries(set).filter(([, x]) => x).map(([k, x]) => `${k}=${x}`)].join("\n") + "\n";
@@ -162,9 +190,9 @@ function versionsText(before, gone = []) {
 const elrsLeftovers = (e) => e === "none" ? [] : [
   ...["elrs", "elrsV2", "elrsV3"].flatMap((n) => [`${n}.lua`, `${n}.luac`]).filter((n) => n !== { kharma: "elrsV3.lua", legacy: "elrs.lua" }[e]),
   ...(e === "official" ? [] : ["ExpressLRS"]),
-].map((n) => `SCRIPTS/TOOLS/${n}`);
+].map((n) => `SCRIPTS/TOOLS/${n}`).concat(e === "official" ? otherVersions("elrs") : []);
 // 공식 Betaflight 스크립트로 바꾸면 KHARMA 판에만 있는 파일은 지움
-const bfLeftovers = () => bfPick() === "official" ? ["ui_kharma", "TEMPLATES/800x480"].flatMap((n) => [`SCRIPTS/BF/${n}.lua`, `SCRIPTS/BF/${n}.luac`]) : [];
+const bfLeftovers = () => bfPick() === "official" ? ["ui_kharma", "TEMPLATES/800x480"].flatMap((n) => [`SCRIPTS/BF/${n}.lua`, `SCRIPTS/BF/${n}.luac`]).concat(otherVersions("bf")) : [];
 
 /* ---------- SD카드에 있는 것에 맞추기 ---------- */
 // found: 읽은 결과. synced: 설정을 카드에 맞췄으므로, 켜져 있던 것을 끄면 지움. 맞추지 않았으면(이어서 넣기 등) 아무것도 지우지 않음
@@ -176,8 +204,8 @@ function removals() {
   const out = [], add = (label, paths, key) => out.push({ label, paths, key });
   for (const v of found.voices) if (!chosen().includes(v)) add(t("item.voice", voiceName(v)), [`SOUNDS/${v}`]);
   // 「넣지 않음」으로 바꾸면 카드의 ELRS 화면을 모두, 다른 것으로 바꾸면 있던 것만
-  if (found.elrs !== "none" && elrsPick() !== found.elrs) add(t(`item.elrs.${found.elrs}`), cards.tops((elrsPick() === "none" ? Object.values(parts.elrs).flat() : parts.elrs[found.elrs]).map((f) => f.path.replace(/^(v1\.2\.0|legacy)\//, ""))), elrsPick() === "none" && "elrs-script");
-  if (found.bf !== "none" && bfPick() === "none") add(t(`item.bf.${found.bf}`), cards.tops(parts.betaflight[found.bf].map((f) => f.path.replace(/^(v1\.8\.0|kharma)\//, ""))), "betaflight-script");
+  if (found.elrs !== "none" && elrsPick() !== found.elrs) add(t(`item.elrs.${found.elrs}`), cards.tops((elrsPick() === "none" ? Object.values(parts.elrs).flat() : parts.elrs[found.elrs]).map((f) => f.path.replace(VERSION_DIR, ""))), elrsPick() === "none" && "elrs-script");
+  if (found.bf !== "none" && bfPick() === "none") add(t(`item.bf.${found.bf}`), cards.tops(parts.betaflight[found.bf].map((f) => f.path.replace(VERSION_DIR, ""))), "betaflight-script");
   const on = pickedGroups();
   for (const g of parts.images) if (found.groups.includes(g.name) && !on.includes(g)) add(t("item.image", groupName(g)), g.files.map((f) => f.path), !on.length && "images");
   if (found.locator && !$("locator").checked) add("Model Locator", cards.tops(parts.locator.map((f) => f.path)), "model-locator");
@@ -190,12 +218,14 @@ function filesOf(r, sizes = onCardNow) {
   return [...sizes].filter(([k]) => !keep.has(k) && low.some((p) => k === p || k.startsWith(p + "/")));
 }
 const settings = () => JSON.stringify({ ...snapshot(), mine: 0 });
+const pickElrs = (e) => { document.querySelector(`[name=elrs][value=${e === "legacy" ? "official" : e}]`).checked = true; if (e === "legacy") $("elrs-version").value = LEGACY; else if (e === "official") $("elrs-version").value = officialVersion("elrs"); };
 // 카드에 있는 대로 설정을 바꿈. KHARMA 데이터가 없는 카드는 알아본 것만 맞추고 나머지는 권장값을 둠. 바뀐 것이 있으면 true
 function sync() {
   const before = settings(), f = found, check = (name, on) => { for (const i of document.querySelectorAll(`[name=${name}]`)) { i.checked = on(i.value); if (name === "group") i.dispatchEvent(new Event("change")); } };
   if (f.kharma || f.voices.length) { voiceTouched = true; check("voice", (v) => f.voices.includes(v)); }
-  if (f.kharma || f.elrs !== "none") check("elrs", (v) => v === f.elrs);
+  if (f.kharma || f.elrs !== "none") pickElrs(f.elrs);
   if (f.kharma || f.bf !== "none") check("bf", (v) => v === f.bf);
+  for (const [kind, v] of [["elrs", f.elrsVersion], ["bf", f.bfVersion]]) if (officialVersions(kind).includes(v)) $(`${kind}-version`).value = v;
   if (f.kharma || f.groups.length) check("group", (v) => f.groups.includes(parts.images[v].name));
   if (f.kharma || f.locator) $("locator").checked = f.locator;
   // 파일이 같은 기종은 카드로 구별되지 않으므로, 이미 고른 것이 맞으면 그대로 둠
@@ -251,7 +281,7 @@ function showMatch() {
   const lines = [[t("match.data", now)]];
   if (!f) lines.push([t("match.none", min)]);
   else if (f.version === now) lines.push([t("match.same", f.version, f.model, when(f.when)), "good"]);
-  else lines.push([t("match.old", f.version), "bad"]);
+  else lines.push([t("match.old", f.version, now)]);
   if (card) lines.push(onCard === now ? [t("match.card.same", onCard), "good"] : onCard ? [t("match.card.old", onCard, now), "bad"] : [t("match.card.none")]);
   $("match").replaceChildren(...lines.map(([t, c]) => Object.assign(document.createElement("p"), { textContent: t, className: c ?? "" })));
 }
@@ -309,11 +339,12 @@ function refresh() {
   const manual = !!m && (!m.uf2 || !f), nextUp = manual || fwSent;
   $("fw-write").hidden = manual;
   $("fw-manual").hidden = !manual;
+  $("fw-version-row").hidden = $("fw-older").hidden = !!m && !m.uf2;
   $("fw-go").classList.toggle("main", !nextUp);
   $("go-sd").classList.toggle("main", nextUp);
   $("fw-pick").disabled = !canWrite || busy;
   $("sd-pick").disabled = !canWrite || busy;
-  for (const i of document.querySelectorAll("#sd input:not([type=text]), #sd-model, #lanes, #my-model, #my-add, #fw-model, nav button, #go-sd, #go-fw")) i.disabled = busy;
+  for (const i of document.querySelectorAll("#sd input:not([type=text]), #sd-model, #lanes, #my-model, #my-add, #fw-model, #fw-version, #elrs-version, #bf-version, nav button, #go-sd, #go-fw")) i.disabled = busy;
 }
 
 async function run(task) {
@@ -409,7 +440,7 @@ $("lanes").onchange = () => { try { localStorage.setItem(LANES, $("lanes").value
 // 진행 팝업에 보일 동시 개수와 속도. 지우기는 크기가 없어 파일 수로
 const laneText = (tune, erasing) => { const n = tune.limit, s = tune.speed(); return () => `${t("lanes.now", n)}${!s ? "" : ` · ${erasing ? t("lanes.files", Math.round(s.files)) : `${mb1(s.bytes)}/s`}`}`; };
 const snapshot = () => ({
-  voices: chosen(), active: $("active").value, elrs: elrsPick(), bf: bfPick(), groups: pickedGroups().map((g) => g.name), range: full() ? "full" : "kharma", model: $("sd-model").value,
+  voices: chosen(), active: $("active").value, elrs: elrsPick(), elrsVersion: officialVersion("elrs"), bf: bfPick(), bfVersion: officialVersion("bf"), groups: pickedGroups().map((g) => g.name), range: full() ? "full" : "kharma", model: $("sd-model").value,
   scope: document.querySelector("[name=scope]:checked").value, mine: mine.count(), ...Object.fromEntries(["locator", "backup", "wipe", "keep", "skip"].map((i) => [i, $(i).checked])),
 });
 function keepPending() {
@@ -425,7 +456,9 @@ function restore() {
   const u = p.ui, box = (name, on) => { for (const i of document.querySelectorAll(`[name=${name}]`)) { i.checked = on(i.value); if (name === "group") i.dispatchEvent(new Event("change")); } };
   voiceTouched = reloaded = true;
   box("voice", (v) => u.voices.includes(v)); box("group", (v) => u.groups.includes(parts.images[v].name));
-  for (const [name, v] of [["elrs", u.elrs], ["bf", u.bf ?? "none"], ["range", u.range], ["scope", u.scope]]) box(name, (x) => x === v);
+  for (const [name, v] of [["bf", u.bf ?? "none"], ["range", u.range], ["scope", u.scope]]) box(name, (x) => x === v);
+  pickElrs(u.elrs);
+  for (const [kind, v] of [["elrs", u.elrs === "legacy" ? null : u.elrsVersion], ["bf", u.bfVersion]]) if (officialVersions(kind).includes(v)) $(`${kind}-version`).value = v;
   for (const i of ["locator", "backup", "wipe", "keep"]) $(i).checked = u[i];
   $("skip").checked = !!u.skip;
   $("sd-model").value = u.model;
@@ -658,7 +691,7 @@ async function writeDrive() {
     const same = drive.board === id;
     const found = drive.board ?? t("unknown"), key = same ? "fw.ask" : "fw.askdiff";
     work.tick(() => t("work.confirm.fw"), 1);
-    const yes = await ask(t(key), same ? t("fw.ask.text", modelName(m)) : t("fw.askdiff.text", id, found), t(`${key}.yes`));
+    const yes = await ask(t(key), same ? t("fw.ask.text", modelName(m), version) : t("fw.askdiff.text", id, found, version), t(`${key}.yes`));
     if (!yes) { log(() => t("log.nowrite")); return work.end("cancel", () => t("fw.cancelled")); }
     if (!same) log(() => t("log.differs", id, found), "bad");
     // 단계마다 기록: 드라이브가 진짜 저장장치가 아니라 어디서 실패하는지가 이번 시험의 핵심
@@ -693,7 +726,7 @@ for (const s of ["sd-model", "my-model", "fw-model"]) $(s).append(new Option("",
 // 말을 바꾸면 다시 만들 것
 onLang(() => {
   for (const s of ["sd-model", "my-model", "fw-model"]) for (const o of $(s).options) o.textContent = o.value ? modelName(MODELS.find((m) => m.id === o.value)) : t("model.pick");
-  if (parts) { if (!busy) firstVoice(); showMatch(); refresh(); }
+  if (parts) { if (!busy) firstVoice(); listVersions(); showMatch(); refresh(); }
 });
 for (const b of document.querySelectorAll("[data-lang]")) b.onclick = () => setLang(b.dataset.lang);
 render();
@@ -713,7 +746,9 @@ addEventListener("dragleave", (e) => { if (!e.relatedTarget) $("my-drop").classL
 addEventListener("drop", (e) => { if (!e.dataTransfer.types.includes("Files")) return; e.preventDefault(); $("my-drop").classList.remove("over"); if (!busy && parts && e.target.closest?.("#my-drop")) mine.add([...e.dataTransfer.files]); });
 { const m = MODELS.find((x) => x.name === flashed()?.model); if (m) $("sd-model").value = m.id; }
 $("fw-model").onchange = () => { $("sd-model").value ||= $("fw-model").value; showBoard(); refresh(); };
-for (const i of ["locator", "backup", "keep", "sd-model"]) $(i).onchange = refresh;
+for (const i of ["locator", "backup", "keep", "sd-model", "fw-version"]) $(i).onchange = refresh;
+// 버전을 바꾸면 그 줄도 고름
+for (const kind of ["elrs", "bf"]) $(`${kind}-version`).onchange = () => { document.querySelector(`[name=${kind}][value=official]`).checked = true; refresh(); };
 $("usage-more").ontoggle = () => { $("usage-body").hidden = !$("usage-more").open; };
 for (const i of document.querySelectorAll("[name=range], [name=elrs], [name=bf], [name=scope]")) i.onchange = refresh;
 // 지우면 공식 파일도 사라지므로 전체를 기본으로. 그 뒤 직접 바꿀 수 있음

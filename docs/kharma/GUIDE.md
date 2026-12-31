@@ -7,22 +7,22 @@
 > [!WARNING]
 > **Use only the file listed for your radio.** The hardware is different, and a radio with the wrong file may not start.
 
-| Radio | Screen | File | Status |
+| Radio | Screen | File | Tested on a real device |
 |---|---|---|---|
-| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Used on a radio |
-| RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | **Untested.** Simulator only |
-| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<version>.uf2` | **Untested.** Expected to work: same file as the GX15, only the gimbals and the case differ |
-| RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` | **Untested.** Simulator only |
-| RadioMaster TX16S MK1 (the original TX16S) | 480x272 | `kharma-tx16s-<version>.bin` | **Untested.** Expected to work: EdgeTX has one firmware for the MK1 and MK2 |
+| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Not tested (0.3.1 was tested) |
+| RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | Not tested |
+| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<version>.uf2` | Not tested (expected to work). Same file as the GX15 |
+| RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` | Not tested |
+| RadioMaster TX16S MK1 (the original TX16S) | 480x272 | `kharma-tx16s-<version>.bin` | Not tested (expected to work). Same file as the MK2 |
 
 Do not use these files on any other radio.
 
-- **Based on EdgeTX 2.12.5 only.** Fixes and features of newer EdgeTX versions are not included.
+- **Based on EdgeTX 2.12.6.**
 - **Back up first.** Copy the whole SD card, including `MODELS` and `RADIO`, before you install or go back.
 - **Charge the radio battery before flashing.** If power is lost while writing, the radio may not start.
 - **Test with the propellers removed**: switches, arming, failsafe, telemetry and voice alerts.
 - Modified firmware can fail in ways the official release does not. You use it at your own risk.
-- To go back, install the official [EdgeTX 2.12.5](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5) and
+- To go back, install the official [EdgeTX 2.12.6](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6) and
   restore your backup.
 
 ## Which version is this?
@@ -30,33 +30,19 @@ Do not use these files on any other radio.
 | | |
 |---|---|
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV version | **0.4.0**. The version of each part is on the last tab of **Radio Settings** |
-| Base version | **EdgeTX 2.12.5** (tag [`v2.12.5`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.5), commit `0ebe2e98b`) |
-| Branches | `main` for releases, `develop` for daily work |
-| Target radios | RadioMaster TX16S MK3. GX15, GX15 Max, TX16S MK2 and TX16S MK1 are untested |
-
-### Why not the latest version?
-
-This fork supports **2.12.5 only** for now. With the newer 2.12.6, switches and the screen froze during use on
-the author's TX16S MK3. The freezes went away after returning to 2.12.5, so the work stays on that version.
-This is the experience on one radio; the cause has not been identified.
-
-## Status
-
-The author uses it on a TX16S MK3. Screens, voices and the ExpressLRS script were checked there. That is one radio
-and a short time, so do your own checks before you fly. The GX15 (and GX15 Max) and TX16S (MK1 and MK2) files have never been
-installed on a radio. The *No SD card* and *Emergency mode* screens were only checked on a computer.
+| KHARMA FPV version | **0.5.0**. The version of each part is on the last tab of **Radio Settings** |
+| Base version | **EdgeTX 2.12.6** (tag [`v2.12.6`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6), commit `d218bfefc`) |
+| Target radios | RadioMaster TX16S MK3, GX15, GX15 Max, TX16S MK2, TX16S MK1 |
 
 ## Supported versions
 
-| Part | Supported now | Later versions |
-|---|---|---|
-| EdgeTX | 2.12.5 | Added after testing on a radio |
-| ExpressLRS settings script (`elrsV3.lua`) | Lua r18, expected to work with ExpressLRS 3.0.0 to 4.1.0, tested on a real device with 3.6.4 only ([table](../../README.md#expresslrs-elrs)) | One file per version in [tools/elrs-theme](../../tools/elrs-theme/README.md) |
-| Model Locator by RSSI | 1.12 | |
+| Part | Supported |
+|---|---|
+| EdgeTX | 2.12.6 |
+| ExpressLRS settings script (`elrsV3.lua`) | Lua r18, expected to work with ExpressLRS 3.0.0 to 4.1.0, tested on a real device with 3.6.4 only ([table](../../README.md#expresslrs-elrs)) |
+| Model Locator by RSSI | 1.12 |
 
-Branches, release names and the steps to add a version are in [docs/kharma/VERSIONS.md](VERSIONS.md). Changes in each release are in the
-[changelog](CHANGELOG.md).
+Changes in each release are in the [changelog](CHANGELOG.md).
 
 ## What is different from EdgeTX
 
@@ -64,9 +50,9 @@ Branches, release names and the steps to add a version are in [docs/kharma/VERSI
 
 ![Power on, power off, USB, bootloader, channel monitor and statistics](system.png)
 
-Menus, page order, keys and touch gestures work as in EdgeTX 2.12.5. These things are different:
+Menus, page order, keys and touch gestures work as in EdgeTX 2.12.6. These things are different:
 
-| | EdgeTX 2.12.5 | This fork |
+| | EdgeTX 2.12.6 | This fork |
 |---|---|---|
 | Themes | Theme files on the SD card | **Dark** and **White**, built in. Theme files on the SD card are not used |
 | Screens of a new model | One empty screen | Four ready-made screens (see below) |
@@ -123,7 +109,7 @@ Lua version replaces the built-in one.
 
 ## Voices
 
-Ten voices are included. All of them are 1.2 times faster than normal speech. `english-bella` is new in 0.4.0.
+Ten voices are included. All of them are 1.2 times faster than normal speech.
 
 | Folder | Language | Voice | Effect |
 |---|---|---|---|

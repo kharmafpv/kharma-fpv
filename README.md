@@ -2,31 +2,31 @@
 
 **English** | [한국어](README.ko.md)
 
-An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.5 with a redesigned interface.
+An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.6 with a redesigned interface.
 
 > [!TIP]
-> **Install from your browser: <https://kharmafpv.github.io/kharma-fpv/>** (Radio update page, test version 0.1.0)
+> **Install from your browser: <https://kharmafpv.github.io/kharma-fpv/>** (Radio update page, test version 0.2.0)
 > Writes the firmware and the SD card from Chrome or Edge on a computer, with only the voices and parts you choose. How to use it: [Radio update guide](docs/kharma/RADIO-UPDATE.md). You can also install by hand with the files below.
 
-## Download (0.4.0)
+## Download (0.5.0)
 
 | Radio | File | Tested on a real device |
 |---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16smk3-0.4.0.uf2) | **Yes**: 0.3.1. 0.4.0 has the same firmware source except for the version number, and this file is not installed on a radio yet |
-| RadioMaster GX15 | [**kharma-gx15-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-gx15-0.4.0.uf2) | **No** (simulator only) |
-| RadioMaster GX15 Max | [**kharma-gx15-0.4.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-gx15-0.4.0.uf2), same file as the GX15 | **No**. Expected to work: only the gimbals and the case differ from the GX15 |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.4.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16s-0.4.0.bin) | **No** (simulator only) |
-| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.4.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-tx16s-0.4.0.bin), same file as the MK2 | **No**. Expected to work: EdgeTX has one firmware for the MK1 and MK2 |
-| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.4.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.4.0/kharma-sdcard-0.4.0.zip) (381 MB) | |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16smk3-0.5.0.uf2) | Not tested (0.3.1 was tested) |
+| RadioMaster GX15 | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2) | Not tested |
+| RadioMaster GX15 Max | [**kharma-gx15-0.5.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-gx15-0.5.0.uf2), same file as the GX15 | Not tested (expected to work) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin) | Not tested |
+| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.5.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-tx16s-0.5.0.bin), same file as the MK2 | Not tested (expected to work) |
+| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.5.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.5.0/kharma-sdcard-0.5.0.zip) (381 MB) | |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
 Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
 
-### Versions in 0.4.0
+### Versions in 0.5.0
 
 | Part | Version |
 |---|---|
-| EdgeTX | **2.12.5** |
+| EdgeTX | **2.12.6** |
 | ELRS settings screen | **Lua r18**: [ELRS versions](#expresslrs-elrs) |
 | Model Locator by RSSI | 1.12 |
 | Firmware of the ELRS module and receivers | Not included |
@@ -39,25 +39,18 @@ Older versions and checksums are on the [release page](https://github.com/kharma
 >
 > Charge the radio battery before flashing. If power is lost while writing, the radio may not start.
 
-For a first installation, do [all the steps](#first-installation). If you have 0.2.0 or older, the [changelog](docs/kharma/CHANGELOG.md) says which parts changed.
+### Update from an older version
 
-### If you have 0.3.1: nothing you must do
+| Your version | What to do |
+|---|---|
+| 0.4.0 | Install the firmware (step 3 of the [first installation](#first-installation)). On the SD card, copy only `kharma-versions.txt` |
+| 0.3.1 | Same. For the new voice, also copy `SOUNDS/english-bella` |
+| 0.3.0 | Same. Also copy `SCRIPTS/TOOLS/elrsV3.lua` and delete `elrsV3.luac` in the same folder |
+| 0.2.0 or older | Do all the steps of the [first installation](#first-installation) |
 
-The firmware, the ELRS settings screen, the images and Model Locator are the same. For the new voice, copy `SOUNDS/english-bella` and
-`kharma-versions.txt` from the SD card zip file, or use the radio update page.
+All these files are in the SD card zip file. `kharma-versions.txt` goes in the root of the SD card.
 
-### If you have 0.3.0: two small files only
-
-You do not need the firmware or the SD card zip file again.
-
-1. Download [**elrsV3.lua**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/elrsV3.lua) and [**kharma-versions.txt**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.3.1/kharma-versions.txt).
-2. With the radio turned on, connect USB and choose *USB Storage*.
-3. Copy `elrsV3.lua` to `SCRIPTS/TOOLS` on the SD card and `kharma-versions.txt` to the root of the card. Replace the old files.
-4. If `SCRIPTS/TOOLS/elrsV3.luac` exists, delete it.
-5. Eject the drive on the computer and unplug USB. **The radio does not show an installation message.**
-6. Open the ELRS settings screen. If the **Exit** row at the bottom shows `Lua r18`, you are done. The firmware is the same, so the `KHARMA FPV` row of the version page still shows 0.3.0.
-
-The other changes up to 0.4.0 are optional.
+After the update, check the switch positions under *Pre-start Checks* in **Model Settings** for each model.
 
 ### First installation
 
@@ -74,7 +67,7 @@ TX16S MK3, GX15 and GX15 Max:
 1. Turn the radio off.
 2. Hold both horizontal trims inward (toward each other) and turn the radio on. The bootloader opens.
 3. Connect USB. A drive named `KHARMA_UF2` appears. If the radio still has EdgeTX or KHARMA FPV 0.2.0 or older, the
-   name is `EDGETX_UF2`. If there is no drive, install the official EdgeTX 2.12.5 first.
+   name is `EDGETX_UF2`. If there is no drive, install the official EdgeTX 2.12.6 first.
 4. Copy the `.uf2` file to that drive. Do not eject the SD card drive before the copy ends.
 5. When the radio shows `Writing complete`, unplug USB. The radio restarts.
 
@@ -98,12 +91,10 @@ The ELRS settings screen has the same design. It is in the SD card content, so t
 | ExpressLRS version of the module | Expected to work | Tested on a real device |
 |---|---|---|
 | **3.6.4** | Yes | **Yes**: internal module of a TX16S MK3 |
-| 4.1.0 | Yes | No (checked with the official ELRS simulator only) |
+| 4.1.0 | Yes | No |
 | 3.0.0 to 3.6.3, 4.0.0, 4.0.1 | Yes | No |
 | 4.2.0 or newer | Unknown (not released yet) | No |
 | 2.x or older | No | No |
-
-"Expected to work" because the communication is the same as in the official ELRS script **Lua r18**, which ELRS offers for all versions.
 
 - **Find your version:** it is at the bottom of the ELRS settings screen, for example `3.6.4`.
 - **If something does not work:** delete `SCRIPTS/TOOLS/elrsV3.lua` from the SD card and extract the [official script](https://github.com/ExpressLRS/Lua/releases/latest) to the root of
@@ -119,7 +110,7 @@ The ELRS settings screen has the same design. It is in the SD card content, so t
 
 ## Betaflight settings (test version)
 
-Change the PIDs, rates, filters and VTX of a Betaflight aircraft on the radio, also on the TX16S MK3. Checked in the simulator only. It is an
+Change the PIDs, rates, filters and VTX of a Betaflight aircraft on the radio, also on the TX16S MK3. Not tested with a real aircraft. It is an
 option of the radio update page and not in the SD card zip file: [Betaflight guide](docs/kharma/BETAFLIGHT.md).
 
 <img src="docs/kharma/images/betaflight/pids-800x480.png" width="400" alt="Betaflight settings screen, PIDs page (simulator)">
@@ -141,7 +132,7 @@ GX15 (top) and TX16S MK2 (bottom):
 - **Theme (Dark / White) and warning screen:** logo at the top left › **Radio Settings** › **Themes** tab (palette icon)
 - **Ten voices:** **SYS** button › **Radio Settings** › **Voice**
 
-The menus and controls are the same as in EdgeTX 2.12.5. The [guide](docs/kharma/GUIDE.md) has the differences, the screen and
+The menus and controls are the same as in EdgeTX 2.12.6. The [guide](docs/kharma/GUIDE.md) has the differences, the screen and
 voice settings and the supported versions. The [changelog](docs/kharma/CHANGELOG.md) lists the changes in each version.
 
 Special thanks to my **FPV crew**: **HanFPV** ([Instagram](https://www.instagram.com/hanfpv_/) · [YouTube](https://www.youtube.com/@hanfpv)),

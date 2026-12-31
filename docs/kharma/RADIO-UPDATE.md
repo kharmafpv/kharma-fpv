@@ -6,7 +6,7 @@ A web page that installs KHARMA FPV on a RadioMaster radio from the browser: the
 voices, the ELRS screen and the images, and it writes only those.
 
 > [!WARNING]
-> **Test version 0.1.0.** [What was checked](#what-was-checked) shows what was not tested yet. You can always use the
+> **Test version 0.2.0.** It has not been tested with a real SD card yet, so back up the card first. You can always use the
 > [normal installation](../../README.md#install) instead.
 
 ![Step 2 with the settings matched to the SD card](images/radio-update/step2-en.png)
@@ -49,7 +49,8 @@ Then open `http://localhost:8230`. The build downloads about 140 MB, and the `si
 
 ## Step 1: firmware
 
-1. Choose your radio. **The wrong file can keep the radio from starting.**
+1. Choose your radio. **The wrong file can keep the radio from starting.** The latest version is selected. You can also choose a recent older
+   version.
 2. Turn the radio off, hold both horizontal trims inward and turn it on.
 3. Connect USB. The drive `KHARMA_UF2` (or `EDGETX_UF2`) appears.
 4. Press **Write firmware** and choose that drive. The page checks the file and warns you if the radio is a different one.
@@ -65,8 +66,8 @@ Then open `http://localhost:8230`. The build downloads about 140 MB, and the `si
 | Setting | What it does |
 |---|---|
 | Voices | At least one. Press ▶ to hear a few messages of a voice. *In use* marks the voice the radio uses now. Choose the voice to use after writing |
-| ELRS settings screen | KHARMA, official (latest or older), or none |
-| Betaflight settings screen | KHARMA, official or none (default). [Betaflight guide](BETAFLIGHT.md) |
+| ELRS settings screen | KHARMA, official (choose the version), or none |
+| Betaflight settings screen | KHARMA, official (choose the version) or none (default). [Betaflight guide](BETAFLIGHT.md) |
 | Model images | Groups of images, and your own images |
 | What to write | Only what you chose, or also the official EdgeTX SD files (widgets, themes, templates) |
 | Back up to this computer first | Saves a zip of the whole card, or of settings and models only |
@@ -105,17 +106,6 @@ The progress window shows the step, the number of files at once and the speed. *
 | *The files on the server changed to a new version* | Reload the page and start again |
 
 To go back to EdgeTX, see the [guide](GUIDE.md#before-you-use-it).
-
-## What was checked
-
-| | Status |
-|---|---|
-| Firmware on a TX16S MK3 | **Tested on a real radio** with an earlier build of this page |
-| Firmware on a GX15 or GX15 Max | Not tested |
-| SD card, version 0.1.0 | Virtual folders in Chrome and a FAT32 disk image on a Mac only. **Not tested with a real SD card or through the USB of a radio** |
-| Backup, erasing, continuing after the card was removed | Earlier builds, FAT32 disk image only |
-| The published page on GitHub Pages | Opened in Chrome on a Mac, and the SD card files were written to a virtual folder |
-| Edge, Windows, Linux | Not tested |
 
 ## Version and license
 

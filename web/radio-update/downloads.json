@@ -1,5 +1,6 @@
 {
   "firmware": ["tx16smk3.uf2", "gx15.uf2", "tx16s.bin"],
+  "olderFirmware": ["0.4.0", "0.3.1", "0.3.0"],
   "voices": [
     {"id": "korean-edgetx", "from": "ko", "zip": "https://github.com/EdgeTX/edgetx-sdcard-sounds/releases/download/v2.12.3/edgetx-sdcard-sounds-ko-2.12.3.zip", "sha256": "aabeeaf1c76f9d82285dfa73e1937c36e6718982b4f25a1e2b22aa773f50412d"},
     {"id": "english-joshua-bardwell", "from": "en", "zip": "https://github.com/EdgeTX/edgetx-sdcard-sounds/releases/download/v2.12.3/edgetx-sdcard-sounds-en_us-joshua-bardwell-2.12.3.zip", "sha256": "9831e862703693486b390a00afcdc9ec0469f4e0997ce11527f633f4deee3629"},
@@ -10,7 +11,11 @@
     {"to": "base/c480x320", "zip": "https://github.com/EdgeTX/edgetx-sdcard/releases/download/v2.12.3/c480x320.zip", "sha256": "98a169823fa28ec1b0b628b8cb1354c034257e501a738f338b4c4708e47e7cb1"},
     {"to": "base/c480x272", "zip": "https://github.com/EdgeTX/edgetx-sdcard/releases/download/v2.12.3/c480x272.zip", "sha256": "b116f3875a3d82e4da18d9b4a4da77a2555596e14039bd7184e790354acf48dc"},
     {"to": "elrs/v1.2.0", "zip": "https://github.com/ExpressLRS/Lua/releases/download/v1.2.0/expresslrs-lua-v1.2.0.zip", "sha256": "91999bb00203ce23ea4073fec557901616e01ee766d66c67529a93ed25b65d84"},
+    {"to": "elrs/v1.1.0", "zip": "https://github.com/ExpressLRS/Lua/releases/download/v1.1.0/expresslrs-lua-v1.1.0.zip", "sha256": "dc9dc30dffad55c84552bf0dcc43b8d279cfaa313cbdc40f2924ae11f8c8f6c3"},
+    {"to": "elrs/v1.0.0", "zip": "https://github.com/ExpressLRS/Lua/releases/download/v1.0.0/expresslrs-lua-v1.0.0.zip", "sha256": "a2d89f66ee00e2fa6a248fe194daa8689c1648cef0422cf813b598d89b6cce13"},
     {"to": "elrs/legacy", "zip": "https://github.com/ExpressLRS/Lua/releases/download/v1.2.0/expresslrs-lua-legacy.zip", "sha256": "f4d0a92c0355a367614c76ba33bf70ac9cc74193990aaea4e0cff6ae4c03ffbb"},
-    {"to": "betaflight/v1.8.0", "from": "obj", "zip": "https://github.com/betaflight/betaflight-tx-lua-scripts/releases/download/1.8.0/betaflight-tx-lua-scripts_1.8.0.zip", "sha256": "79406ddbfefe68971eaff2746c2e57c9347829bd406f8d43c313995a4c8370ac"}
+    {"to": "betaflight/v1.8.0", "from": "obj", "zip": "https://github.com/betaflight/betaflight-tx-lua-scripts/releases/download/1.8.0/betaflight-tx-lua-scripts_1.8.0.zip", "sha256": "79406ddbfefe68971eaff2746c2e57c9347829bd406f8d43c313995a4c8370ac"},
+    {"to": "betaflight/v1.7.0", "from": "obj", "zip": "https://github.com/betaflight/betaflight-tx-lua-scripts/releases/download/1.7.0/betaflight-tx-lua-scripts_1.7.0.zip", "sha256": "4af43682af0e4c428a27cea872e04cd4d3c1c0c87e8ec2c9a854c87fd40a7ca0"},
+    {"to": "betaflight/v1.6.0", "from": "obj", "zip": "https://github.com/betaflight/betaflight-tx-lua-scripts/releases/download/1.6.0/betaflight-tx-lua-scripts_1.6.0.zip", "sha256": "ce49d2df5e74dd216aeeda8e17b3e8bc85810fdea3b19e214fa7a6fb298b7eb5"}
   ]
 }

@@ -6,7 +6,7 @@
 [Betaflight TX Lua Scripts 1.8.0](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0)을 KHARMA 디자인과 터치 조작으로 고쳤습니다.
 
 > [!WARNING]
-> **시험판 0.1.0입니다. 시뮬레이터로만 확인했고, 실제 조종기와 기체로는 시험하지 않았습니다.** 프로펠러를 빼고 설정을 바꾸고,
+> **시험판 0.1.0입니다. 실제 조종기와 기체로는 시험하지 않았습니다.** 프로펠러를 빼고 설정을 바꾸고,
 > 비행하기 전에 Betaflight Configurator에서 값을 확인하세요.
 >
 > **배포 파일의 SD카드 zip에는 들어 있지 않습니다.** 아직 시험 중인 [조종기 업데이트 페이지](RADIO-UPDATE.ko.md)에서 고르는 옵션입니다.
@@ -83,10 +83,7 @@ SD카드에 `SCRIPTS/TOOLS/bf.luac`가 있으면 지웁니다.
 | ![첫 화면, 480x320](images/betaflight/menu-480x320.png) | ![첫 화면, 480x272](images/betaflight/menu-480x272.png) |
 | ![PIDs 1, 480x320](images/betaflight/pids-480x320.png) | ![PIDs 1, 480x272](images/betaflight/pids-480x272.png) |
 
-## 확인 상태
-
-- **시뮬레이터에서 가짜 응답으로 확인:** 세 화면 크기, 페이지 17개, 터치, PID를 저장하면 바꾼 값만 달라져 나가는 것
-- **확인하지 못함:** 실제 조종기와 기체, 실제 통신, VTX 표와 보드 정보 내려받기
+## 문제가 있으면
 
 TX16S MK2, MK1, GX15에서 문제가 있으면 [공식 판](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0)을 쓰세요.
 

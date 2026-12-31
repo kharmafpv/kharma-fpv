@@ -6,7 +6,7 @@ Change the PIDs, rates, filters and VTX of a Betaflight aircraft on the radio, w
 [Betaflight TX Lua Scripts 1.8.0](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0) with the KHARMA design and touch control.
 
 > [!WARNING]
-> **Test version 0.1.0. Checked in the simulator only, not with a real radio or aircraft.** Remove the propellers before you change
+> **Test version 0.1.0. Not tested with a real radio or aircraft.** Remove the propellers before you change
 > settings, and check the values in the Betaflight Configurator before you fly.
 >
 > It is **not in the SD card zip file** of the release. It is an option of the [radio update page](RADIO-UPDATE.md), which is a test version.
@@ -85,10 +85,7 @@ unchanged original.
 | ![Main menu, 480x320](images/betaflight/menu-480x320.png) | ![Main menu, 480x272](images/betaflight/menu-480x272.png) |
 | ![PIDs 1, 480x320](images/betaflight/pids-480x320.png) | ![PIDs 1, 480x272](images/betaflight/pids-480x272.png) |
 
-## What was checked
-
-- **Checked in the simulator with sample replies:** all three screen sizes, the 17 pages, touch, and that saving a PID sends only that change.
-- **Not checked:** a real radio or aircraft, the real communication, and the download of the VTX table and board info.
+## If something does not work
 
 If something does not work on a TX16S MK2, MK1 or GX15, use the [official version](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0).
 

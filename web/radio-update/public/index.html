@@ -52,6 +52,9 @@
     label:has(> input[type=checkbox]) > span:first-of-type:not(.size) { flex: 0 1 auto; } label:has(> input[type=checkbox]) > .size { position: absolute; left: 440px; margin: 0; }
     label:has(> select) > span:not(.size) { flex: 0 1 auto; } #images .thumbs { grid-template-columns: repeat(6, 1fr); }
   }
+  /* 공식 화면의 버전: 줄이 늘지 않게 그 줄 안에 둠. 목록이 길어지면 목록 안에서 넘김 */
+  label > input[type=radio] ~ select { flex: none; max-width: 45%; } ::picker(select) { max-height: 320px; overflow-y: auto; }
+  @media (min-width: 860px) { label:has(> input[type=radio]):has(> select) > span { flex: 0 1 640px; } }
   .indent { margin-left: 14px; } .source { padding: 4px 14px 10px; line-height: 1.4; }
   /* 하나만 고르는 줄: 동그라미와 테두리. 흰 바탕은 주 단추에만 씀 */
   input[type=radio] { appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid var(--edge); border-radius: 50%; cursor: pointer; outline: none; }
@@ -182,7 +185,9 @@
     <section>
       <h2 data-t="radio.h"></h2>
       <label><span data-t="model"></span><select id="fw-model"></select></label>
+      <label id="fw-version-row"><span data-t="fw.version"></span><select id="fw-version"></select></label>
       <p id="fw-file" class="sub"></p>
+      <p id="fw-older"><small data-t="fw.older"></small></p>
       <p id="fw-manual" hidden><small data-t="fw.manual"></small></p>
     </section>
     <section id="fw-write">
@@ -243,8 +248,7 @@
       <h2 data-t="elrs.h"></h2>
       <div class="list">
         <label><input type="radio" name="elrs" value="kharma" checked><span data-t="elrs.kharma"></span></label>
-        <label><input type="radio" name="elrs" value="official"><span data-t="elrs.official"></span></label>
-        <label><input type="radio" name="elrs" value="legacy"><span data-t="elrs.legacy"></span></label>
+        <label><input type="radio" name="elrs" value="official"><span data-t="elrs.official"></span><select id="elrs-version"></select></label>
         <label><input type="radio" name="elrs" value="none"><span data-t="elrs.none"></span></label>
       </div>
       <p style="margin-top: 8px"><small data-t="elrs.note"></small></p>
@@ -253,7 +257,7 @@
       <h2 data-t="bf.h"></h2>
       <div class="list">
         <label><input type="radio" name="bf" value="kharma"><span data-t="bf.kharma"></span></label>
-        <label><input type="radio" name="bf" value="official"><span data-t="bf.official"></span></label>
+        <label><input type="radio" name="bf" value="official"><span data-t="bf.official"></span><select id="bf-version"></select></label>
         <label><input type="radio" name="bf" value="none" checked><span data-t="bf.none"></span></label>
       </div>
       <p style="margin-top: 8px"><small data-t="bf.note"></small></p>

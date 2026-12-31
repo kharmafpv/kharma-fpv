@@ -11,3 +11,5 @@ Source of <https://kharmafpv.github.io/kharma-fpv/>. How to use it: [docs/kharma
 
 [`radio_update.yml`](../../.github/workflows/radio_update.yml) builds and publishes it when `main` changes, or when it is run by hand. The firmware comes
 from the release `kharma-v<version>` of `sdcard/kharma-versions.txt`, so that release must exist first.
+`olderFirmware` in `downloads.json` lists the older versions that can be chosen on the page, newest first. The
+build uses five versions at most, including the latest. For the official ELRS and Betaflight screens, keep three versions each in `parts`.
