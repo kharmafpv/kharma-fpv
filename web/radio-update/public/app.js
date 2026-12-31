@@ -71,7 +71,7 @@ const officialVoice = (id) => parts.official.find((v) => v.id === id);
 const plainName = (id) => { const o = officialVoice(id); return has(`voice.${id}`) ? t(`voice.${id}`) : o ? `${o.lang} · ${o.name}` : id; };
 const voiceName = (id) => (officialVoice(id) ? t("voice.official", plainName(id)) : plainName(id));
 const groupName = (g) => (has(`group.${g.name}`) ? t(`group.${g.name}`) : g.name);
-const modelName = (m) => (m.untested ? t("untested", m.name) : m.name);
+const modelName = (m) => m.name;
 const part = (text, key) => text?.match(new RegExp(`^${key}=(.*)$`, "m"))?.[1].trim() ?? null;
 const full = () => document.querySelector("[name=range]:checked").value === "full";
 const setRange = (v) => (document.querySelector(`[name=range][value=${v}]`).checked = true);
