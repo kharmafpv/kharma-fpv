@@ -29,7 +29,7 @@
 | | |
 |---|---|
 | 원본 | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV 버전 | **0.6.0**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
+| KHARMA FPV 버전 | **0.6.1**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
 | 기반 버전 | **EdgeTX 2.12.6** (태그 [`v2.12.6`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6), 커밋 `d218bfefc`) |
 | 지원 조종기 | RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max, GX15 |
 
@@ -113,7 +113,8 @@ Glance는 전체 화면 레이아웃(`Full screen` 또는 `App mode`)에서 슬�
 | Picture | 모델 이미지 표시 | 켜짐 |
 
 텔레메트리 센서 `RxBt`, `RQly`, `1RSS`, `TPWR`, `Capa`, `Curr`, `Sats`를 읽습니다. ExpressLRS와 Crossfire가 쓰는
-이름입니다. 먼저 모델의 Telemetry 화면에서 **Discover new**를 실행하세요. 센서가 없는 값은 `--`로 나옵니다. Glance는
+이름입니다. 먼저 모델의 Telemetry 화면에서 **Discover new**를 실행하세요. 센서가 없는 값은 `--`로 나옵니다.
+연결 상태는 **Signal** 칸에 `No signal`, `Connected`, `Signal lost`로 나옵니다. 상단 바를 끄거나 `App mode`를 쓰면 화면 위 가운데에 나옵니다. Glance는
 값을 보여주기만 하므로 음성 경고는 평소처럼 따로 설정하세요.
 
 SD카드에 Glance라는 Lua 위젯이 이미 있으면 `WIDGETS/Glance/main.lua`를 지우세요. 그대로 두면 내장 Glance 대신

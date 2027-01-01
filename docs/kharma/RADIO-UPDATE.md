@@ -6,7 +6,7 @@ A web page that installs KHARMA FPV on a RadioMaster radio from the browser: the
 voices, the ELRS screen and the images, and it writes only those.
 
 > [!WARNING]
-> **Test version 0.2.0.** It has not been tested with a real SD card yet, so back up the card first. You can always use the
+> **Test version 0.3.1.** It has not been tested with a real SD card yet, so back up the card first. You can always use the
 > [normal installation](../../README.md#install) instead.
 
 ![Step 2 with the settings matched to the SD card](images/radio-update/step2-en.png)
@@ -73,7 +73,7 @@ Then open `http://localhost:8230`. The build downloads about 140 MB, and the `si
 | What to write | Only what you chose, or also the official EdgeTX SD files (widgets, themes, templates) |
 | Back up to this computer first | Saves a zip of the whole card, or of settings and models only |
 | Erase everything first | Deletes the files on the card. `RADIO`, `MODELS` and your logos are kept unless you turn that off |
-| Skip files that are already there | Off by default. If on, files with the same name and size are neither erased nor written. The content is not compared, so an old file of the same size stays |
+| Skip files that are already there | Off by default. If on, files with the same name and size are not downloaded, erased or written. The content is not compared, so an old file of the same size stays |
 | Files at once | Automatic (1 to 8, by speed), or 1, 2, 4 or 8. The browser remembers it |
 
 - **Everything you chose is written**, also over files that are already on the card. To save time, turn on *Skip files that are already
@@ -85,12 +85,16 @@ Then open `http://localhost:8230`. The build downloads about 140 MB, and the `si
 
 ![Progress window](images/radio-update/progress-en.png)
 
-The progress window shows the step, the number of files at once and the speed. **Log** at the bottom has the details and the time of each step.
+The progress window shows the step, the number of files at once and the speed. The backup and the download run at the same time. **Log** at
+the bottom has the details and the time of each step.
+
+After writing, the page checks that every file is on the card. If this takes long, press **Skip the check**. The rest is then checked in the
+background, and the page tells you if a file is missing. If you remove the card before that, the rest is not checked.
 
 ## If the connection is lost
 
-- **While downloading:** the page pauses and shows *Cannot connect to the server*. Check the internet connection and press **Reconnect**.
-  It downloads only the rest. **Stop** ends the work.
+- **While downloading:** the download pauses and the page shows *Cannot connect to the server*. Check the internet connection and press **Reconnect**.
+  It downloads only the rest. A backup continues in the meantime. **Stop** ends the work.
 - **While writing:** nothing happens. All files are downloaded before the card is changed.
 - **The card is removed while writing:** connect it again, choose the same card and press **Continue writing**. Only the rest is written.
 

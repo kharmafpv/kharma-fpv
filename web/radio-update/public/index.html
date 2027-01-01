@@ -6,59 +6,61 @@
 <title>KHARMA</title>
 <link rel="stylesheet" href="ui/pretendard/pretendardvariable-dynamic-subset.css">
 <style>
-  /* KHARMA FPV 펌웨어 UI를 옮긴 것. 색: colors.cpp의 Dark 테마. 모양: etx_lv_theme.h. 배치는 웹 페이지에 맞춤(본문 최대 1160px, 한 줄로 내려감. 안내 문단은 760px까지) */
+  /* KHARMA FPV 펌웨어 UI를 옮긴 것. 색: colors.cpp의 Dark 테마. 글자: 로고와 경고 화면의 Antonio(큰 숫자와 WARNING), 나머지는 Pretendard.
+     상자는 누르는 것과 그림에만 쓰고, 설정은 가는 선으로 나눈 줄. 넓은 화면에서는 왼쪽이 제목, 오른쪽이 내용 */
+  @font-face { font-family: Antonio; src: url("ui/Antonio-Bold.ttf"); font-weight: 700; font-display: swap; }
   :root {
     color-scheme: dark;
     --primary1: #efefef; --primary2: #292929; --secondary1: #dedede; --secondary2: #424242; --secondary3: #191919;
     --focus: #efefef; --active: #525252; --warning: #e5595e; --disabled: #b4b4b4; --bad: #f5898d; --edge: #8c8c8c;
-    --logo: 24px; --row: 36px; --radius: 12px; --card: 20px;
+    --alert: #e62828; --line: #333; --num: Antonio, "Pretendard Variable", sans-serif;
+    --logo: 30px; --row: 48px; --radius: 12px; --card: 20px;
     --down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dedede' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 13px/1.55 "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-variant-numeric: tabular-nums; background: var(--secondary3); color: var(--primary1); word-break: keep-all; overflow-wrap: anywhere; }
-  main { max-width: 1208px; margin: 0 auto; padding: 0 24px 48px; }
+  body { margin: 0; font: 15px/1.55 "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-variant-numeric: tabular-nums; background: var(--secondary3); color: var(--primary1); word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 1128px; margin: 0 auto; padding: 0 24px 64px; }
   [hidden] { display: none !important; }
-  h1, h2 { line-height: 1.3; margin: 0; } h1 { font-size: calc(var(--logo) / .707); } :lang(ko) > body h1 { font-size: calc(var(--logo) / .89); } h2 { font-size: 15px; padding: 0 2px 8px; }
-  h3 { font-size: 12px; font-weight: 400; color: var(--disabled); margin: 10px 14px 4px; }
-  p { margin: 0; padding: 4px 14px; } a { color: inherit; } b { font-weight: 700; } i { font-style: normal; font-weight: 700; } code { font: inherit; font-weight: 700; }
-  .sub, small { color: var(--disabled); } small { font-size: 12px; } .bad { color: var(--bad); }
-  section { margin-bottom: 34px; } section > .sub, section > p:has(> small:only-child) { padding: 0 2px 8px; font-size: 12px; }
+  h1, h2 { line-height: 1.3; margin: 0; } h1 { font-size: 17px; font-weight: 500; } h2 { font-size: 19px; }
+  h3 { font-size: 13px; font-weight: 400; color: var(--disabled); margin: 22px 0 2px; }
+  p { margin: 0; padding: 4px 0; } a { color: inherit; } b { font-weight: 700; } i { font-style: normal; font-weight: 700; } code { font: inherit; font-weight: 700; }
+  .sub, small { color: var(--disabled); } small { font-size: 13px; } .bad { color: var(--bad); }
+  section { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 0 48px; padding: 30px 0 38px; border-top: 1px solid var(--active); }
+  .lead .sub { padding-top: 8px; font-size: 13px; } .body > :first-child { margin-top: 0; } .body > label:first-child, .body > .list:first-child > label:first-child { padding-top: 2px; }
   :focus-visible, label:has(> input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-  /* 머리줄: 로고와 굵은 제목. 제목의 대문자(0.707em)와 한글(0.89em) 높이를 로고 높이(--logo)와 같게. */
-  header { display: flex; align-items: baseline; gap: 16px; padding: 18px 0; margin-bottom: 20px; border-bottom: 1px solid var(--secondary2); } header > span { font-size: 12px; color: var(--disabled); }
-  .lang { display: flex; align-self: center; margin: -6px 0 -6px auto; white-space: nowrap; padding: 3px; border-radius: 16px; background: var(--primary2); } .lang button { border: 0; min-height: 26px; padding: 2px 12px; border-radius: 13px; background: none; font-size: 12px; } .lang button[aria-pressed=true] { background: var(--active); color: var(--primary1); font-weight: 700; }
+  /* 머리줄 */
+  header { display: flex; align-items: flex-end; gap: 14px; padding: 26px 0 22px; } header > :is(h1, span) { line-height: 1; } header > span { font-size: 13px; color: var(--disabled); }
+  .lang { display: flex; gap: 18px; margin-left: auto; white-space: nowrap; } .lang button { border: 0; min-height: 32px; margin: -10px 0; padding: 0; border-radius: 4px; background: none; font-size: 14px; color: var(--disabled); } .lang button:hover:not(:disabled) { background: none; color: var(--primary1); } .lang button[aria-pressed=true] { color: var(--primary1); font-weight: 700; }
   h1, header > span { white-space: nowrap; }
-  :lang(ko) > body h1, :lang(ko) > body header > span { position: relative; top: -.09em; } /* 한글은 글자가 바닥선 아래로 조금 내려와, 보이는 아래 끝을 로고에 맞춤 */
   #fw, #sd { scroll-margin-top: 100000px; } /* 주소의 #fw, #sd로 열어도 맨 위의 주의부터 보이게 */
   header > svg { flex: none; height: var(--logo); aspect-ratio: 4.78; display: block; }
-  /* 단계 표시: 번호 원과 이름을 선으로 이음. 폭은 내용만큼이라 아래 칸과 줄이 겹치지 않음 */
-  nav { display: flex; align-items: center; margin-bottom: 14px; } nav button + button::before { content: ""; width: 48px; height: 2px; margin: 0 14px; background: var(--secondary2); }
-  nav button { all: unset; display: flex; align-items: center; min-height: 34px; cursor: pointer; color: var(--disabled); font-size: 14px; border-radius: 17px; }
-  nav b { flex: none; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--disabled); font-size: 13px; line-height: 26px; text-align: center; }
-  nav button[aria-selected=true] { color: var(--primary1); font-weight: 700; } nav button[aria-selected=true] b { background: var(--focus); color: var(--secondary3); box-shadow: none; }
-  /* 고른 단계의 내용은 모두 이 패널 하나 안에 */
-  [role=tabpanel] { border: 1px solid var(--secondary2); border-radius: var(--card); padding: 20px 24px 0; } .panel-title { font-size: 18px; padding-bottom: 18px; }
+  /* 단계: 빠른 메뉴의 타일처럼 고른 쪽이 흰 바탕 */
+  nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 28px 0 0; }
+  nav button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 0 22px; cursor: pointer; color: var(--disabled); background: var(--primary2); font-size: 20px; font-weight: 700; border-radius: var(--radius); }
+  nav b { font: 700 42px/1 var(--num); }
+  nav button[aria-selected=true] { background: var(--focus); color: var(--secondary3); }
+  [role=tabpanel] { padding-top: 28px; } #fw > .panel-title + section { border-top: 0; padding-top: 6px; } .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* 이름은 타일에 보이므로 화면 낭독기에만 */
   nav button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
   /* 줄: 한 항목이 한 줄. 이름은 왼쪽, 값과 스위치는 오른쪽 */
-  label, .line, summary { position: relative; display: flex; align-items: center; gap: 12px; min-height: var(--row); margin-bottom: 5px; padding: 5px 14px; background: var(--primary2); border-radius: var(--radius); }
+  label, .line, summary { position: relative; display: flex; align-items: center; gap: 12px; min-height: var(--row); padding: 9px 0; border-bottom: 1px solid var(--line); }
   label { cursor: pointer; } label > span:not(.size) { flex: 1; min-width: 0; } .size { flex: none; color: var(--disabled); }
-  .card { background: var(--primary2); border-radius: var(--radius); padding: 8px 0; margin-bottom: 5px; } .card ol { margin: 0; padding: 0 14px 0 38px; } .card li { padding: 3px 0; }
-  .list { display: grid; gap: 6px 12px; } .list label { margin: 0; } .list > div { min-width: 0; }
+  .card ol { margin: 0; padding: 0 0 0 22px; } .card li { padding: 5px 0 5px 6px; } .card li::marker { font-family: var(--num); color: var(--disabled); }
+  .list > div { min-width: 0; }
   /* 넓은 화면: 스위치, 이름, 꼬리표, 크기를 왼쪽에 모아 눈이 줄 끝까지 가지 않게 함. 크기는 같은 자리에 맞춤 */
-  p, .card li, #warning li, .notice details li { max-width: 760px; }
+  p, .card li, .more li { max-width: 720px; }
   @media (min-width: 860px) {
     label:has(> input[type=checkbox]) > span:first-of-type:not(.size) { flex: 0 1 auto; } label:has(> input[type=checkbox]) > .size { position: absolute; left: 440px; margin: 0; }
-    label:has(> select) > span:not(.size) { flex: 0 1 auto; } #images .thumbs { grid-template-columns: repeat(6, 1fr); }
+    label:has(> select):not(:has(> input)) > span:not(.size) { flex: 0 1 212px; } #images .thumbs { grid-template-columns: repeat(6, 1fr); }
   }
   /* 공식 화면의 버전: 줄이 늘지 않게 그 줄 안에 둠. 목록이 길어지면 목록 안에서 넘김 */
   label > input[type=radio] ~ select { flex: none; max-width: 45%; } ::picker(select) { max-height: 320px; overflow-y: auto; }
-  @media (min-width: 860px) { label:has(> input[type=radio]):has(> select) > span { flex: 0 1 640px; } }
-  .indent { margin-left: 14px; } .source { padding: 4px 14px 10px; line-height: 1.4; }
-  /* 하나만 고르는 줄: 동그라미와 테두리. 흰 바탕은 주 단추에만 씀 */
-  input[type=radio] { appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 2px solid var(--edge); border-radius: 50%; cursor: pointer; outline: none; }
-  input[type=radio]:checked { border: 5px solid var(--focus); } label:has(> input[type=radio]:checked) { box-shadow: inset 0 0 0 1.5px var(--focus); }
+  @media (min-width: 860px) { label:has(> input[type=radio]):has(> select) > span { flex: 0 1 560px; } }
+  .indent { margin-left: 54px; } .source { line-height: 1.45; }
+  /* 하나만 고르는 줄: 동그라미. 흰 바탕은 주 단추에만 씀 */
+  input[type=radio] { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 2px solid var(--edge); border-radius: 50%; cursor: pointer; outline: none; }
+  input[type=radio]:checked { border: 6px solid var(--focus); }
   /* 켜고 끄는 줄: 스위치 */
   input[type=checkbox] { appearance: none; flex: none; width: 42px; height: 24px; margin: 0; border-radius: 12px; background: #6a6a6a; cursor: pointer; outline: none; }
   input[type=checkbox]::before { content: ""; display: block; width: 18px; height: 18px; margin: 3px; border-radius: 50%; background: #fff; }
@@ -66,53 +68,52 @@
   label:has(> input:disabled) { opacity: .5; cursor: default; } input:disabled { cursor: default; }
 
   select, ::picker(select) { appearance: base-select; }
-  select { font: inherit; color: var(--secondary1); min-width: 0; max-width: 72%; min-height: 26px; padding: 1px 12px 1px 28px; border: 0; border-radius: var(--radius); background: var(--secondary2) var(--down) 7px center / 16px no-repeat; cursor: pointer; }
+  select { display: inline-flex; align-items: center; font: inherit; color: var(--secondary1); min-width: 0; max-width: 72%; min-height: 36px; padding: 1px 16px 1px 34px; border: 0; border-radius: var(--radius); background: var(--secondary2) var(--down) 11px center / 16px no-repeat; cursor: pointer; }
   select::picker-icon { display: none; } select:disabled { opacity: .5; }
   ::picker(select) { background: var(--primary2); border: 1px solid var(--secondary2); border-radius: var(--card); padding: 10px; margin: 4px 0; }
   option { min-height: 32px; padding: 0 11px; border-radius: 11px; color: var(--primary1); } option::checkmark { display: none; }
   option:hover, option:focus-visible { background: var(--secondary2); outline: none; } option:checked { background: var(--focus); color: var(--secondary3); }
 
   /* 단추는 네 가지: 주 단추(.main, 흰 바탕, 화면마다 하나) · 보조 단추(테두리) · 링크(.link, 밑줄) · 꺼진 단추(테두리 없이 흐림) */
-  button { font: inherit; color: var(--primary1); min-height: 36px; padding: 6px 16px; border: 1.5px solid var(--edge); border-radius: 18px; background: none; cursor: pointer; } button:hover:not(:disabled) { background: var(--secondary2); }
+  button { font: inherit; color: var(--primary1); min-height: 42px; padding: 6px 18px; border: 1px solid var(--edge); border-radius: var(--radius); background: none; cursor: pointer; } button:hover:not(:disabled) { background: var(--secondary2); }
   button.main, button.main:hover:not(:disabled) { background: var(--focus); border-color: var(--focus); color: var(--secondary3); font-weight: 700; } button.main:hover:not(:disabled) { background: #fff; }
   button.danger, button.danger:hover:not(:disabled) { background: var(--warning); border-color: var(--warning); color: #191919; font-weight: 700; }
   button.link { min-height: 0; padding: 2px 0; border: 0; border-radius: 4px; background: none; text-decoration: underline; text-underline-offset: 3px; } button.link:hover:not(:disabled) { background: none; }
   button:disabled, button.main:disabled { background: var(--primary2); border-color: transparent; color: #808080; font-weight: 400; cursor: not-allowed; } button.link:disabled { background: none; }
-  section > button { margin-top: 16px; } section > button:first-child { margin-top: 0; } button + p { margin-top: 10px; }
+  .body > button { margin-top: 16px; } button + p { margin-top: 10px; }
   /* 누르는 줄: 고르기(보조) + 시작(주). 결과와 진행은 바로 아래에 나옴 */
-  .act { display: flex; gap: 12px; align-items: center; } section > .act { margin-top: 16px; } .act button { min-height: 46px; border-radius: 23px; } .go { min-width: 150px; font-size: 15px; } .act > .go { margin-left: auto; } #fw-write .go { margin-left: 0; }
-  .pick { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; } .pick svg { flex: none; width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } .pick span { min-width: 0; text-align: left; line-height: 1.25; } .pick.set:not(:disabled) { border-color: var(--focus); } nav button:disabled { background: none; cursor: default; } nav button:hover:not(:disabled) { background: none; color: var(--primary1); }
-  #sd-why, #fw-why, #sd-info, #fw-info { padding: 6px 2px 0; } :is(#sd-why, #fw-why, #sd-info, #fw-info):empty { display: none; } #sd-why, #fw-why { font-weight: 700; }
-  p:has(> [id^=last-]) { padding: 6px 2px 0; } p:has(> [id^=last-][hidden]) { display: none; }
-  .how { padding: 0 2px 10px; } #match-box { margin-top: 28px; }
-  .tag { display: inline-block; margin-left: 8px; padding: 0 7px; border: 1px solid var(--edge); border-radius: 9px; font-size: 11px; line-height: 17px; color: var(--secondary1); white-space: nowrap; } label.tagged > span:first-of-type { flex: 0 1 auto; } label.tagged > .tag { flex: none; margin-left: -4px; } label.tagged > .size { margin-left: auto; } 
+  .act { display: flex; gap: 12px; align-items: center; } .body > .act { margin-top: 18px; } .act button { min-height: 52px; } .go { min-width: 180px; font-size: 17px; } .act > .go { margin-left: auto; } #fw-write .go { margin-left: 0; }
+  .pick { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; } .pick svg { flex: none; width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } .pick span { min-width: 0; text-align: left; line-height: 1.25; } .pick.set:not(:disabled) { border-color: var(--focus); } nav button:disabled { cursor: default; } nav button:hover:not(:disabled):not([aria-selected=true]) { background: var(--secondary2); color: var(--primary1); }
+  #sd-why, #fw-why, #sd-info, #fw-info { padding: 8px 0 0; } :is(#sd-why, #fw-why, #sd-info, #fw-info):empty { display: none; } #sd-why, #fw-why { font-weight: 700; }
+  p:has(> [id^=last-]) { padding: 8px 0 0; } p:has(> [id^=last-][hidden]) { display: none; }
+  .how { padding: 0 0 14px; } #match-box { margin-top: 30px; }
+  .tag { margin-left: 8px; font-size: 13px; color: var(--disabled); white-space: nowrap; } label.tagged > span:first-of-type { flex: 0 1 auto; } label.tagged > .tag { flex: none; margin-left: -4px; } label.tagged > .size { margin-left: auto; }
   /* 음성 한 줄: 출처는 같은 상자 안, 이름 아래 작은 글씨 */
   /* 미리 듣기 단추 */
-  .voice { display: flex; align-items: center; gap: 4px; } .voice > label { flex: 1; min-width: 0; } #voices .voice { padding-right: 8px; } #only-voices .voice { gap: 8px; } #only-voices:not(:empty) { margin-top: 6px; }
+  .voice { display: flex; align-items: center; gap: 4px; } .voice > label { flex: 1; min-width: 0; } #only-voices .voice { gap: 8px; } #only-voices:not(:empty) { margin-top: 6px; }
   button.listen { flex: none; display: grid; place-items: center; width: 36px; padding: 0; border-color: transparent; } .listen svg { width: 18px; fill: currentColor; } button.listen.on, button.listen.on:hover:not(:disabled) { background: var(--focus); color: var(--secondary3); }
   #only:not([hidden]), #only-voices { display: block; } #only-voices button { margin-left: -8px; }
   @media (max-width: 560px) { /* 꼬리표는 이름 아래로 */
     #voices label.tagged { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 2px; } #voices label.tagged > .tag { grid-column: 2; justify-self: start; margin: 0; } #voices label.tagged > .size { grid-column: 3; grid-row: 1; }
   }
-  .listen-note { padding: 0 14px 9px; font-size: 12px; color: var(--warning); }
-  #voices > div { margin-bottom: 5px; background: var(--primary2); border-radius: var(--radius); } #voices label { margin: 0; background: none; } #voices .source { margin-top: -6px; padding: 0 14px 9px 68px; max-width: 828px; } #voices .source small { font-size: 11.5px; }
+  .listen-note { padding: 0 0 9px 54px; font-size: 12px; color: var(--warning); }
+  #voices > div { border-bottom: 1px solid var(--line); } #voices > h3:first-child { margin-top: 0; } #voices label { border: 0; } #voices .source { margin-top: -6px; padding: 0 0 12px 54px; }
 
   summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; flex: none; width: 16px; height: 16px; margin-left: auto; background: var(--down) center / contain no-repeat; transform: rotate(-90deg); } details[open] > summary::after { transform: none; }
-  summary span { color: var(--disabled); }
+  summary::after { content: ""; flex: none; width: 18px; height: 18px; margin-left: auto; background: var(--down) center / contain no-repeat; transform: rotate(-90deg); } details[open] > summary::after { transform: none; }
 
-  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 8px 0 24px; } .thumbs figure { margin: 0; padding: 8px 6px; background: var(--primary2); border-radius: var(--radius); text-align: center; }
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 14px 0 20px; } .thumbs figure { margin: 0; padding: 8px 6px; background: var(--primary2); border-radius: var(--radius); text-align: center; }
   .thumbs img { width: 100%; aspect-ratio: 280 / 150; object-fit: contain; display: block; } .thumbs figcaption { margin-top: 4px; font-size: 12px; } .thumbs.off { opacity: .35; }
 
   /* 내 로고: 세 칸. 틀 안이 그대로 조종기에 나옴 */
-  #logos { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 12px; align-items: start; margin-top: 12px; } .logo { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 12px 14px; border: 1.5px solid transparent; background: var(--primary2); border-radius: var(--radius); } .logo.over { border: 1.5px dashed var(--focus); }
+  #logos { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 12px; align-items: start; margin-top: 12px; } .logo { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 14px; border: 1.5px solid transparent; background: var(--primary2); border-radius: var(--radius); } .logo.over { border: 1.5px dashed var(--focus); }
   .logo figcaption { font-weight: 700; } .logo .stage { display: block; width: 100%; border-radius: 6px; outline: 1px solid var(--secondary2); background: var(--secondary3); } .logo.edit .stage { outline-color: var(--edge); cursor: move; touch-action: none; } .logo .stage:focus-visible { outline: 3px solid var(--focus); }
   .real { display: flex; align-items: center; gap: 10px; } .real canvas { flex: none; max-width: 100%; border-radius: 4px; } .zoom { display: flex; align-items: center; gap: 10px; } .zoom input { flex: 1; min-width: 0; accent-color: var(--focus); } .logo .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
   @media (max-width: 860px) { #logos { grid-template-columns: 1fr; } .logo .stage { width: auto; max-width: 100%; max-height: 260px; margin: 0 auto; } }
 
   /* 내 이미지: 끌어다 놓는 칸 */
-  #my-drop { margin-bottom: 20px; padding: 6px 14px 10px; border: 1.5px dashed var(--secondary2); border-radius: var(--radius); } #my-drop.over { border-color: var(--focus); background: var(--primary2); }
-  #my-drop :is(h3, p) { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } #my-drop h3 { color: var(--primary1); font-size: 13px; font-weight: 700; } #my-add { margin: 4px 0; }
+  #my-drop { margin-bottom: 20px; padding: 14px 18px; border: 1px dashed var(--edge); border-radius: var(--radius); } #my-drop.over { border-color: var(--focus); background: var(--primary2); }
+  #my-drop :is(h3, p) { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } #my-drop h3 { margin-top: 0; color: var(--primary1); font-size: 15px; font-weight: 700; } #my-add { margin: 4px 0; }
   #mine { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); margin: 8px 0 12px; } #mine:empty { display: none; } #mine figure { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; padding: 8px; } #mine img { background: var(--secondary3); border-radius: 6px; }
   #mine select { width: 100%; max-width: none; } #mine .name { display: flex; align-items: center; gap: 4px; color: var(--disabled); } #mine small { text-align: left; line-height: 1.4; }
   input[type=text] { flex: 1; min-width: 0; font: inherit; color: var(--primary1); min-height: 26px; padding: 1px 10px; border: 1px solid var(--secondary2); border-radius: var(--radius); background: var(--secondary3); } input[type=text][aria-invalid=true] { border-color: var(--warning); } input[type=text]:disabled { opacity: .5; }
@@ -127,43 +128,47 @@
   pre { font: inherit; font-size: 12px; color: var(--disabled); white-space: pre-wrap; max-height: 160px; overflow: auto; margin: 0; } pre .good { color: var(--primary1); }
 
   /* 2단계 맨 위의 띠: 폴더 고르기, 용량, 넣기. 스크롤하면 화면 위에 붙어 따라옴 */
-  #usage { position: sticky; z-index: 2; top: 0; background: var(--secondary3); padding: 8px 0; }
-  #usage details { flex: 1; min-width: 0; } #usage summary { margin: 0; min-height: 46px; } #usage summary .total { color: inherit; } #usage small { display: block; line-height: 1.3; } #need { white-space: nowrap; }
+  #usage { position: sticky; z-index: 2; top: 0; background: var(--secondary3); padding: 8px 0; } #usage .act { padding: 10px; background: var(--primary2); border-radius: var(--radius); }
+  #usage details { flex: 1; min-width: 0; } #usage summary { min-height: 52px; padding: 0 12px; border: 0; } #usage small { display: block; line-height: 1.3; } #need { font: 700 21px/1.25 var(--num); white-space: nowrap; }
   html:has(#sd:not([hidden])) { scroll-padding-top: 90px; }
-  #usage-body { max-height: 45vh; overflow: auto; margin-top: 6px; padding: 6px 0; background: var(--primary2); border-radius: var(--radius); } #usage-body p { padding: 4px 14px; font-size: 12px; }
+  #usage-body { max-height: 45vh; overflow: auto; margin-top: 6px; padding: 6px 0; background: var(--primary2); border-radius: var(--radius); } #usage-body p { padding: 4px 14px; font-size: 13px; }
   table { width: 100%; border-collapse: collapse; } td { padding: 3px 14px; } td:last-child { text-align: right; white-space: nowrap; }
 
-  /* 주의: 상자 하나. 왼쪽 경고색 띠, 항목은 한 줄씩. 펼치기 두 줄이 바로 아래 이어짐 */
-  .notice { margin-bottom: 24px; background: var(--primary2); border-radius: var(--radius); overflow: hidden; } .notice > * { border-left: 3px solid var(--warning); margin: 0; }
-  .notice #warning { border-top: 0; } #warning summary { color: var(--bad); font-size: 15px; font-weight: 700; } #warning ul { margin: 0; padding: 0 16px 12px 32px; color: var(--secondary1); } #warning li { padding: 2px 0; } #warning li::marker { color: var(--disabled); } #warning b { color: var(--primary1); }
-  .notice details { border-top: 1px solid var(--secondary2); } .notice summary { margin: 0; padding: 5px 16px; border-radius: 0; } .notice summary:focus-visible { outline-offset: -3px; }
-  .notice details > div { padding: 0 0 12px; } .notice p { padding: 4px 16px; } .notice :is(td, th) { padding: 6px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--secondary2); white-space: normal; } .notice td:first-child { width: 30%; } .notice th { color: var(--disabled); font-weight: 400; } .notice details ul { margin: 8px 0 4px; padding: 0 16px 0 32px; } .notice details li { padding: 2px 0; }
-  dialog { width: min(460px, calc(100vw - 28px)); padding: 14px; border: 1px solid var(--secondary2); border-radius: var(--card); background: var(--primary2); color: inherit; } dialog::backdrop { background: #000a; }
-  #ask h2 { text-align: center; } #ask p { white-space: pre-line; text-align: center; } #ask div { display: flex; gap: 10px; margin-top: 18px; } #ask button { flex: 1; }
+  /* 주의: 펌웨어 경고 화면(Type A)의 빨간 막대. 접으면 막대가 사라지고 빨간 글자만 남음 */
+  #warning summary { gap: 14px; min-height: 64px; padding: 0 20px; border: 0; border-radius: var(--radius); background: var(--alert); color: #0b0b0b; font-weight: 700; } #warning summary b { font: 700 36px/1 var(--num); } #warning summary::after { filter: brightness(0); }
+  #warning:not([open]) summary { min-height: 52px; background: var(--primary2); color: var(--primary1); } #warning:not([open]) summary b { font-size: 24px; color: var(--alert); } #warning:not([open]) summary::after { filter: none; }
+  #warning ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; margin: 0; padding: 22px 20px 26px; list-style: none; } #warning li { color: var(--disabled); font-size: 14px; } #warning li > b { display: block; margin-bottom: 3px; color: var(--primary1); font-size: 15px; } #warning code { color: var(--primary1); }
+  /* 펼쳐 보는 안내: 시험 상태, 라이선스 */
+  .more summary { padding: 9px 20px; } footer.more { margin-top: 30px; border-top: 1px solid var(--active); } footer summary { border: 0; color: var(--disabled); }
+  .more summary + div { padding: 6px 20px 20px; } .more :is(td, th) { padding: 9px 16px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); white-space: normal; } .more td:first-child { width: 30%; } .more th { color: var(--disabled); font-weight: 400; } .more ul { margin: 12px 0 4px; padding: 0 0 0 18px; } .more li { padding: 2px 0; }
+  dialog { width: min(460px, calc(100vw - 28px)); padding: 22px; border: 0; border-radius: var(--card); background: var(--primary2); color: inherit; } dialog::backdrop { background: #000a; }
+  #ask p { padding-top: 8px; white-space: pre-line; } #ask div { display: flex; gap: 10px; margin-top: 18px; } #ask button { flex: 1; }
 
   /* 알림 띠: 새 판, 끝나지 않은 넣기 */
-  .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--primary2); } .strip[hidden] { display: none; } .strip p { flex: 1 1 300px; padding: 0; white-space: pre-line; overflow-wrap: anywhere; } .strip button { flex: none; margin-left: auto; }
+  .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 14px; padding: 14px 18px; border-radius: var(--radius); background: var(--primary2); } .strip[hidden] { display: none; } .strip p { flex: 1 1 300px; padding: 0; white-space: pre-line; overflow-wrap: anywhere; } .strip button { flex: none; margin-left: auto; }
 
   /* 진행 중 팝업 */
-  #work { width: min(560px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 20px 22px; overflow: auto; outline: none; } #work::backdrop { background: #000c; } html:has(#work[open]) { overflow: hidden; }
-  #work :is(h2, p) { padding: 0; } #work h2 { font-size: 18px; } #work[data-state=done] h2::before { content: "✓ "; } #work:is([data-state=fail], [data-state=unsure], [data-state=warn], [data-state=pause]) h2 { color: var(--bad); }
-  #work-warn { margin: 12px 0 0; padding: 8px 12px !important; border-left: 3px solid var(--warning); border-radius: 6px; background: var(--secondary3); color: var(--bad); font-weight: 700; }
-  #work-steps { list-style: none; counter-reset: step; margin: 14px 0; padding: 0; } #work-steps li { counter-increment: step; display: flex; align-items: center; gap: 10px; min-height: 34px; color: var(--secondary1); }
-  #work-steps li::before { content: counter(step); flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--edge); font-size: 12px; line-height: 24px; text-align: center; }
+  #work { width: min(560px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 26px 28px; overflow: auto; outline: none; } #work::backdrop { background: #000c; } html:has(#work[open]) { overflow: hidden; }
+  #work :is(h2, p) { padding: 0; } #work h2 { font-size: 21px; } #work[data-state=done] h2::before { content: "✓ "; } #work:is([data-state=fail], [data-state=unsure], [data-state=warn], [data-state=pause]) h2 { color: var(--bad); }
+  #work-warn { margin-top: 4px; color: var(--bad); font-weight: 700; }
+  #work-run2 { margin-top: 12px; } #work-steps { list-style: none; counter-reset: step; margin: 18px 0; padding: 0; } #work-steps li { counter-increment: step; display: flex; align-items: center; gap: 12px; min-height: 42px; border-bottom: 1px solid var(--secondary2); color: var(--secondary1); }
+  #work-steps li::before { content: counter(step); flex: none; width: 20px; font: 700 19px/1 var(--num); color: var(--edge); }
   #work-steps li > span { flex: none; } #work-steps small { min-width: 0; margin-left: auto; text-align: right; overflow-wrap: anywhere; line-height: 1.3; white-space: pre-line; }
-  #work-steps .now { color: var(--primary1); font-weight: 700; } #work-steps .now::before { background: var(--focus); color: var(--secondary3); box-shadow: none; } #work-steps .done::before { content: "✓"; background: var(--secondary2); color: var(--primary1); box-shadow: none; } #work-steps .skip::before { content: "–"; }
-  #work-steps .fail { color: var(--bad); font-weight: 700; } #work-steps .fail::before { content: "!"; background: var(--bad); color: #191919; box-shadow: none; }
-  #work-status { font-weight: 700; font-variant-numeric: tabular-nums; } #work-lane { min-height: 20px; font-size: 13px; color: var(--secondary1); font-variant-numeric: tabular-nums; } #work-file { min-height: 20px; overflow: hidden; color: var(--disabled); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; } .total-bar { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 13px; color: var(--secondary1); } .total-bar progress { flex: 1; width: auto; min-width: 0; } #work-pct { min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+  #work-steps .now { color: var(--primary1); font-weight: 700; } #work-steps .now::before { color: var(--primary1); } #work-steps .done::before { content: "✓"; color: var(--primary1); } #work-steps .skip::before { content: "–"; }
+  #work-steps .fail { color: var(--bad); font-weight: 700; } #work-steps .fail::before { content: "!"; color: var(--bad); }
+  #work :is(#work-status, #work-status2) { font-weight: 700; font-variant-numeric: tabular-nums; } #work-lane { min-height: 20px; font-size: 13px; color: var(--secondary1); font-variant-numeric: tabular-nums; } #work :is(#work-file, #work-file2) { min-height: 20px; overflow: hidden; color: var(--disabled); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; } .total-bar { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-top: 16px; font-weight: 700; } .total-bar progress { grid-area: 2 / 1 / 3 / 3; height: 12px; border-radius: 6px; } #work-pct { font: 700 40px/1 var(--num); }
   #work-next { margin-top: 8px; white-space: pre-line; color: var(--secondary1); overflow-wrap: anywhere; } #work-next:empty { display: none; } #work-bad { margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: var(--secondary3); } #work-bad ul { max-height: 120px; overflow: auto; margin: 6px 0 0; padding: 0 0 0 18px; font-size: 12px; color: var(--secondary1); overflow-wrap: anywhere; }
   #work-log { margin-top: 14px; border-top: 1px solid var(--secondary2); } #work-log summary { margin: 0; padding: 5px 0; background: none; } #work-log pre { overflow-wrap: anywhere; } #copy { margin-top: 8px; font-size: 12px; }
-  #work-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; } #work-buttons button { flex: 1 1 130px; min-height: 44px; border-radius: 22px; } #work-buttons .main { order: -1; }
+  #work-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; } #work-buttons button { flex: 1 1 130px; min-height: 48px; } #work-buttons .main { order: -1; }
+  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0 30px; } #warning ul { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) {
-    main { padding: 0 14px 40px; } :root { --logo: 20px; } header { gap: 10px; } .lang button { padding: 2px 10px; } section { margin-bottom: 30px; } header { padding: 10px 0; margin-bottom: 14px; }
-    nav { margin-bottom: 10px; } nav button + button::before { width: 24px; margin: 0 10px; } [role=tabpanel] { border-width: 1px 0 0; border-radius: 0; padding: 16px 0 0; }
-    .wide { width: 100%; } .act { flex-wrap: wrap; gap: 8px; } .act button { flex: 1; justify-content: center; min-width: 0; padding: 4px 10px; min-height: 44px; } #usage details { order: 1; flex: 1 0 100%; } html:has(#sd:not([hidden])) { scroll-padding-top: 130px; } .thumbs { grid-template-columns: repeat(3, 1fr); } #mine { grid-template-columns: 1fr 1fr; }
+    #warning ul { grid-template-columns: 1fr; gap: 14px; padding: 18px 4px; } #warning summary { padding: 0 16px; } .more summary, .more summary + div { padding-left: 4px; padding-right: 4px; } .indent { margin-left: 24px; }
+    main { padding: 0 16px 40px; } :root { --logo: 24px; } header { gap: 10px; padding: 18px 0 16px; } .lang { gap: 14px; }
+    nav { margin-top: 20px; } nav button { min-height: 60px; gap: 12px; padding: 0 16px; font-size: 17px; } nav b { font-size: 32px; } [role=tabpanel] { padding-top: 20px; }
+    .wide { width: 100%; } .act { flex-wrap: wrap; gap: 8px; } .act button { flex: 1; justify-content: center; min-width: 0; padding: 4px 10px; min-height: 48px; font-size: 15px; } #usage details { order: 1; flex: 1 0 100%; } html:has(#sd:not([hidden])) { scroll-padding-top: 130px; } .thumbs { grid-template-columns: repeat(3, 1fr); } #mine { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 430px) { :root { --logo: 17px; } header { gap: 8px; } header > span { display: none; } .lang button { padding: 2px 7px; } }
-  @media (max-width: 380px) { :root { --logo: 15px; } } @media (max-width: 350px) { :root { --logo: 12.5px; } header { gap: 6px; } }
+  @media (max-width: 430px) { :root { --logo: 20px; } header { gap: 8px; } h1 { font-size: 15px; } header > span { display: none; } }
+  @media (max-width: 380px) { :root { --logo: 16px; } .lang { gap: 10px; } .lang button { font-size: 13px; } }
 </style>
 <main>
   <header>
@@ -175,11 +180,10 @@
   <div id="newer" class="strip" role="status" hidden><p data-t="newer"></p><button id="newer-go" data-t="newer.go"></button></div>
   <p id="blocked" class="card bad" role="alert" style="padding: 10px 14px; margin-bottom: 14px" hidden></p>
   <div class="notice">
-    <details id="warning" open><summary data-t="warn.title"></summary>
+    <details id="warning" open><summary><b aria-hidden="true">WARNING</b><span data-t="warn.title"></span></summary>
       <ul><li data-t="warn.file"></li><li data-t="warn.battery"></li><li data-t="warn.power"></li><li data-t="warn.props"></li><li data-t="warn.backup"></li><li data-t="warn.risk"></li></ul>
     </details>
-    <details><summary data-t="more.title"></summary><div data-t="more.body"></div></details>
-    <details><summary data-t="license.title"></summary><div data-t="license.body"></div></details>
+    <details class="more"><summary data-t="more.title"></summary><div data-t="more.body"></div></details>
   </div>
   <nav role="tablist">
     <button role="tab" id="tab-fw" aria-controls="fw" aria-selected="true"><b>1</b><span></span></button>
@@ -188,16 +192,14 @@
 
   <div id="fw" role="tabpanel" aria-labelledby="tab-fw">
     <h2 class="panel-title" data-t="fw.name"></h2>
-    <section>
-      <h2 data-t="radio.h"></h2>
+    <section><div class="lead"><h2 data-t="radio.h"></h2></div><div class="body">
       <label><span data-t="model"></span><select id="fw-model"></select></label>
       <label id="fw-version-row"><span data-t="fw.version"></span><select id="fw-version"></select></label>
       <p id="fw-file" class="sub"></p>
       <p id="fw-older"><small data-t="fw.older"></small></p>
       <p id="fw-manual" hidden><small data-t="fw.manual"></small></p>
-    </section>
-    <section id="fw-write">
-      <h2 data-t="uf2.h"></h2>
+    </div></section>
+    <section id="fw-write"><div class="lead"><h2 data-t="uf2.h"></h2></div><div class="body">
       <div class="card"><ol><li data-t="uf2.1"></li><li data-t="uf2.2"></li><li data-t="uf2.3"></li></ol></div>
       <div class="act">
         <button id="fw-pick" class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span></span></button>
@@ -206,14 +208,13 @@
       <p id="fw-why" class="bad" role="alert"></p>
       <p id="fw-info" aria-live="polite"></p>
       <p><button id="last-fw" class="link" data-t="work.last" hidden></button></p>
-    </section>
-    <section id="fw-next">
-      <h2 id="next-title"></h2>
+    </div></section>
+    <section id="fw-next"><div class="lead"><h2 id="next-title"></h2></div><div class="body">
       <div class="card"><p data-t="next.why"></p>
       <ol id="next-steps" hidden><li data-t="next.1"></li><li data-t="next.2"></li><li data-t="next.3"></li></ol></div>
       <button id="go-sd" class="wide" data-t="next.go"></button>
       <p><small><span data-t="next.link"></span> <a href="#sd" id="sd-link"></a></small></p>
-    </section>
+    </div></section>
   </div>
 
   <div id="sd" role="tabpanel" aria-labelledby="tab-sd" hidden>
@@ -238,46 +239,37 @@
     <p id="sd-info" aria-live="polite"></p>
     <div id="only" class="strip" hidden><p id="only-text"></p><div id="only-voices"></div></div>
     <p><button id="last-sd" class="link" data-t="work.last" hidden></button></p>
-    <section id="match-box">
-      <h2 data-t="match.h"></h2>
+    <section id="match-box"><div class="lead"><h2 data-t="match.h"></h2></div><div class="body">
       <div class="card"><div id="match"></div><p><button id="go-fw" class="link" data-t="match.go"></button></p></div>
-    </section>
-    <section>
-      <h2 data-t="voices.h"></h2>
-      <p class="sub" data-t="voices.how"></p>
+    </div></section>
+    <section><div class="lead"><h2 data-t="voices.h"></h2><p class="sub" data-t="voices.how"></p></div><div class="body">
       <div id="voices"></div>
       <p><small data-t="voices.only"></small></p>
       <label style="margin-top: 16px"><span data-t="voices.active"></span><select id="active" disabled></select></label>
       <p id="active-off" class="bad" role="status"></p>
-    </section>
-    <section>
-      <h2 data-t="elrs.h"></h2>
+    </div></section>
+    <section><div class="lead"><h2 data-t="elrs.h"></h2></div><div class="body">
       <div class="list">
         <label><input type="radio" name="elrs" value="kharma" checked><span data-t="elrs.kharma"></span></label>
         <label><input type="radio" name="elrs" value="official"><span data-t="elrs.official"></span><select id="elrs-version"></select></label>
         <label><input type="radio" name="elrs" value="none"><span data-t="elrs.none"></span></label>
       </div>
       <p style="margin-top: 8px"><small data-t="elrs.note"></small></p>
-    </section>
-    <section>
-      <h2 data-t="bf.h"></h2>
+    </div></section>
+    <section><div class="lead"><h2 data-t="bf.h"></h2></div><div class="body">
       <div class="list">
         <label><input type="radio" name="bf" value="kharma"><span data-t="bf.kharma"></span></label>
         <label><input type="radio" name="bf" value="official"><span data-t="bf.official"></span><select id="bf-version"></select></label>
         <label><input type="radio" name="bf" value="none" checked><span data-t="bf.none"></span></label>
       </div>
       <p style="margin-top: 8px"><small data-t="bf.note"></small></p>
-    </section>
-    <section id="logo-box">
-      <h2 data-t="logo.h"></h2>
-      <p class="sub" data-t="logo.how"></p>
+    </div></section>
+    <section id="logo-box"><div class="lead"><h2 data-t="logo.h"></h2><p class="sub" data-t="logo.how"></p></div><div class="body">
       <label><span data-t="logo.model"></span><select id="logo-model"></select></label>
       <div id="logos"></div>
       <p style="margin-top: 8px"><small data-t="logo.note"></small></p>
-    </section>
-    <section>
-      <h2 data-t="images.h"></h2>
-      <p class="sub" data-t="images.how"></p>
+    </div></section>
+    <section><div class="lead"><h2 data-t="images.h"></h2><p class="sub" data-t="images.how"></p></div><div class="body">
       <div id="my-drop">
         <h3 data-t="mine.h"></h3>
         <p><small data-t="mine.how"></small></p>
@@ -288,9 +280,8 @@
       </div>
       <div id="images"></div>
       <p><small data-t="images.note"></small></p>
-    </section>
-    <section>
-      <h2 data-t="range.h"></h2>
+    </div></section>
+    <section><div class="lead"><h2 data-t="range.h"></h2></div><div class="body">
       <label><input type="radio" name="range" value="kharma" checked><span data-t="range.kharma"></span></label>
       <label><input type="radio" name="range" value="full"><span data-t="range.full"></span><span class="size" id="base-size"></span></label>
       <div class="indent" id="range-opts" hidden>
@@ -298,9 +289,8 @@
         <p><small data-t="range.source"></small></p>
       </div>
       <p id="range-warn" class="bad" data-t="range.warn" hidden></p>
-    </section>
-    <section>
-      <h2 data-t="options.h"></h2>
+    </div></section>
+    <section><div class="lead"><h2 data-t="options.h"></h2></div><div class="body">
       <label><input type="checkbox" id="locator" checked><span data-t="locator"></span></label>
       <label><input type="checkbox" id="backup" checked><span data-t="backup"></span></label>
       <div class="indent" id="backup-opts">
@@ -314,8 +304,11 @@
       </div>
       <label><input type="checkbox" id="skip"><span data-t="skip"></span></label>
       <label style="margin-top: 16px"><span data-t="lanes"></span><select id="lanes"><option value="0" data-t="lanes.auto"></option><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
-    </section>
+    </div></section>
   </div>
+  <footer class="more">
+    <details><summary data-t="license.title"></summary><div data-t="license.body"></div></details>
+  </footer>
 </main>
 <script>if (location.hash === "#sd") { document.getElementById("fw").hidden = true; document.getElementById("sd").hidden = false; document.getElementById("warning").open = false; } // app.js를 받기 전에도 맞는 단계만 보이게</script>
 <!-- 진행 중 팝업: work.js가 채움. 쓰는 중에는 닫을 수 없음 -->
@@ -328,12 +321,13 @@
     <div class="bar"><progress id="work-bar" max="1" data-t-label="work.part"></progress><i></i></div>
     <p id="work-lane"></p>
     <p id="work-file"></p>
+    <div id="work-run2" hidden><p id="work-status2"></p><div class="bar"><progress id="work-bar2" max="1" data-t-label="work.part"></progress><i></i></div><p id="work-file2"></p></div>
     <div class="total-bar"><span data-t="work.all"></span><progress id="work-all" max="1" value="0" data-t-label="work.all"></progress><span id="work-pct"></span></div>
   </div>
   <p id="work-next"></p>
   <div id="work-bad"><b id="work-bad-title"></b><ul id="work-bad-list" tabindex="0" aria-labelledby="work-bad-title"></ul></div>
   <details id="work-log"><summary data-t="work.log"></summary><pre id="log-fw"></pre><pre id="log-sd"></pre><button id="copy" class="link"></button></details>
-  <div id="work-buttons"><button id="work-go" data-t="work.go"></button><button id="work-retry" data-t="work.retry"></button><button id="work-resume" data-t="work.resume"></button><button id="work-stop" data-t="work.stop"></button><button id="work-close" data-t="work.close"></button></div>
+  <div id="work-buttons"><button id="work-skip" data-t="work.skip"></button><button id="work-go" data-t="work.go"></button><button id="work-retry" data-t="work.retry"></button><button id="work-resume" data-t="work.resume"></button><button id="work-stop" data-t="work.stop"></button><button id="work-close" data-t="work.close"></button></div>
 </dialog>
 <dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p id="ask-text"></p><div><button id="ask-no" data-t="cancel"></button><button id="ask-yes" class="danger"></button></div></dialog>
 <script type="module" src="app.js"></script>

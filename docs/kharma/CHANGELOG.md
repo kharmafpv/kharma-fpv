@@ -4,6 +4,29 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.6.1 (2027-01-02)
+
+Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-version) has the steps to update from an older version.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware | 0.5.0 → **0.5.1** | Changed | Install the firmware file for your radio |
+| Bootloader | 0.4.0 | Same | Nothing |
+| Voices, images, ExpressLRS settings screen, Model Locator | | Same | Nothing. Copy only `kharma-versions.txt` |
+| Radio update page | 0.3.0 → **0.3.1** | Changed | Nothing |
+
+**Changed**
+
+- The **Signal** card of Glance, the first screen, shows the link state: `No signal` before the connection, `Connected`, and `Signal lost`.
+- The radio update page has a new design that follows the firmware screens. The functions and the steps are the same.
+- The radio update page runs the backup and the download at the same time. With *Skip files that are already there* on, only the files missing from the card are downloaded.
+- The check after writing is faster, and you can press **Skip the check** while it runs.
+
+**Fixed**
+
+- Glance showed `No signal` on a connected model without an `RQly` sensor.
+- The progress window of the radio update page did not finish if the card was removed right after writing.
+
 ## 0.6.0 (2027-01-01)
 
 Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-version) has the steps to update from an older version.

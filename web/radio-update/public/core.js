@@ -26,7 +26,7 @@ export async function inspectCard(root) {
 }
 
 // 읽지 못한 폴더는 bad에 모으고 계속함
-export async function walk(dir, only, prefix = "", bad = null) {
+export async function walk(dir, only, prefix = "", bad = null, stop = () => false) {
   const out = [];
   let list;
   try { list = await children(dir); } catch (e) {
@@ -35,12 +35,13 @@ export async function walk(dir, only, prefix = "", bad = null) {
     return out;
   }
   for (const h of list) {
+    if (stop()) throw stopped();
     if (isSystem(h.name)) continue;
     if (!prefix && only && !only.includes(h.name.toUpperCase())) continue;
     const p = prefix + h.name;
     if (h.kind === "directory") {
       out.push({ path: p + "/", dir: true });
-      out.push(...(await walk(h, null, p + "/", bad)));
+      out.push(...(await walk(h, null, p + "/", bad, stop)));
     } else out.push({ path: p, handle: h });
   }
   return out;
@@ -82,23 +83,41 @@ function header(entry, central) {
   return buf;
 }
 
+// 카드의 모든 항목과 크기를 한 번에 읽음. 백업과 「이미 있는 파일 확인」이 함께 씀.
+// 크기를 읽지 못한 파일은 lost로 두고 bad에도 모음. 카드 맨 위를 읽지 못하면 멈춤
+export async function listing(root, stop = () => false) {
+  const bad = [], items = await walk(root, null, "", bad, stop);
+  if (bad.some((b) => !b.path)) throw bad[0].error;
+  await each(items.filter((i) => !i.dir), async (i) => {
+    if (stop()) throw stopped();
+    try { i.size = (await i.handle.getFile()).size; } catch (e) { i.lost = true; bad.push({ path: i.path, error: e }); }
+  });
+  return { items, bad };
+}
+// 목록에 같은 크기로 있는 것을 고름. FAT는 대소문자를 가리지 않음. 크기를 읽지 못한 것은 없는 것으로 봄
+const plain = (p) => p.toLowerCase().normalize("NFC");
+export function present({ items }, jobs) {
+  const at = new Map(items.filter((i) => !i.dir && !i.lost).map((i) => [plain(i.path), i.size]));
+  return new Set(jobs.filter((j) => at.get(plain(j.path)) === j.size));
+}
+
 // 먼저 전체를 세고(counted로 알림), 담은 뒤 zip을 다시 읽어 센 것과 맞춰 봄.
 // 읽지 못한 파일은 건너뛰되 bad로 돌려줌: 하나라도 있으면 완료된 백업이 아님
-export async function backup(root, saveHandle, only, progress, counted = () => {}) {
-  const bad = [], items = await walk(root, only, "", bad);
+// list: listing()의 결과. stop: 함께 하던 일이 실패하면 참이 되어 멈춤
+export async function backup(list, saveHandle, only, progress, counted = () => {}, stop = () => false) {
+  const ours = (x) => !only || only.includes(x.path.split("/")[0].toUpperCase());
+  const bad = list.bad.filter(ours), items = list.items.filter(ours);
   const files = items.filter((i) => !i.dir);
   if (!files.length) throw fail("err.backup.none");
   if (items.length > 65000) throw fail("err.backup.many");
-  const plan = { files: files.length, bytes: 0, all: only ? (await walk(root, null, "", [])).filter((i) => !i.dir).length : files.length };
-  for (const i of files) {
-    try { i.size = (await i.handle.getFile()).size; plan.bytes += i.size; } catch (e) { i.lost = true; bad.push({ path: i.path, error: e }); }
-  }
+  const plan = { files: files.length, bytes: files.reduce((n, i) => n + (i.size ?? 0), 0), all: list.items.filter((i) => !i.dir).length };
   counted(plan);
   const out = await saveHandle.createWritable();
   const entries = [];
   let offset = 0;
   try {
     for (const [i, item] of items.entries()) {
+      if (stop()) throw stopped();
       if (item.lost) continue;
       let data = new Uint8Array(), time = Date.now();
       if (!item.dir) {
@@ -141,6 +160,7 @@ export async function backup(root, saveHandle, only, progress, counted = () => {
   const saved = await saveHandle.getFile();
   if (saved.size !== offset + 22) throw fail("err.backup.size");
   for (const [i, e] of entries.entries()) {
+    if (stop()) throw stopped();
     const data = new Uint8Array(await saved.slice(e.dataAt, e.dataAt + e.size).arrayBuffer());
     if (crc32(data) !== e.crc) throw fail("err.backup.crc", e.path);
     progress(i + 1, entries.length, e.path, true);
@@ -197,14 +217,7 @@ export async function erase(root, keepSettings, same, progress, tune = tuner()) 
 }
 
 // 지금 SD카드에 있는 파일의 크기. FAT는 대소문자를 가리지 않으므로 소문자로 모음
-export async function sizes(root, stop) {
-  const out = new Map();
-  for (const f of await walk(root, null, "", [])) {
-    if (stop()) return null;
-    if (!f.dir) out.set(f.path.toLowerCase(), await f.handle.getFile().then((x) => x.size, () => 0));
-  }
-  return out;
-}
+export const sizesOf = ({ items }) => new Map(items.filter((i) => !i.dir).map((i) => [i.path.toLowerCase(), i.size ?? 0]));
 
 export async function dirOf(root, path) {
   let d = root;
@@ -230,13 +243,13 @@ export async function writeFile(root, path, data, dir = null) {
 // 함께 받던 파일이 한꺼번에 끊겨도 한 번만 묻고, 다시 연결하기 전에 시작한 받기가 늦게 실패하면 묻지 않고 다시 받음
 let asking = null, joined = 0;
 const reconnect = (ask) => (asking ??= ask().finally(() => { joined = performance.now(); asking = null; }));
-export async function download(url, size, ask = async () => false, stop = () => false) {
+export async function download(url, size, ask = async () => false, stop = () => false, signal = null) {
   for (;;) {
     if (asking) await asking;
     if (stop()) throw stopped();
     const since = performance.now();
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      const r = await fetch(url, { signal: AbortSignal.any([AbortSignal.timeout(30000), ...(signal ? [signal] : [])]) });
       if (r.status === 409) throw Object.assign(fail("err.newer"), { newer: true });
       if (!r.ok) throw Object.assign(fail("err.get", r.status, url), { again: r.status >= 500 || r.status === 429 });
       const data = await r.blob();
@@ -322,11 +335,13 @@ async function each(jobs, work) {
 }
 
 // 넣을 파일을 SD카드에 손대기 전에 모두 받아 둠. 그 뒤에는 서버가 꺼지거나 판이 바뀌어도 끝까지 넣음
-export async function getAll(jobs, got, progress, ask) {
+// signal: 함께 하던 백업이 실패하면 받던 것도 바로 멈춤
+export async function getAll(jobs, got, progress, ask, signal = null) {
   const total = jobs.reduce((s, j) => s + j.size, 0);
   let done = 0;
   await each(jobs, async (j, stop) => {
-    if (!j.data && !got.has(j.url)) got.set(j.url, await download(j.url, j.size, ask, stop));
+    if (signal?.aborted) throw stopped();
+    if (!j.data && !got.has(j.url)) got.set(j.url, await download(j.url, j.size, ask, () => stop() || !!signal?.aborted, signal));
     progress((done += j.size), total, j.path);
   });
 }
@@ -354,16 +369,6 @@ export async function writeAll(root, jobs, got, progress, tune = tuner()) {
     throw Object.assign(e, { left: jobs.filter((j) => !written.has(j)).map((j) => j.path) });
   }
 }
-// 같은 자리에 같은 크기의 파일이 있는 것은 빼고 남은 것만. 내용은 읽지 않음
-export async function remaining(root, jobs, progress = () => {}) {
-  const same = new Set();
-  let n = 0;
-  await each(jobs, async (j) => {
-    if ((await fileAt(root, j.path))?.size === j.size) same.add(j);
-    progress(++n, jobs.length, j.path);
-  });
-  return jobs.filter((j) => !same.has(j));
-}
 // 쓰다가 카드가 빠지면 브라우저의 임시 파일(이름.crswap)이 남음. 우리가 넣는 파일의 것만 지움
 export async function sweep(root, jobs) {
   const names = Map.groupBy(jobs, (j) => j.path.slice(0, j.path.lastIndexOf("/") + 1));
@@ -388,13 +393,16 @@ export async function fileAt(root, path) {
   }
 }
 // 다 넣은 뒤 다시 봄: 파일이 모두 있고 크기가 같은지. 다르거나 없는 것의 경로를 돌려줌
-export async function check(root, jobs, progress) {
+// 넷씩 함께 봄(하나씩 보면 몇 배 느림). stop이 참이 되면 거기까지만 보고, 본 개수를 seen으로 알림
+export async function check(root, jobs, progress, stop = () => false) {
   const bad = [];
-  for (const [i, j] of jobs.entries()) {
+  let seen = 0;
+  await each(jobs, async (j) => {
+    if (stop()) return;
     if ((await fileAt(root, j.path))?.size !== j.size) bad.push(j.path);
-    progress(i + 1, jobs.length, j.path);
-  }
-  return bad;
+    progress(++seen, jobs.length, j.path);
+  });
+  return { bad, seen };
 }
 
 // 폴더 안의 이름들. 없으면 빈 목록

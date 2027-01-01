@@ -30,7 +30,7 @@ Do not use these files on any other radio.
 | | |
 |---|---|
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV version | **0.6.0**. The version of each part is on the last tab of **Radio Settings** |
+| KHARMA FPV version | **0.6.1**. The version of each part is on the last tab of **Radio Settings** |
 | Base version | **EdgeTX 2.12.6** (tag [`v2.12.6`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6), commit `d218bfefc`) |
 | Target radios | RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max, GX15 |
 
@@ -117,7 +117,8 @@ Glance needs a full-screen layout (`Full screen` or `App mode`) with sliders and
 
 It reads the telemetry sensors `RxBt`, `RQly`, `1RSS`, `TPWR`, `Capa`, `Curr` and `Sats`, the names used by
 ExpressLRS and Crossfire. Run **Discover new** on the model's Telemetry page first. A value without a
-sensor shows `--`. Glance only displays values: set up your voice alarms as usual.
+sensor shows `--`. The **Signal** card shows the link state: `No signal`, `Connected` or `Signal lost`. Without the top bar,
+or in `App mode`, it is at the top center of the screen. Glance only displays values: set up your voice alarms as usual.
 
 If your SD card has a Lua widget that is also named Glance, delete `WIDGETS/Glance/main.lua`. Otherwise the
 Lua version replaces the built-in one.

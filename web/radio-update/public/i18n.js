@@ -1,5 +1,5 @@
 // 화면의 모든 문구. ko와 en의 이름(key)은 같아야 함. 값은 글자, 또는 값을 받아 글자를 돌려주는 함수.
-export const VERSION = "0.3.0"; // 「조종기 업데이트」 페이지의 판. 바꾸면 저장소 docs/kharma/VERSIONS.md도 맞춤
+export const VERSION = "0.3.1"; // 「조종기 업데이트」 페이지의 판. 바꾸면 저장소 docs/kharma/VERSIONS.md도 맞춤
 // 주의와 라이선스 문구는 저장소의 README, GUIDE(ko, en), docs/kharma/licenses/README.md에서 옮김
 const REPO = "https://github.com/kharmafpv/kharma-fpv/blob/main";
 const a = (href, text) => `<a href="${href}" target="_blank" rel="noreferrer">${text}</a>`;
@@ -13,12 +13,12 @@ const ko = {
 
   /* 주의 */
   "warn.title": "사용하기 전에",
-  "warn.file": "<b>자기 조종기의 파일만 쓰세요</b> — 하드웨어가 달라, 다른 조종기의 파일을 넣으면 켜지지 않을 수 있습니다.",
-  "warn.battery": "<b>펌웨어를 쓰기 전에 조종기 배터리를 충분히 충전하세요</b> — 쓰는 도중 전원이 꺼지면 조종기가 켜지지 않을 수 있습니다.",
-  "warn.backup": "<b>먼저 백업하세요</b> — 설치하거나 되돌리기 전에 <code>MODELS</code>와 <code>RADIO</code>를 포함한 SD카드 전체를 복사해 두세요.",
-  "warn.power": "<b>쓰는 동안 전원을 끄거나 USB를 뽑지 마세요</b> — 복사가 끝나기 전에 SD카드 드라이브도 추출하지 마세요. 조종기에 <code>Writing complete</code>가 나오면 USB를 뽑습니다.",
-  "warn.props": "<b>프로펠러를 빼고 하세요</b> — 비행하기 전에 스위치, 시동(arming), 페일세이프, 텔레메트리, 음성 경고를 확인하세요.",
-  "warn.risk": "<b>사용에 따른 책임은 사용자에게 있습니다</b> — 수정한 펌웨어에는 공식 배포판에 없는 문제가 생길 수 있습니다. 어떤 보증도 하지 않습니다.",
+  "warn.file": "<b>자기 조종기의 파일만 쓰세요</b> 하드웨어가 달라, 다른 조종기의 파일을 넣으면 켜지지 않을 수 있습니다.",
+  "warn.battery": "<b>펌웨어를 쓰기 전에 조종기 배터리를 충분히 충전하세요</b> 쓰는 도중 전원이 꺼지면 조종기가 켜지지 않을 수 있습니다.",
+  "warn.backup": "<b>먼저 백업하세요</b> 설치하거나 되돌리기 전에 <code>MODELS</code>와 <code>RADIO</code>를 포함한 SD카드 전체를 복사해 두세요.",
+  "warn.power": "<b>쓰는 동안 전원을 끄거나 USB를 뽑지 마세요</b> 복사가 끝나기 전에 SD카드 드라이브도 추출하지 마세요. 조종기에 <code>Writing complete</code>가 나오면 USB를 뽑습니다.",
+  "warn.props": "<b>프로펠러를 빼고 하세요</b> 비행하기 전에 스위치, 시동(arming), 페일세이프, 텔레메트리, 음성 경고를 확인하세요.",
+  "warn.risk": "<b>사용에 따른 책임은 사용자에게 있습니다</b> 수정한 펌웨어에는 공식 배포판에 없는 문제가 생길 수 있습니다. 어떤 보증도 하지 않습니다.",
   "more.title": "시험 상태와 되돌리는 방법",
   "more.body": `<table><thead><tr><th>조종기</th><th>실제 기기 시험</th></tr></thead><tbody>
     <tr><td>RadioMaster TX16S MK3</td><td>시험함(0.5.0)</td></tr>
@@ -39,7 +39,7 @@ const ko = {
     <tr><td>모델 로고와 문양</td><td>GPL이 아님. 각 소유자의 자산. ${a("sdcard/IMAGES/README.md", "안내")}(영문)</td></tr>
     <tr><td>ExpressLRS 설정 화면, Model Locator</td><td>GPL-2.0, 고친 내용은 파일에 표시. ExpressLRS 프로젝트 자체는 GPL-3.0</td></tr>
     <tr><td>Betaflight 설정 화면</td><td>${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0", "betaflight-tx-lua-scripts 1.8.0")}, GPL-3.0. KHARMA 판의 고친 내용은 ${a("betaflight/SOURCE.md", "출처와 이용 조건")}, ${a("betaflight/kharma.patch", "변경분")}. Betaflight의 공식 배포가 아님</td></tr>
-    <tr><td>글꼴</td><td>이 페이지: ${a("https://github.com/orioncactus/pretendard", "Pretendard")} ${a("ui/Pretendard-OFL.txt", "OFL-1.1")}. 펌웨어: Inter ${a(`${REPO}/radio/src/fonts/Inter/OFL.txt`, "OFL-1.1")}, Antonio(로고, 경고 화면) ${a(`${REPO}/radio/src/fonts/Antonio/OFL.txt`, "OFL-1.1")}</td></tr>
+    <tr><td>글꼴</td><td>이 페이지: ${a("https://github.com/orioncactus/pretendard", "Pretendard")} ${a("ui/Pretendard-OFL.txt", "OFL-1.1")}, Antonio ${a("ui/Antonio-OFL.txt", "OFL-1.1")}. 펌웨어: Inter ${a(`${REPO}/radio/src/fonts/Inter/OFL.txt`, "OFL-1.1")}, Antonio(로고, 경고 화면) ${a(`${REPO}/radio/src/fonts/Antonio/OFL.txt`, "OFL-1.1")}</td></tr>
     <tr><td>아이콘</td><td>${a("https://lucide.dev", "Lucide")} ${a("ui/Lucide-ISC.txt", "ISC")}. 일부 아이콘은 ${a("https://icons8.com", "ICONS8")}에서 제공</td></tr></tbody></table>
     <p>이 펌웨어의 빌드를 나눌 때는 같은 라이선스로 소스 코드도 제공해야 합니다. 출처와 전문: ${a(`${REPO}/docs/kharma/licenses/README.md`, "licenses")}(영문)</p>`,
 
@@ -56,7 +56,7 @@ const ko = {
 
   /* 1단계 */
   "fw.h": "펌웨어",
-  "radio.h": "① 조종기 고르기",
+  "radio.h": "조종기 고르기",
   "fw.version": "버전",
   "fw.latest": (v) => `${v} (최신)`,
   "fw.older": `더 이전 버전: ${a("https://github.com/kharmafpv/kharma-fpv/releases", "배포 페이지")}`,
@@ -64,7 +64,7 @@ const ko = {
   "fw.shared": (f) => `넣을 파일: ${f} (GX15 Max와 GX15가 같은 파일을 씁니다)`,
   "fw.nofile": "이 기종의 펌웨어 파일이 없습니다.",
   "fw.nouf2": (f) => `펌웨어 파일: ${f} (TX16S MK1과 MK2가 같은 파일을 씁니다). 이 기종은 UF2 드라이브가 없어 이 시험 페이지에서 펌웨어를 쓸 수 없습니다. SD카드 넣기는 됩니다.`,
-  "uf2.h": "② 조종기를 연결하고 펌웨어 쓰기",
+  "uf2.h": "조종기를 연결하고 펌웨어 쓰기",
   "uf2.1": "조종기 전원을 끕니다.",
   "uf2.2": "좌우 수평 트림을 모두 안쪽으로 민 채 전원을 켭니다.",
   "uf2.3": "USB를 연결합니다. 컴퓨터에 <code>KHARMA_UF2</code>(또는 <code>EDGETX_UF2</code>) 드라이브가 나타납니다.",
@@ -93,8 +93,8 @@ const ko = {
   "fw.after.sent": "들어가지 않았으면 조종기를 다시 연결하고 「다시 하기」를 누르세요. 드라이브를 다시 고릅니다.",
   "fw.fail": (step, e) => `${step} 실패: ${e} 펌웨어는 쓰지 않았습니다.`,
   "next.before": "1단계 다음: 2단계 SD카드 넣기",
-  "next.done": "1단계 끝 — 다음: 2단계 SD카드 넣기",
-  "next.maybe": "조종기에 Writing complete가 나왔으면 1단계 끝 — 다음: 2단계 SD카드 넣기",
+  "next.done": "1단계 끝. 다음은 2단계 SD카드 넣기",
+  "next.maybe": "조종기에 Writing complete가 나왔으면 1단계 끝. 다음은 2단계 SD카드 넣기",
   "next.why": "펌웨어를 바꾼 뒤에는 SD카드 데이터도 최신으로 맞추세요.",
   "next.1": "조종기에 <code>Writing complete</code>가 나왔는지 확인하고 USB를 뽑습니다. 조종기가 다시 켜집니다.",
   "next.2": "SD카드를 리더기에 꽂습니다(빠름). 또는 USB를 다시 연결해 <i>USB Storage</i>를 고릅니다.",
@@ -124,7 +124,7 @@ const ko = {
   "sd.synced.look": "설정을 카드에 들어 있는 것에 맞췄습니다. 확인하고 바꾼 뒤 「넣기」를 다시 누르세요.",
   "tag.using": "쓰는 중",
   "voices.off": (v, to) => `지금 조종기가 쓰는 음성 「${v}」을 껐습니다.${to ? ` 넣은 뒤에는 「${to}」 음성을 씁니다.` : ""}`,
-  "only": "카드에만 있음 — 건드리지 않음", "only.wipe": "카드에만 있음 — 「모두 지우고 넣기」를 켜서 함께 지워집니다",
+  "only": "카드에만 있음 (건드리지 않음)", "only.wipe": "카드에만 있음 (「모두 지우고 넣기」를 켜서 함께 지워집니다)",
   "only.voices": "음성", "only.widgets": "위젯", "only.themes": "테마", "only.tools": "도구", "only.images": "이미지",
   "usage.drop": (x) => `지우기: ${x}`, "usage.diff": (a, b) => `+${a} / −${b}`,
   "sd.drop": (n) => `지울 것 ${n}개`, "sd.drop.line": (x, n) => `${x} (파일 ${n}개)`, "sd.drop.yes": "지우고 넣기",
@@ -230,14 +230,14 @@ const ko = {
   "scope.warn": "모두 지우면 설정과 모델 말고는 이 백업으로 되돌릴 수 없습니다.",
   "wipe": "모두 지우고 넣기<br><small>포맷 대신 파일을 모두 지웁니다. 켜면 넣을 범위가 「전체」로 바뀝니다.</small>",
   "keep": "조종기 설정과 모델, 내 로고는 남기기<br><small>끄면 스틱 보정값과 모델, 내 로고까지 지워집니다.</small>",
-  "skip": "이미 있는 파일 건너뛰기<br><small>이름과 크기가 같은 파일은 지우지도 쓰지도 않습니다. 내용은 비교하지 않으므로, 크기가 같은 옛 파일은 그대로 남습니다.</small>",
+  "skip": "이미 있는 파일 건너뛰기<br><small>이름과 크기가 같은 파일은 받지도, 지우지도, 쓰지도 않습니다. 내용은 비교하지 않으므로, 크기가 같은 옛 파일은 그대로 남습니다.</small>",
   "lanes": "동시 처리<br><small>SD카드에 한꺼번에 쓰고 지우는 파일 수입니다. 자동은 속도를 보며 1~8개로 맞춥니다.</small>", "lanes.auto": "자동 (추천)", "lanes.now": (n) => `동시 ${n}개`, "lanes.files": (n) => `초당 ${n}개`,
   "err.check": (n) => `넣은 뒤 확인하니 없거나 크기가 다른 파일이 ${n}개 있습니다.`,
   "work.fw": "펌웨어를 쓰는 중", "work.sd": "SD카드에 넣는 중",
   "work.done": (s) => `${s} · 끝`, "work.warn": (s) => `${s} · 끝, 확인할 것 있음`, "work.fail": (s) => `${s} · 실패`, "work.unsure": (s) => `${s} · 조종기 화면을 확인하세요`, "work.cancel": (s) => `${s} · 취소`,
   "work.warn.fw": "끝날 때까지 조종기 전원을 끄거나 USB를 뽑지 마세요. 이 탭도 닫지 마세요.",
   "work.warn.sd": "끝날 때까지 SD카드나 USB를 빼거나 조종기 전원을 끄지 마세요. 이 탭도 닫지 마세요.",
-  "work.step.backup": "백업", "work.step.get": "넣을 파일 받기", "work.step.diff": "이미 있는 파일 확인", "work.step.erase": "지우기", "work.step.write": "넣기", "work.step.check": "확인",
+  "work.step.backup": "백업", "work.step.get": "넣을 파일 받기", "work.step.erase": "지우기", "work.step.write": "넣기", "work.step.check": "확인",
   "work.step.file": "펌웨어 파일 확인", "work.step.open": "드라이브 열기", "work.step.data": "쓰기", "work.step.close": "마무리",
   "work.is.now": "하는 중", "work.is.done": "끝", "work.is.skip": "건너뜀", "work.is.fail": "실패",
   "work.empty": "카드가 비어 있어 건너뜀",
@@ -256,7 +256,15 @@ const ko = {
   "fw.pause": "조종기는 바뀌지 않았습니다. 인터넷 연결을 확인하고 「다시 연결」을 누르세요.",
   "log.offline": "서버에 연결할 수 없어 멈춤", "log.stopped": "다시 연결하지 않고 그만둠",
   "work.skipped": (n) => `이미 있는 ${n}개는 건너뜀`,
-  "work.same": (n) => `이미 있는 파일 ${n}개`,
+  "sd.reading": "SD카드에 있는 파일을 읽는 중", "work.halt": (x) => `받기 멈춤: ${x}`, "log.declined": "백업하지 못한 파일이 있어 그만둠",
+  "work.skip": "확인 건너뛰기", "work.seen": (n, all) => `${all}개 중 ${n}개까지 확인함`,
+  "log.skipcheck": (n, all) => `확인을 건너뜀: ${all}개 중 ${n}개까지 봄`,
+  "late.now": "나머지는 지금 뒤에서 확인하고 있습니다. 카드를 지금 빼면 확인하지 못합니다.",
+  "late.good": "나머지도 뒤에서 확인했습니다. 빠진 파일이 없습니다.",
+  "late.unknown": "나머지는 확인하지 못했습니다. 파일이 제대로 들어갔는지 모르니 조종기에서 확인하세요.",
+  "late.bad": (n) => `뒤에서 확인하니 없거나 크기가 다른 파일이 ${n}개 있습니다.`,
+  "late.retry": "「다시 하기」를 누르면 이미 있는 파일은 건너뛰고 빠진 파일만 넣습니다. 그렇게 하도록 설정을 바꿔 두었습니다.",
+  "late.mine": "내 이미지와 내 로고는 다시 골라야 합니다.",
   "log.diff": (all, had, left) => `모두 ${all}개, 이미 있어 건너뜀 ${had}개, 넣을 것 ${left}개`,
   "log.resume": (n) => `이어서 넣기: 이미 쓴 ${n}개는 건너뜀`,
   "log.time": (x, n) => `걸린 시간(초): ${x}${n ? ` · 마지막 동시 개수: ${n}` : ""}`,
@@ -318,13 +326,12 @@ const ko = {
   "item.voice": (v) => `음성 · ${v}`,
 
   /* 넣는 중 */
-  "step.backup": "백업", "step.get": "파일 받기", "step.diff": "이미 있는 파일 확인", "step.erase": "지우기", "step.write": "쓰기", "step.voicetxt": "voice.txt 쓰기",
+  "step.backup": "백업", "step.get": "파일 받기", "step.erase": "지우기", "step.write": "쓰기", "step.voicetxt": "voice.txt 쓰기",
   "step.check": "파일 확인", "step.create": "파일 만들기", "step.open": "쓰기 열기", "step.data": "데이터 쓰기", "step.close": "닫기(이름 바꾸기)",
   "sd.backing": (i, n) => `백업 중 ${i} / ${n}`,
   "sd.verifying": (i, n) => `백업 확인 중 ${i} / ${n}`,
   "sd.erasing": (i, n) => `지우는 중 ${i} / ${n}`,
   "sd.writing": (i, n, d) => `쓰는 중 ${i} / ${n} (${d})`,
-  "sd.comparing": (i, n) => `이미 있는 파일 확인 중 ${i} / ${n}`,
   "left.sec": (n) => `약 ${n}초 남음`, "left.min": (n) => `약 ${n}분 남음`,
   "sd.check": (i, n) => `넣은 파일 확인 중 ${i} / ${n}`,
   "sd.ask": (n) => `「${n}」의 파일을 지울까요?`,
@@ -397,12 +404,12 @@ const en = {
   "language": "Language",
 
   "warn.title": "Before you use it",
-  "warn.file": "<b>Use only the file for your radio</b> — The hardware is different, and a radio with the wrong file may not start.",
-  "warn.battery": "<b>Charge the radio battery before flashing</b> — If power is lost while writing, the radio may not start.",
-  "warn.backup": "<b>Back up first</b> — Copy the whole SD card, including <code>MODELS</code> and <code>RADIO</code>, before you install or go back.",
-  "warn.power": "<b>Do not turn off the radio or unplug USB while writing</b> — Do not eject the SD card drive before the copy ends. When the radio shows <code>Writing complete</code>, unplug USB.",
-  "warn.props": "<b>Remove the propellers</b> — Before you fly, check the switches, arming, failsafe, telemetry and voice alerts.",
-  "warn.risk": "<b>You use it at your own risk</b> — Modified firmware can fail in ways the official release does not. It comes with no warranty.",
+  "warn.file": "<b>Use only the file for your radio</b> The hardware is different, and a radio with the wrong file may not start.",
+  "warn.battery": "<b>Charge the radio battery before flashing</b> If power is lost while writing, the radio may not start.",
+  "warn.backup": "<b>Back up first</b> Copy the whole SD card, including <code>MODELS</code> and <code>RADIO</code>, before you install or go back.",
+  "warn.power": "<b>Do not turn off the radio or unplug USB while writing</b> Do not eject the SD card drive before the copy ends. When the radio shows <code>Writing complete</code>, unplug USB.",
+  "warn.props": "<b>Remove the propellers</b> Before you fly, check the switches, arming, failsafe, telemetry and voice alerts.",
+  "warn.risk": "<b>You use it at your own risk</b> Modified firmware can fail in ways the official release does not. It comes with no warranty.",
   "more.title": "Test status and how to go back",
   "more.body": `<table><thead><tr><th>Radio</th><th>Tested on a real device</th></tr></thead><tbody>
     <tr><td>RadioMaster TX16S MK3</td><td>Yes (0.5.0)</td></tr>
@@ -423,7 +430,7 @@ const en = {
     <tr><td>Model logos and emblems</td><td>Not GPL, property of their owners. ${a("sdcard/IMAGES/README.md", "Details")}</td></tr>
     <tr><td>ExpressLRS script, Model Locator</td><td>GPL-2.0, changes are marked in the files. The ExpressLRS project itself is GPL-3.0</td></tr>
     <tr><td>Betaflight settings screen</td><td>${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0", "betaflight-tx-lua-scripts 1.8.0")}, GPL-3.0. What the KHARMA version changes: ${a("betaflight/SOURCE.en.md", "sources and terms")}, ${a("betaflight/kharma.patch", "changes")}. Not an official Betaflight release</td></tr>
-    <tr><td>Fonts</td><td>This page: ${a("https://github.com/orioncactus/pretendard", "Pretendard")} ${a("ui/Pretendard-OFL.txt", "OFL-1.1")}. Firmware: Inter ${a(`${REPO}/radio/src/fonts/Inter/OFL.txt`, "OFL-1.1")}, Antonio (logo and warning screens) ${a(`${REPO}/radio/src/fonts/Antonio/OFL.txt`, "OFL-1.1")}</td></tr>
+    <tr><td>Fonts</td><td>This page: ${a("https://github.com/orioncactus/pretendard", "Pretendard")} ${a("ui/Pretendard-OFL.txt", "OFL-1.1")}, Antonio ${a("ui/Antonio-OFL.txt", "OFL-1.1")}. Firmware: Inter ${a(`${REPO}/radio/src/fonts/Inter/OFL.txt`, "OFL-1.1")}, Antonio (logo and warning screens) ${a(`${REPO}/radio/src/fonts/Antonio/OFL.txt`, "OFL-1.1")}</td></tr>
     <tr><td>Icons</td><td>${a("https://lucide.dev", "Lucide")} ${a("ui/Lucide-ISC.txt", "ISC")}. Some icons are provided by ${a("https://icons8.com", "ICONS8")}</td></tr></tbody></table>
     <p>If you share a build of this firmware, you must also offer its source code under the same license. Sources and full texts: ${a(`${REPO}/docs/kharma/licenses/README.md`, "licenses")}</p>`,
 
@@ -438,7 +445,7 @@ const en = {
   "untested": (name) => `${name} (untested)`,
 
   "fw.h": "Firmware",
-  "radio.h": "① Choose your radio",
+  "radio.h": "Choose your radio",
   "fw.version": "Version",
   "fw.latest": (v) => `${v} (latest)`,
   "fw.older": `Older versions: ${a("https://github.com/kharmafpv/kharma-fpv/releases", "release page")}`,
@@ -446,7 +453,7 @@ const en = {
   "fw.shared": (f) => `File to write: ${f} (the GX15 Max and GX15 use the same file)`,
   "fw.nofile": "There is no firmware file for this radio.",
   "fw.nouf2": (f) => `Firmware file: ${f} (the TX16S MK1 and MK2 use the same file). This radio has no UF2 drive, so this test page cannot write its firmware. You can still update the SD card.`,
-  "uf2.h": "② Connect the radio and write the firmware",
+  "uf2.h": "Connect the radio and write the firmware",
   "uf2.1": "Turn the radio off.",
   "uf2.2": "Hold both horizontal trims inward and turn the radio on.",
   "uf2.3": "Connect USB. The drive <code>KHARMA_UF2</code> (or <code>EDGETX_UF2</code>) appears on the computer.",
@@ -611,14 +618,14 @@ const en = {
   "scope.warn": "If you erase everything, this backup can restore only settings and models.",
   "wipe": "Erase everything first<br><small>Deletes all files instead of formatting. Turning this on changes \"What to write\" to \"Everything\".</small>",
   "keep": "Keep radio settings, models and my logos<br><small>If off, stick calibration, models and your logos are deleted too.</small>",
-  "skip": "Skip files that are already there<br><small>Files with the same name and size are neither erased nor written. The content is not compared, so an old file of the same size stays.</small>",
+  "skip": "Skip files that are already there<br><small>Files with the same name and size are not downloaded, erased or written. The content is not compared, so an old file of the same size stays.</small>",
   "lanes": "Files at once<br><small>How many files are written or erased on the SD card at the same time. Automatic adjusts from 1 to 8 by speed.</small>", "lanes.auto": "Automatic (recommended)", "lanes.now": (n) => `${n} at once`, "lanes.files": (n) => `${n} files/s`,
   "err.check": (n) => `After writing, ${n} files are missing or have the wrong size.`,
   "work.fw": "Writing the firmware", "work.sd": "Writing the SD card",
   "work.done": (s) => `${s} · done`, "work.warn": (s) => `${s} · done, please check`, "work.fail": (s) => `${s} · failed`, "work.unsure": (s) => `${s} · check the radio screen`, "work.cancel": (s) => `${s} · cancelled`,
   "work.warn.fw": "Do not turn off the radio or unplug USB until this is done. Keep this tab open.",
   "work.warn.sd": "Do not remove the SD card, unplug USB or turn off the radio until this is done. Keep this tab open.",
-  "work.step.backup": "Back up", "work.step.get": "Download the files", "work.step.diff": "Find files already there", "work.step.erase": "Erase", "work.step.write": "Write", "work.step.check": "Check",
+  "work.step.backup": "Back up", "work.step.get": "Download the files", "work.step.erase": "Erase", "work.step.write": "Write", "work.step.check": "Check",
   "work.step.file": "Check the firmware file", "work.step.open": "Open the drive", "work.step.data": "Write", "work.step.close": "Finish",
   "work.is.now": "in progress", "work.is.done": "done", "work.is.skip": "skipped", "work.is.fail": "failed",
   "work.empty": "skipped, the card is empty",
@@ -637,7 +644,15 @@ const en = {
   "fw.pause": "The radio was not changed. Check the internet connection, then press \"Reconnect\".",
   "log.offline": "Paused, cannot connect to the server", "log.stopped": "Stopped without reconnecting",
   "work.skipped": (n) => `${n} files already there, skipped`,
-  "work.same": (n) => `${n} files already there`,
+  "sd.reading": "Reading the files on the SD card", "work.halt": (x) => `Download paused: ${x}`, "log.declined": "Stopped because some files could not be backed up",
+  "work.skip": "Skip the check", "work.seen": (n, all) => `checked ${n} of ${all}`,
+  "log.skipcheck": (n, all) => `Check skipped after ${n} of ${all} files`,
+  "late.now": "The rest is being checked in the background. If you remove the card now, it cannot be checked.",
+  "late.good": "The rest was checked in the background. No file is missing.",
+  "late.unknown": "The rest could not be checked. Check on the radio that everything works.",
+  "late.bad": (n) => `The background check found ${n} files that are missing or have the wrong size.`,
+  "late.retry": "Press \"Try again\" to write only the missing files. The settings are already changed to skip the files that are there.",
+  "late.mine": "Choose your own images and logos again.",
   "log.diff": (all, had, left) => `${all} files, ${had} already there and skipped, ${left} to write`,
   "log.resume": (n) => `Continuing: ${n} files already written are skipped`,
   "log.time": (x, n) => `Time (s): ${x}${n ? ` · files at once at the end: ${n}` : ""}`,
@@ -697,13 +712,12 @@ const en = {
   "item.image": (g) => `Images · ${g}`,
   "item.voice": (v) => `Voice · ${v}`,
 
-  "step.backup": "backup", "step.get": "download", "step.diff": "find files already there", "step.erase": "erase", "step.write": "write", "step.voicetxt": "write voice.txt",
+  "step.backup": "backup", "step.get": "download", "step.erase": "erase", "step.write": "write", "step.voicetxt": "write voice.txt",
   "step.check": "check file", "step.create": "create file", "step.open": "open for writing", "step.data": "write data", "step.close": "close (rename)",
   "sd.backing": (i, n) => `Backing up ${i} / ${n}`,
   "sd.verifying": (i, n) => `Checking the backup ${i} / ${n}`,
   "sd.erasing": (i, n) => `Erasing ${i} / ${n}`,
   "sd.writing": (i, n, d) => `Writing ${i} / ${n} (${d})`,
-  "sd.comparing": (i, n) => `Looking for files already there ${i} / ${n}`,
   "left.sec": (n) => `about ${n} s left`, "left.min": (n) => `about ${n} min left`,
   "sd.check": (i, n) => `Checking the written files ${i} / ${n}`,
   "sd.ask": (n) => `Erase the files on "${n}"?`,

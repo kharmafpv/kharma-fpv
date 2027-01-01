@@ -337,7 +337,11 @@ class GlanceWidget : public Widget
 
     int lq = 0;
     bool live = sensor("RQly", 0, lq) && lq > 0;
-    if (live) seen = true;
+    // The link can be up before the model has an RQly sensor
+    bool linked = live || TELEMETRY_STREAMING();
+    if (linked) seen = true;
+    const char* status = linked ? "Connected" : seen ? "Signal lost" : "No signal";
+    lv_state_t statusColor = (!linked && seen) ? ETX_STATE_ALERT : 0;
 
     if (picture) loadPicture(false);
     if (modelName) {
@@ -345,8 +349,7 @@ class GlanceWidget : public Widget
       setText(modelName, s);
     }
     if (state)
-      setText(state, live ? "Connected" : seen ? "Signal lost" : "No signal",
-              (!live && seen) ? ETX_STATE_ALERT : 0);
+      setText(state, status, statusColor);
     if (radio) {
       struct gtm t;
       gettime(&t);
@@ -388,7 +391,7 @@ class GlanceWidget : public Widget
       bool critical = lq <= low - 20;
       snprintf(s, sizeof(s), "%d%%", lq);
       setText(link.value, s, critical ? ETX_STATE_ALERT : 0);
-      setText(link.note, critical ? "Very weak" : lq <= low ? "Weak" : "",
+      setText(link.note, critical ? "Very weak" : lq <= low ? "Weak" : state ? "" : status,
               critical ? ETX_STATE_ALERT : 0);
       int rssi = 0, power = 0;
       sensor("1RSS", 0, rssi);
@@ -397,7 +400,7 @@ class GlanceWidget : public Widget
       setText(link.sub, s);
     } else {
       setText(link.value, "--", ETX_STATE_DIM);
-      setText(link.note, (!state && seen) ? "Signal lost" : "", ETX_STATE_ALERT);
+      setText(link.note, state ? "" : status, statusColor);
       setText(link.sub, "");
     }
     setBar(link, live ? lq : 0, live && lq <= opt->options[2].value.signedValue - 20);

@@ -145,8 +145,27 @@ async function scanCard() {
   onCardNow = null;
   if (!card) return showUsage();
   showUsage();
-  const r = await core.sizes(card, () => id !== scanId).catch(() => null);
-  if (id === scanId) { onCardNow = r ?? "failed"; showUsage(); mine.update(); }
+  const after = late;
+  late = null;
+  const r = await core.listing(card, () => id !== scanId).catch(() => null);
+  if (id === scanId) { onCardNow = r ? core.sizesOf(r) : "failed"; showUsage(); mine.update(); }
+  if (after) checkedLate(after, id === scanId ? r : null);
+}
+// 확인을 건너뛴 넣기: 넣은 뒤 용량을 세려고 읽은 목록으로 마저 확인. 다 읽지 못했으면(카드를 뺌) 빠졌다고 하지 않음
+let late = null;
+function checkedLate({ jobs, mine: w, next, ui }, r) {
+  const known = r && !r.bad.length, had = known ? core.present(r, jobs) : null, lost = known ? jobs.filter((j) => !had.has(j)) : [], gone = lost.map((j) => j.path);
+  const key = !known ? "late.unknown" : gone.length ? "late.bad" : "late.good";
+  log(() => t(key, gone.length), known && !gone.length ? "good" : "bad");
+  if (work.opened() !== w || busy) return;
+  if (!gone.length) return work.end(w.state, w.text, { next: () => [t(key), make(next)].filter(Boolean).join("\n"), bad: w.bad, buttons: w.buttons });
+  // 넣은 뒤 화면의 선택이 카드에 맞춰 바뀌었으므로(빠진 것은 꺼짐) 넣을 때 고른 것으로 되돌림
+  choose(ui);
+  $("wipe").checked = false; $("skip").checked = true;
+  done("sd", false); refresh();
+  if (ui.voices.includes(ui.active)) $("active").value = ui.active;
+  work.end("warn", () => t(key, gone.length), { next: () => [t("late.retry"), lost.some((j) => j.data) && t("late.mine"), make(next)].filter(Boolean).join("\n"), bad: { title: () => t("work.bad.write", gone.length), paths: gone }, buttons: ["retry", "close"] });
+  work.show();
 }
 function showUsage() {
   const jobs = [...plan(), { rank: SMALL, item: t("item.small"), path: "kharma-versions.txt", size: 300 }, { rank: SMALL, item: t("item.small"), path: "RADIO/voice.txt", size: 24 }];
@@ -459,8 +478,17 @@ function restore() {
   let p;
   try { p = JSON.parse(localStorage.getItem(PENDING)); } catch { }
   if (!p?.ui) return;
-  const u = p.ui, box = (name, on) => { for (const i of document.querySelectorAll(`[name=${name}]`)) { i.checked = on(i.value); if (name === "group") i.dispatchEvent(new Event("change")); } };
-  voiceTouched = reloaded = true;
+  reloaded = true;
+  choose(p.ui);
+  if (p.phase === "write") { $("wipe").checked = false; $("backup").checked = false; }
+  pending = { ...p, saved: null, got: new Map() };
+  refresh();
+  if (p.ui.voices.includes(p.ui.active)) $("active").value = p.ui.active;
+}
+// 적어 둔 것대로 화면의 선택을 되돌림
+function choose(u) {
+  const box = (name, on) => { for (const i of document.querySelectorAll(`[name=${name}]`)) { i.checked = on(i.value); if (name === "group") i.dispatchEvent(new Event("change")); } };
+  voiceTouched = true;
   box("voice", (v) => u.voices.includes(v)); box("group", (v) => u.groups.includes(parts.images[v].name));
   for (const [name, v] of [["bf", u.bf ?? "none"], ["range", u.range], ["scope", u.scope]]) box(name, (x) => x === v);
   pickElrs(u.elrs);
@@ -468,10 +496,6 @@ function restore() {
   for (const i of ["locator", "backup", "wipe", "keep"]) $(i).checked = u[i];
   $("skip").checked = !!u.skip;
   $("sd-model").value = u.model;
-  if (p.phase === "write") { $("wipe").checked = false; $("backup").checked = false; }
-  pending = { ...p, saved: null, got: new Map() };
-  refresh();
-  if (u.voices.includes(u.active)) $("active").value = u.active;
 }
 function showPending() {
   const p = pending;
@@ -501,70 +525,90 @@ async function writeCard() {
   const jobs = plan(), again = !wipe && pending?.phase === "write" ? pending : null, settingsOnly = document.querySelector("[name=scope]:checked").value === "settings";
   // 끈 것 지우기. 지우다 멈춘 것을 이어서 할 때는 그때 정한 것
   const drops = wipe ? [] : again ? again.drops ?? [] : pending?.drops?.length ? pending.drops : removals(), dropActive = found?.active && synced && !wipe && !usable().includes(found.active) ? voiceName(found.active) : null;
-  const before = !drops.length ? null : onCardNow instanceof Map ? onCardNow : await core.sizes(card, () => false);
+  const before = !drops.length ? null : onCardNow instanceof Map ? onCardNow : core.sizesOf(await core.listing(card));
   let step = "backup", touched = !!pending && pending.phase !== "start", saved = pending?.saved ?? null, left = [];
   // 끝나지 않으면 다음에 이어서 할 수 있게 적어 둠
   const ui = snapshot();
-  pending = { when: Date.now(), phase: again ? "write" : touched ? "erase" : "start", erased: again?.erased ?? false, saved, ui: again ? { ...ui, backup: again.ui.backup } : ui, drops, gone: [...(pending?.gone ?? []), ...drops.map((r) => r.key).filter(Boolean)], wrote: [], got: received };
+  pending = { when: Date.now(), phase: again ? "write" : touched ? "erase" : "start", erased: again?.erased ?? false, saved, ui: again ? { ...ui, backup: again.ui.backup } : ui, drops, gone: [...(pending?.gone ?? []), ...drops.map((r) => r.key).filter(Boolean)], wrote: again?.wrote ?? [], got: received };
   const now = pending;
-  work.open("sd", [...($("backup").checked ? ["backup"] : []), "get", ...(skip ? ["diff"] : []), ...(wipe || drops.length ? ["erase"] : []), "write", "check"]);
+  work.open("sd", [...($("backup").checked ? ["backup"] : []), "get", ...(wipe || drops.length ? ["erase"] : []), "write", "check"]);
   // 단계마다 걸린 시간을 기록에 남김
   const spent = [], lanes = [];
   let since = performance.now();
   const lap = (key) => { const x = performance.now(); spent.push([key, (x - since) / 1000]); since = x; };
   const cancel = () => { if (!touched) forget(); work.end("cancel", () => t(touched ? "sd.cancelled.part" : "sd.cancelled"), { next: savedAt(saved) }); };
-  try {
-    if ($("backup").checked) {
-      work.go("backup", () => t("sd.checking"));
-      const { empty } = await core.inspectCard(card);
-      if (empty) { log(() => t("log.nobackup")); work.skip("backup", () => t("work.empty")); }
-      else if (saved && !saved.bad.length && saved.settingsOnly === settingsOnly) work.note(() => t("work.saved", saved.name, saved.files)); // 다시 하기: 방금 한 백업을 씀
-      else {
-        const d = new Date(), day = `${d.toLocaleDateString("sv-SE")}-${d.toLocaleTimeString("sv-SE").slice(0, 5).replace(":", "")}`; // 시각까지: 다시 할 때 앞의 백업을 덮어쓰지 않게
-        work.tick(() => t("sd.waitsave"), 0);
-        const save = await pickSave({ id: "kharma-backup", suggestedName: `radio-sd-backup-${day}.zip`, types: [{ description: "zip", accept: { "application/zip": [".zip"] } }] });
-        if (await card.resolve(save)) throw fail("err.backup.incard");
-        work.tick(() => t("sd.counting"));
-        // 담기를 앞 80%, 다시 읽어 확인하기를 뒤 20%로 셈
-        const r = await core.backup(card, save, settingsOnly ? core.KEEP : null, (i, n, p, check) => work.tick(() => t(check ? "sd.verifying" : "sd.backing", i, n), check ? 0.8 + (0.2 * i) / n : (0.8 * i) / n, p),
-          (c) => log(() => (settingsOnly ? t("log.scope.settings", c.files, sizeOf(c.bytes), c.all) : t("log.scope.all", c.files, sizeOf(c.bytes)))));
-        saved = now.saved = { name: save.name, settingsOnly, ...r };
-        work.note(() => t("work.saved", save.name, r.files));
-        for (const b of r.bad) log(() => t("log.lost", b.path, detail(b.error)), "bad");
-        if (r.bad.length) {
-          const few = r.bad.slice(0, 5).map((b) => b.path).join("\n");
-          if (!(await ask(t("sd.lost", r.bad.length), t("sd.lost.text", r.bad.length > 5 ? t("more", few, r.bad.length - 5) : few), t("sd.lost.yes")))) return cancel();
-        } else log(() => t("log.backup", save.name, r.files, sizeOf(r.bytes)), "good");
+  // 백업과 받기를 함께. 하나가 실패하면 다른 것도 멈추고, 둘 다 멈춘 뒤에 알림(뒤에 남은 일이 다시 하기와 겹치지 않게)
+  const halt = new AbortController(), stop = () => halt.signal.aborted, had = new Set(), backing = $("backup").checked;
+  const together = async (tasks) => {
+    let first = null;
+    await Promise.all(tasks.map(async ([key, task]) => {
+      const t0 = performance.now();
+      try { await task(); spent.push([key, (performance.now() - t0) / 1000]); }
+      catch (e) { if (first) return; first = e; step = key; halt.abort(); work.unpause(); }
+    }));
+    since = performance.now();
+    if (first) throw first;
+  };
+  // 카드의 목록은 한 번만 읽어 백업과 「이미 있는 파일 확인」에 함께 씀
+  const needList = !!again || skip;
+  let reading = null;
+  const list = () => (reading ??= (async () => { if (again) await core.sweep(card, jobs); return core.listing(card, stop); })());
+  const backUp = async () => {
+    const tick = (text, part = null, file = "") => work.tick(text, part, file, "", "backup"), note = (x) => work.note(x, "backup");
+    work.start("backup", () => t("sd.checking"));
+    const { empty } = await core.inspectCard(card);
+    if (empty) { log(() => t("log.nobackup")); return work.skip("backup", () => t("work.empty")); }
+    if (saved && !saved.bad.length && saved.settingsOnly === settingsOnly) { note(() => t("work.saved", saved.name, saved.files)); return work.finish("backup"); } // 다시 하기: 방금 한 백업을 씀
+    const d = new Date(), day = `${d.toLocaleDateString("sv-SE")}-${d.toLocaleTimeString("sv-SE").slice(0, 5).replace(":", "")}`; // 시각까지: 다시 할 때 앞의 백업을 덮어쓰지 않게
+    tick(() => t("sd.waitsave"), 0);
+    // 저장 창은 누른 직후에만 열리므로 목록을 기다리지 않고 먼저 엶. 목록은 그동안 읽음
+    const choosing = pickSave({ id: "kharma-backup", suggestedName: `radio-sd-backup-${day}.zip`, types: [{ description: "zip", accept: { "application/zip": [".zip"] } }] });
+    list().catch(() => {}); // 오류는 아래에서 기다릴 때 나옴
+    const save = await choosing;
+    if (await card.resolve(save)) throw fail("err.backup.incard");
+    tick(() => t("sd.counting"));
+    // 담기를 앞 80%, 다시 읽어 확인하기를 뒤 20%로 셈
+    const r = await core.backup(await list(), save, settingsOnly ? core.KEEP : null, (i, n, p, check) => tick(() => t(check ? "sd.verifying" : "sd.backing", i, n), check ? 0.8 + (0.2 * i) / n : (0.8 * i) / n, p),
+      (c) => log(() => (settingsOnly ? t("log.scope.settings", c.files, sizeOf(c.bytes), c.all) : t("log.scope.all", c.files, sizeOf(c.bytes)))), stop);
+    saved = now.saved = { name: save.name, settingsOnly, ...r };
+    note(() => t("work.saved", save.name, r.files));
+    for (const b of r.bad) log(() => t("log.lost", b.path, detail(b.error)), "bad");
+    if (!r.bad.length) log(() => t("log.backup", save.name, r.files, sizeOf(r.bytes)), "good");
+    else if (!stop()) {
+      const few = r.bad.slice(0, 5).map((b) => b.path).join("\n");
+      if (!(await ask(t("sd.lost", r.bad.length), t("sd.lost.text", r.bad.length > 5 ? t("more", few, r.bad.length - 5) : few), t("sd.lost.yes")))) throw Object.assign(new Error(), { stopped: true, declined: true });
+    }
+    work.finish("backup");
+  };
+  const getFiles = async () => {
+    work.start("get", () => t(needList ? "sd.reading" : "sd.checking"));
+    if (needList) {
+      const there = await list();
+      // 이어서 할 때: 그 작업에서 이미 쓴 것이 카드에 그 크기로 있으면 건너뜀. 끊기기 직전에 쓴 것은 다 저장되지 않았을 수 있어 다시 씀
+      if (again) {
+        const wrote = new Set((again.wrote ?? []).slice(0, -16));
+        for (const j of core.present(there, jobs.filter((j) => wrote.has(mark(j))))) had.add(j);
+        now.wrote = [...had].map(mark);
+        const n = had.size;
+        log(() => t("log.resume", n));
+      }
+      // 옵션을 켰으면 같은 크기로 있는 것도
+      if (skip) {
+        for (const j of core.present(there, jobs)) had.add(j);
+        log(() => t("log.diff", jobs.length, had.size, jobs.length - had.size));
       }
     }
-    if ($("backup").checked) lap("backup");
-    step = "get";
-    work.go("get", () => t("sd.checking"));
-    await core.getAll(jobs, now.got, (d, n, p) => work.tick(() => t("sd.getting", mb(d), mb(n)), d / n, p), () => {
+    const need = jobs.filter((j) => !had.has(j));
+    await core.getAll(need, now.got, (d, n, p) => work.tick(() => t("sd.getting", mb(d), mb(n)), d / n, p, "", "get"), () => {
       keepPending(); // 멈춘 사이 새로 고쳐도 고른 것이 남게
       log(() => t("log.offline"), "bad");
-      return work.pause(() => t("err.fetch"), () => t(touched ? "sd.pause.part" : "sd.pause"));
-    });
-    work.note(() => t("work.files", jobs.length));
-    lap("get");
-    // 건너뛸 것: 이어서 할 때는 그 작업에서 이미 쓴 것(카드에 그 크기로 있는지만 봄), 옵션을 켰으면 같은 크기로 있는 것도
-    const had = new Set(), leave = async (list, progress) => { const rest = new Set(await core.remaining(card, list, progress)); for (const j of list) if (!rest.has(j)) had.add(j); };
-    if (again) {
-      await core.sweep(card, jobs);
-      const wrote = new Set((again.wrote ?? []).slice(0, -16)); // 끊기기 직전에 쓴 것은 다 저장되지 않았을 수 있어 다시 씀
-      await leave(jobs.filter((j) => wrote.has(mark(j))));
-      now.wrote = [...had].map(mark);
-      const n = had.size;
-      log(() => t("log.resume", n));
-    }
-    if (skip) {
-      step = "diff";
-      work.go("diff", () => t("sd.checking"));
-      await leave(jobs, (i, n, p) => work.tick(() => t("sd.comparing", i, n), i / n, p));
-      work.note(() => t("work.same", had.size));
-      log(() => t("log.diff", jobs.length, had.size, jobs.length - had.size));
-      lap("diff");
-    }
+      return work.pause(() => t("err.fetch"), () => t(touched ? "sd.pause.part" : "sd.pause"), "get");
+    }, halt.signal);
+    work.note(() => [t("work.files", need.length), had.size && t("work.skipped", had.size)].filter(Boolean).join("\n"), "get");
+    work.finish("get");
+  };
+  try {
+    await together([...(backing ? [["backup", backUp]] : []), ["get", getFiles]]);
     const todo = jobs.filter((j) => !had.has(j)), size = todo.reduce((n, j) => n + j.size, 0), skipped = had.size, same = new Set([...[...had].map((j) => j.path.toLowerCase()), ...(keep ? logo.keeps() : [])]);
     if (wipe) {
       step = "erase";
@@ -617,13 +661,19 @@ async function writeCard() {
     lap("write");
     step = "check";
     work.go("check", () => t("sd.checking"));
-    const wrong = await core.check(card, jobs, (i, n, p) => work.tick(() => t("sd.check", i, n), i / n, p));
+    // 도중에 건너뛰면 본 데까지만. 이미 찾은 것이 있으면 그래도 실패로 알림
+    let enough = false;
+    work.skippable(() => { enough = true; });
+    const { bad: wrong, seen } = await core.check(card, jobs, (i, n, p) => work.tick(() => t("sd.check", i, n), i / n, p), () => enough);
+    work.skippable(null);
     if (wrong.length) throw Object.assign(fail("err.check", wrong.length), { left: wrong });
+    const partly = seen < jobs.length;
+    if (partly) log(() => t("log.skipcheck", seen, jobs.length));
     const text = versionsText(cardVersions, now.gone);
     await core.writeFile(card, "kharma-versions.txt", text);
     step = "voicetxt";
     await core.writeFile(card, "RADIO/voice.txt", active);
-    work.note(() => t("work.files", jobs.length));
+    work.note(() => (partly ? t("work.seen", seen, jobs.length) : t("work.files", jobs.length)));
     cardVersions = text;
     showMatch();
     lap("check");
@@ -633,17 +683,18 @@ async function writeCard() {
     done("sd", true);
     $("backup").checked = now.ui.backup;
     forget(); received = new Map();
-    await readCard(true); sync(); // 다음에는 지금 카드와 견줌
-    work.end(left.length ? "warn" : "done", () => (left.length ? t("sd.done.bad", left.length) : t("sd.done")), { next: savedAt(saved), bad: { title: () => t("work.bad.erase", left.length), paths: left.map((b) => b.path) } });
+    try { await readCard(true); sync(); } catch (e) { log(() => detail(e), "bad"); } // 다음에는 지금 카드와 견줌. 다 넣은 뒤라 읽지 못해도(카드를 바로 뺌) 실패가 아님
+    work.end(left.length ? "warn" : "done", () => (left.length ? t("sd.done.bad", left.length) : t("sd.done")), { next: () => [partly && t("late.now"), make(savedAt(saved))].filter(Boolean).join("\n"), bad: { title: () => t("work.bad.erase", left.length), paths: left.map((b) => b.path) } });
+    if (partly) late = { jobs, mine: work.opened(), next: savedAt(saved), ui };
   } catch (e) {
-    if (e.stopped) { log(() => t("log.stopped")); if (touched) keepPending(); return cancel(); }
+    if (e.stopped) { log(() => t(e.declined ? "log.declined" : "log.stopped")); if (touched) keepPending(); return cancel(); }
     if (e.name === "AbortError" && step === "backup") { log(() => t("log.nosave")); return cancel(); }
     log(() => t("log.fail", t(`step.${step}`), detail(e)), "bad");
     const after = e.newer ? (touched ? "sd.after.newer.part" : "sd.after.newer") : !touched ? "sd.after.backup" : now.erased ? "sd.after.erased" : "sd.after.write", at = savedAt(saved);
     keepPending();
     if (now.phase === "write") { $("wipe").checked = false; $("backup").checked = false; } // 이미 지우고 백업했으므로 다시 하지 않음
     const bad = e.left ? { title: () => t("work.bad.write", e.left.length), paths: e.left } : e.path ? { title: () => t("work.bad.at"), paths: [e.path] } : null;
-    work.end("fail", () => t("sd.fail", t(`step.${step}`), explain(e)), { next: () => [t(after), make(at)].filter(Boolean).join("\n"), bad, buttons: e.newer ? ["close"] : ["retry", "close"] });
+    work.end("fail", () => t("sd.fail", t(`step.${step}`), explain(e)), { next: () => [t(after), make(at)].filter(Boolean).join("\n"), bad, at: step === "voicetxt" ? "check" : step, buttons: e.newer ? ["close"] : ["retry", "close"] });
   }
 }
 // 브라우저는 폴더 경로를 알려 주지 않으므로 파일 이름과 「고른 폴더」로 알림
@@ -689,7 +740,7 @@ async function writeDrive() {
   work.open("fw", ["file", "open", "data", "close"]);
   try {
     work.go("file", () => t("fw.checking"));
-    const data = await (await core.download(`firmware/${f.path}${at(f)}`, f.size, () => { log(() => t("log.offline"), "bad"); return work.pause(() => t("err.fetch"), () => t("fw.pause")); })).arrayBuffer();
+    const data = await (await core.download(`firmware/${f.path}${at(f)}`, f.size, () => { log(() => t("log.offline"), "bad"); return work.pause(() => t("err.fetch"), () => t("fw.pause"), "file"); })).arrayBuffer();
     if ((await core.sha256(data)) !== f.sha256) throw fail("err.sum");
     const uf2 = core.readUf2(data);
     if (uf2.device !== id) throw fail("err.device", uf2.device);

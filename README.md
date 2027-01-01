@@ -5,24 +5,24 @@
 An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.6 with a redesigned interface.
 
 > [!TIP]
-> **Install from your browser: <https://kharmafpv.github.io/kharma-fpv/>** (Radio update page, test version 0.3.0)
+> **Install from your browser: <https://kharmafpv.github.io/kharma-fpv/>** (Radio update page, test version 0.3.1)
 > Writes the firmware and the SD card from Chrome or Edge on a computer, with only the voices and parts you choose. How to use it: [Radio update guide](docs/kharma/RADIO-UPDATE.md). You can also install by hand with the files below.
 
-## Download (0.6.0)
+## Download (0.6.1)
 
 | Radio | File | Tested on a real device |
 |---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.6.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-tx16smk3-0.6.0.uf2) | Tested (0.5.0) |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.6.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-tx16s-0.6.0.bin) | Not tested |
-| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.6.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-tx16s-0.6.0.bin), same file as the MK2 | Not tested (expected to work) |
-| RadioMaster GX15 Max | [**kharma-gx15-0.6.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-gx15-0.6.0.uf2), same file as the GX15 | Not tested (expected to work) |
-| RadioMaster GX15 | [**kharma-gx15-0.6.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-gx15-0.6.0.uf2) | Not tested |
-| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.6.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.0/kharma-sdcard-0.6.0.zip) (381 MB) | |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16smk3-0.6.1.uf2) | Tested (0.5.0) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin) | Not tested |
+| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin), same file as the MK2 | Not tested (expected to work) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2), same file as the GX15 | Not tested (expected to work) |
+| RadioMaster GX15 | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2) | Not tested |
+| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.6.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-sdcard-0.6.1.zip) (381 MB) | |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
 Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
 
-### Versions in 0.6.0
+### Versions in 0.6.1
 
 | Part | Version |
 |---|---|
@@ -43,7 +43,7 @@ Older versions and checksums are on the [release page](https://github.com/kharma
 
 | Your version | What to do |
 |---|---|
-| 0.5.0, 0.4.0 | Install the firmware (step 3 of the [first installation](#first-installation)). On the SD card, copy only `kharma-versions.txt` |
+| 0.6.0, 0.5.0, 0.4.0 | Install the firmware (step 3 of the [first installation](#first-installation)). On the SD card, copy only `kharma-versions.txt` |
 | 0.3.1 | Same. For the new voice, also copy `SOUNDS/english-bella` |
 | 0.3.0 | Same. Also copy `SCRIPTS/TOOLS/elrsV3.lua` and delete `elrsV3.luac` in the same folder |
 | 0.2.0 or older | Do all the steps of the [first installation](#first-installation) |

@@ -11,8 +11,8 @@
 
 ## Version numbers
 
-KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.6.0, based on EdgeTX 2.12.6**. The tag is
-`kharma-v0.6.0`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
+KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.6.1, based on EdgeTX 2.12.6**. The tag is
+`kharma-v0.6.1`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
 and counts as 0.1.0.
 
 Each part has its own version too:
@@ -26,7 +26,7 @@ Each part has its own version too:
 | ExpressLRS script | SD card, `SCRIPTS/TOOLS` | `elrs-script` |
 | Model Locator | SD card, `SCRIPTS/TOOLS` | `model-locator` |
 | [Betaflight settings screen](BETAFLIGHT.md) | [`web/radio-update/parts/betaflight`](../../web/radio-update/parts/betaflight), option of the radio update page, not in the SD card zip file | `betaflight-script` |
-| [Radio update page](RADIO-UPDATE.md), now **0.3.0** (test version) | [`web/radio-update`](../../web/radio-update), published on GitHub Pages | Not in the file. Change `VERSION` in `public/i18n.js` |
+| [Radio update page](RADIO-UPDATE.md), now **0.3.1** (test version) | [`web/radio-update`](../../web/radio-update), published on GitHub Pages | Not in the file. Change `VERSION` in `public/i18n.js` |
 
 - `kharma` is the version of the whole release and goes up with every release.
 - A part goes up only when that part changes.
