@@ -34,7 +34,8 @@
   .lang { display: flex; gap: 18px; margin-left: auto; white-space: nowrap; } .lang button { border: 0; min-height: 32px; margin: -10px 0; padding: 0; border-radius: 4px; background: none; font-size: 14px; color: var(--disabled); } .lang button:hover:not(:disabled) { background: none; color: var(--primary1); } .lang button[aria-pressed=true] { color: var(--primary1); font-weight: 700; }
   h1, header > span { white-space: nowrap; }
   #fw, #sd { scroll-margin-top: 100000px; } /* 주소의 #fw, #sd로 열어도 맨 위의 주의부터 보이게 */
-  header > svg { flex: none; height: var(--logo); aspect-ratio: 4.78; display: block; }
+  .home { flex: none; border-radius: 4px; } .home:hover { opacity: .8; } .home svg { height: var(--logo); aspect-ratio: 4.78; display: block; }
+  header > .github { margin-left: auto; font-size: 14px; line-height: 1; } header > .github + .lang { margin-left: 10px; } footer .github { display: none; padding: 14px 20px 4px; }
   /* 단계: 빠른 메뉴의 타일처럼 고른 쪽이 흰 바탕 */
   nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 28px 0 0; }
   nav button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 0 22px; cursor: pointer; color: var(--disabled); background: var(--primary2); font-size: 20px; font-weight: 700; border-radius: var(--radius); }
@@ -135,7 +136,7 @@
   table { width: 100%; border-collapse: collapse; } td { padding: 3px 14px; } td:last-child { text-align: right; white-space: nowrap; }
 
   /* 주의: 펌웨어 경고 화면(Type A)의 빨간 막대. 접으면 막대가 사라지고 빨간 글자만 남음 */
-  #warning summary { gap: 14px; min-height: 64px; padding: 0 20px; border: 0; border-radius: var(--radius); background: var(--alert); color: #0b0b0b; font-weight: 700; } #warning summary b { font: 700 36px/1 var(--num); } #warning summary::after { filter: brightness(0); }
+  #warning summary { gap: 14px; min-height: 64px; padding: 0 20px; border: 0; border-radius: var(--radius); background: var(--alert); color: #0b0b0b; font-weight: 700; } #warning summary b { flex: none; font: 700 36px/1 var(--num); } #warning summary::after { filter: brightness(0); }
   #warning:not([open]) summary { min-height: 52px; background: var(--primary2); color: var(--primary1); } #warning:not([open]) summary b { font-size: 24px; color: var(--alert); } #warning:not([open]) summary::after { filter: none; }
   #warning ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 36px; margin: 0; padding: 22px 20px 26px; list-style: none; } #warning li { color: var(--disabled); font-size: 14px; } #warning li > b { display: block; margin-bottom: 3px; color: var(--primary1); font-size: 15px; } #warning code { color: var(--primary1); }
   /* 펼쳐 보는 안내: 시험 상태, 라이선스 */
@@ -163,18 +164,20 @@
   @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0 30px; } #warning ul { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) {
     #warning ul { grid-template-columns: 1fr; gap: 14px; padding: 18px 4px; } #warning summary { padding: 0 16px; } .more summary, .more summary + div { padding-left: 4px; padding-right: 4px; } .indent { margin-left: 24px; }
+    header > .github { display: none; } header > .github + .lang { margin-left: auto; } footer .github { display: block; padding: 14px 4px 4px; }
     main { padding: 0 16px 40px; } :root { --logo: 24px; } header { gap: 10px; padding: 18px 0 16px; } .lang { gap: 14px; }
     nav { margin-top: 20px; } nav button { min-height: 60px; gap: 12px; padding: 0 16px; font-size: 17px; } nav b { font-size: 32px; } [role=tabpanel] { padding-top: 20px; }
     .wide { width: 100%; } .act { flex-wrap: wrap; gap: 8px; } .act button { flex: 1; justify-content: center; min-width: 0; padding: 4px 10px; min-height: 48px; font-size: 15px; } #usage details { order: 1; flex: 1 0 100%; } html:has(#sd:not([hidden])) { scroll-padding-top: 130px; } .thumbs { grid-template-columns: repeat(3, 1fr); } #mine { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 430px) { :root { --logo: 20px; } header { gap: 8px; } h1 { font-size: 15px; } header > span { display: none; } }
-  @media (max-width: 380px) { :root { --logo: 16px; } .lang { gap: 10px; } .lang button { font-size: 13px; } }
+  @media (max-width: 380px) { :root { --logo: 16px; } .lang { gap: 10px; } .lang button { font-size: 13px; } #warning[open] summary b { font-size: 28px; } }
 </style>
 <main>
   <header>
     <!-- ui/logo-line.svg와 같은 그림(make-logo-line.py). 두 줄 로고는 ui/logo.png -->
-    <svg viewBox="0 0 478.00 100" role="img" aria-label="KHARMA FPV"><path fill="#f1f1f3" d="M0 100V0H12.48V47.33L29.73 0H42.37L24.16 49.36L43.68 100H30.61L12.6 52.4V100ZM50.53 100V0H63.02V42.3H78.54V0H91.03V100H78.54V52.62H63.02V100ZM99.7 100 114.68 0H130.07L146.32 100H134.59L131.84 81.17H114.13L111.61 100ZM115.47 71.07H130.34L122.69 18.77H122.51ZM154.95 100V0H176.79Q184.72 0 188.54 2.87Q192.36 5.73 193.54 11.44Q194.71 17.14 194.71 25.71Q194.71 34.88 192.86 40.25Q191 45.61 185.58 47.23Q188.28 47.68 190.07 49.51Q191.85 51.35 192.88 55.16Q193.92 58.98 194.36 65.31Q194.79 71.65 194.79 81.17Q194.79 82.05 194.79 84.04Q194.79 86.02 194.84 88.47Q194.9 90.92 194.98 93.32Q195.05 95.71 195.21 97.52Q195.37 99.32 195.63 100H183.19Q182.98 99.54 182.83 97.59Q182.67 95.65 182.57 92.5Q182.46 89.35 182.41 85.2Q182.36 81.05 182.36 76.16Q182.36 71.27 182.36 65.86Q182.36 60.42 181.84 57.58Q181.32 54.74 179.54 53.63Q177.76 52.52 173.98 52.3L167.43 51.93V100ZM167.45 42.63H174.65Q177.79 42.63 179.47 41.36Q181.14 40.09 181.75 36.35Q182.36 32.62 182.36 25.23V24.56Q182.36 18.42 181.78 15.24Q181.2 12.06 179.51 10.94Q177.82 9.82 174.37 9.82H167.45ZM206.96 100V0H221.61L236.8 78.51L251.23 0H265.95V100H255.16V62.28L256.04 25.55L241.32 99.91H232.14L216.8 25.55L217.68 62.28V100ZM274.59 100 289.57 0H304.96L321.21 100H309.48L306.74 81.17H289.02L286.51 100ZM290.37 71.07H305.23L297.59 18.77H297.4ZM347.21 100V0H378.2V10.54H359.65V41.09H377.02V51.73H359.65V100ZM388.2 100V0H408.9Q414.87 0 418.64 1.95Q422.41 3.91 424.46 7.62Q426.5 11.34 427.27 16.61Q428.03 21.89 428.03 28.54V30.19Q428.03 40.17 426.45 46.98Q424.86 53.79 420.74 57.25Q416.63 60.7 409.01 60.7H400.68V100ZM400.68 50.35H407.44Q410.88 50.35 412.62 48.44Q414.36 46.54 414.99 42.12Q415.62 37.69 415.62 30.16V28.23Q415.6 18.89 414.15 14.35Q412.7 9.82 407.69 9.82H400.68ZM448.26 100 431.85 0H443.73L450.35 42.92L455.69 79.01H455.95L460.59 42.92L466.27 0H478L463.02 100Z"/></svg>
+    <a class="home" href="https://github.com/kharmafpv/kharma-fpv" target="_blank" rel="noreferrer" data-t-label="github"><svg viewBox="0 0 478.00 100" aria-hidden="true"><path fill="#f1f1f3" d="M0 100V0H12.48V47.33L29.73 0H42.37L24.16 49.36L43.68 100H30.61L12.6 52.4V100ZM50.53 100V0H63.02V42.3H78.54V0H91.03V100H78.54V52.62H63.02V100ZM99.7 100 114.68 0H130.07L146.32 100H134.59L131.84 81.17H114.13L111.61 100ZM115.47 71.07H130.34L122.69 18.77H122.51ZM154.95 100V0H176.79Q184.72 0 188.54 2.87Q192.36 5.73 193.54 11.44Q194.71 17.14 194.71 25.71Q194.71 34.88 192.86 40.25Q191 45.61 185.58 47.23Q188.28 47.68 190.07 49.51Q191.85 51.35 192.88 55.16Q193.92 58.98 194.36 65.31Q194.79 71.65 194.79 81.17Q194.79 82.05 194.79 84.04Q194.79 86.02 194.84 88.47Q194.9 90.92 194.98 93.32Q195.05 95.71 195.21 97.52Q195.37 99.32 195.63 100H183.19Q182.98 99.54 182.83 97.59Q182.67 95.65 182.57 92.5Q182.46 89.35 182.41 85.2Q182.36 81.05 182.36 76.16Q182.36 71.27 182.36 65.86Q182.36 60.42 181.84 57.58Q181.32 54.74 179.54 53.63Q177.76 52.52 173.98 52.3L167.43 51.93V100ZM167.45 42.63H174.65Q177.79 42.63 179.47 41.36Q181.14 40.09 181.75 36.35Q182.36 32.62 182.36 25.23V24.56Q182.36 18.42 181.78 15.24Q181.2 12.06 179.51 10.94Q177.82 9.82 174.37 9.82H167.45ZM206.96 100V0H221.61L236.8 78.51L251.23 0H265.95V100H255.16V62.28L256.04 25.55L241.32 99.91H232.14L216.8 25.55L217.68 62.28V100ZM274.59 100 289.57 0H304.96L321.21 100H309.48L306.74 81.17H289.02L286.51 100ZM290.37 71.07H305.23L297.59 18.77H297.4ZM347.21 100V0H378.2V10.54H359.65V41.09H377.02V51.73H359.65V100ZM388.2 100V0H408.9Q414.87 0 418.64 1.95Q422.41 3.91 424.46 7.62Q426.5 11.34 427.27 16.61Q428.03 21.89 428.03 28.54V30.19Q428.03 40.17 426.45 46.98Q424.86 53.79 420.74 57.25Q416.63 60.7 409.01 60.7H400.68V100ZM400.68 50.35H407.44Q410.88 50.35 412.62 48.44Q414.36 46.54 414.99 42.12Q415.62 37.69 415.62 30.16V28.23Q415.6 18.89 414.15 14.35Q412.7 9.82 407.69 9.82H400.68ZM448.26 100 431.85 0H443.73L450.35 42.92L455.69 79.01H455.95L460.59 42.92L466.27 0H478L463.02 100Z"/></svg></a>
     <h1 data-t="h1"></h1><span data-t="test"></span>
+    <a class="github" href="https://github.com/kharmafpv/kharma-fpv" target="_blank" rel="noreferrer">GitHub</a>
     <div class="lang" role="group" data-t-label="language"><button data-lang="ko" lang="ko">한국어</button><button data-lang="en" lang="en">English</button></div>
   </header>
   <div id="newer" class="strip" role="status" hidden><p data-t="newer"></p><button id="newer-go" data-t="newer.go"></button></div>
@@ -307,6 +310,7 @@
     </div></section>
   </div>
   <footer class="more">
+    <p class="github"><a href="https://github.com/kharmafpv/kharma-fpv" target="_blank" rel="noreferrer">GitHub</a></p>
     <details><summary data-t="license.title"></summary><div data-t="license.body"></div></details>
   </footer>
 </main>

@@ -20,6 +20,7 @@ Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-ve
 - The **Signal** card of Glance, the first screen, shows the link state: `No signal` before the connection, `Connected`, and `Signal lost`.
 - The radio update page has a new design that follows the firmware screens. The functions and the steps are the same.
 - The radio update page runs the backup and the download at the same time. With *Skip files that are already there* on, only the files missing from the card are downloaded.
+- The logo and the **GitHub** link of the radio update page open this repository.
 - The check after writing is faster, and you can press **Skip the check** while it runs.
 
 **Fixed**

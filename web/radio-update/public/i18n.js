@@ -10,6 +10,7 @@ const ko = {
   "h1": "조종기 업데이트",
   "test": `v${VERSION} · 시험용`,
   "language": "언어",
+  "github": "KHARMA FPV GitHub (새 탭)",
 
   /* 주의 */
   "warn.title": "사용하기 전에",
@@ -402,6 +403,7 @@ const en = {
   "h1": "Radio update",
   "test": `v${VERSION} · Test`,
   "language": "Language",
+  "github": "KHARMA FPV on GitHub (new tab)",
 
   "warn.title": "Before you use it",
   "warn.file": "<b>Use only the file for your radio</b> The hardware is different, and a radio with the wrong file may not start.",
