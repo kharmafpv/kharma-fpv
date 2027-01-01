@@ -19,7 +19,10 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2027-01-02: battery and signal alerts
+
 #include "edgetx.h"
+#include "battery_levels.h"
 #include "multi.h"
 #include "os/async.h"
 #include "os/task.h"
@@ -346,8 +349,27 @@ void telemetryWakeup()
     }
 #endif
 
+#if defined(BATTERY_LEVELS)
+    checkBatteryAlert();
+
+    // With the voice alerts of "Battery and signal", its signal limits are used
+    bool levelAlerts = g_model.battAlert;
+    static tmr10ms_t nextSignalAlert = 0;
+    if (levelAlerts && TELEMETRY_STREAMING() &&
+        int32_t(get_tmr10ms() - nextSignalAlert) >= 0) {
+      Level level = signalLevel(TELEMETRY_RSSI());
+      if (level == LEVEL_CRITICAL)
+        AUDIO_RSSI_RED();
+      else if (level == LEVEL_LOW)
+        AUDIO_RSSI_ORANGE();
+      if (level != LEVEL_OK) nextSignalAlert = get_tmr10ms() + 1000;
+    }
+#else
+    constexpr bool levelAlerts = false;
+#endif
+
     if (!g_model.disableTelemetryWarning) {
-      if (TELEMETRY_STREAMING()) {
+      if (TELEMETRY_STREAMING() && !levelAlerts) {
         if (TELEMETRY_RSSI() < g_model.rfAlarms.critical) {
           AUDIO_RSSI_RED();
           SCHEDULE_NEXT_ALARMS_CHECK(10 /*seconds*/);

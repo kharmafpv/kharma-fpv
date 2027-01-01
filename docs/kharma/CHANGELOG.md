@@ -4,6 +4,32 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.7.0 (2027-01-02)
+
+Based on EdgeTX **2.12.6**. [Install and update](INSTALL.md#update-from-an-older-version) has the steps to update from an older version.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware | 0.5.1 → **0.6.0** | Changed | Install the firmware file for your radio |
+| Bootloader | 0.4.0 | Same | Nothing |
+| Voices, images, ExpressLRS settings screen, Model Locator | | Same | Nothing. Copy only `kharma-versions.txt` |
+| Radio update page | 0.3.1 | Same | Nothing |
+
+**Added**
+
+- **Screens that go around:** a swipe on the last screen opens the first one, and the other way too.
+- **Screen indicator:** the number of the screen shows for a moment when you change it. Choose numbers, dots or off, and a time of 1 to 5 seconds, under *Screen indicator* in **Themes**. [Screens and themes](SCREENS.md#change-screens)
+- **Green, yellow and red:** the aircraft battery, the signal, and the radio battery and voltage change color with their level.
+- **Battery and signal settings:** choose LiPo, LiHV, Li-ion or your own values for each model. [Battery and signal](BATTERY.md)
+- **Voice alerts** for the aircraft battery voltage and a weak signal. They are off by default.
+- **Full screen hint:** `Hold RTN to exit` shows for a moment when a widget opens in full screen.
+
+**Changed**
+
+- *Cells*, *Low cell* and *Low signal* of Glance moved to **Battery and signal**. Values you changed move by themselves.
+- The number of cells found automatically stays after a short loss of the signal.
+- The guide is split by topic and has a [table of contents](GUIDE.md).
+
 ## 0.6.1 (2027-01-02)
 
 Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-version) has the steps to update from an older version.
@@ -42,7 +68,7 @@ Based on EdgeTX **2.12.6**. The [README](../../README.md#update-from-an-older-ve
 **Added**
 
 - You can replace the logos of the start screen, the menu button and the quick menu with your own pictures. Move, zoom and crop them under
-  **My logos** on the radio update page. The [guide](GUIDE.md#use-your-own-logos) explains how.
+  **My logos** on the radio update page. The [guide](SCREENS.md#use-your-own-logos) explains how.
 
 ## 0.5.0 (2026-12-31)
 

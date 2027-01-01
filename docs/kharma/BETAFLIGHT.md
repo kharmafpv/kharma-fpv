@@ -1,6 +1,6 @@
 # Betaflight settings screen (KHARMA version)
 
-**English** | [한국어](BETAFLIGHT.ko.md) | [Back to README](../../README.md)
+**English** | [한국어](BETAFLIGHT.ko.md) | [Guide contents](GUIDE.md)
 
 Change the PIDs, rates, filters and VTX of a Betaflight aircraft on the radio, without a computer. It is a modified version of the
 [Betaflight TX Lua Scripts 1.8.0](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0) with the KHARMA design and touch control.

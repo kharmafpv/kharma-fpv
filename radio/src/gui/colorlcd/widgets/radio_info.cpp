@@ -26,6 +26,7 @@
 #include "theme_manager.h"
 #include "widget.h"
 #include "layout.h"
+#include "level_color.h"
 
 class TopBarWidget : public Widget
 {
@@ -79,7 +80,8 @@ class RadioInfoWidget : public TopBarWidget
       lv_obj_set_size(rssiBars[i], W_RSSI_BAR, H_ROW * (i + 2) / (RSSI_BARS + 1));
       lv_obj_set_style_radius(rssiBars[i], 2, LV_PART_MAIN);
       etx_solid_bg(rssiBars[i], COLOR_THEME_PRIMARY3_INDEX);
-      etx_bg_color(rssiBars[i], COLOR_THEME_PRIMARY1_INDEX, LV_STATE_USER_1);
+      for (int l = LEVEL_OK; l <= LEVEL_CRITICAL; l += 1)
+        lv_obj_set_style_bg_color(rssiBars[i], levelColor(Level(l)), LV_STATE_USER_1 << l);
     }
 
     // Battery
@@ -186,26 +188,31 @@ class RadioInfoWidget : public TopBarWidget
 
     // Battery level
     uint8_t bars = GET_TXBATT_BARS(W_BATT_FILL);
-    if (bars != lastBatt) {
+    Level level = radioBatteryLevel();
+    if (bars != lastBatt || level != lastBattLevel) {
       lastBatt = bars;
-      lv_obj_set_width(batteryFill, bars);
+      lastBattLevel = level;
+      // Never empty, so the color can be seen
+      lv_obj_set_width(batteryFill, max<coord_t>(bars, 4));
       lv_obj_clear_state(batteryFill, LV_STATE_USER_1 | LV_STATE_USER_2);
-      if (bars < W_BATT_FILL / 4)
+      if (level == LEVEL_CRITICAL)
         lv_obj_add_state(batteryFill, LV_STATE_USER_2);
-      else if (bars < W_BATT_FILL * 3 / 5)
+      else if (level == LEVEL_LOW)
         lv_obj_add_state(batteryFill, LV_STATE_USER_1);
     }
 
     // RSSI
     const uint8_t rssiBarsValue[RSSI_BARS] = {30, 40, 50, 60, 80};
     uint8_t rssi = TELEMETRY_RSSI();
-    if (rssi != lastRSSI) {
+    Level signal = signalLevel(rssi);
+    if (rssi != lastRSSI || signal != lastSignal) {
       lastRSSI = rssi;
+      lastSignal = signal;
       for (int i = 0; i < RSSI_BARS; i += 1) {
-        if (rssi >= rssiBarsValue[i])
-          lv_obj_add_state(rssiBars[i], LV_STATE_USER_1);
-        else
-          lv_obj_clear_state(rssiBars[i], LV_STATE_USER_1);
+        lv_obj_clear_state(rssiBars[i], LV_STATE_USER_1 | LV_STATE_USER_2 | LV_STATE_USER_3);
+        // One bar is always on while there is a signal
+        if (rssi >= rssiBarsValue[i] || (i == 0 && rssi > 0))
+          lv_obj_add_state(rssiBars[i], LV_STATE_USER_1 << signal);
       }
     }
   }
@@ -236,6 +243,8 @@ class RadioInfoWidget : public TopBarWidget
   uint8_t lastVol = 0;
   uint8_t lastBatt = 255;
   uint8_t lastRSSI = 0;
+  Level lastBattLevel = LEVEL_OK;
+  Level lastSignal = LEVEL_OK;
   int lastSats = -1;
   StaticIcon* logsIcon;
   StaticIcon* usbIcon;

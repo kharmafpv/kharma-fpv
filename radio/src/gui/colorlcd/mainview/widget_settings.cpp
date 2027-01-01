@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2027-01-02: options without a name are hidden
+
 #include "widget_settings.h"
 
 #include "color_picker.h"
@@ -56,6 +58,12 @@ WidgetSettings::WidgetSettings(Widget* w) :
   auto* widgetData = widget->getPersistentData();
 
   while (opt && opt->name != nullptr) {
+    // An option without a name is kept for old models only
+    if (!opt->name[0]) {
+      opt++;
+      optIdx++;
+      continue;
+    }
     auto line = form->newLine(grid);
 
     new StaticText(line, rect_t{},

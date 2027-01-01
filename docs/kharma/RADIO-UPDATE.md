@@ -1,12 +1,12 @@
 # Radio update page
 
-**English** | [한국어](RADIO-UPDATE.ko.md) | [Back to README](../../README.md)
+**English** | [한국어](RADIO-UPDATE.ko.md) | [Guide contents](GUIDE.md)
 
 A web page that installs KHARMA FPV on a RadioMaster radio from the browser: the firmware in step 1, the SD card in step 2. You choose the
 voices, the ELRS screen and the images, and it writes only those.
 
 > [!WARNING]
-> **Back up the SD card first.** You can always use the [normal installation](../../README.md#install) instead.
+> **Back up the SD card first.** You can always use the [normal installation](INSTALL.md#install-with-the-files) instead.
 
 ![Step 2 with the settings matched to the SD card](images/radio-update/step2-en.png)
 
@@ -28,7 +28,7 @@ voices, the ELRS screen and the images, and it writes only those.
 | Radio | Step 1: firmware | Step 2: SD card |
 |---|---|---|
 | TX16S MK3, GX15 Max, GX15 | Yes | Yes |
-| TX16S MK2, MK1 | No, they have no installation drive: [install it on the radio](../../README.md#first-installation) | Yes |
+| TX16S MK2, MK1 | No, they have no installation drive: [install it on the radio](INSTALL.md#tx16s-mk2-and-mk1) | Yes |
 
 ## Open the page
 
@@ -109,7 +109,7 @@ background, and the page tells you if a file is missing. If you remove the card 
 | *There is not enough space on the SD card* | Turn off voices you do not use. Each one takes about 40 to 70 MB |
 | *The files on the server changed to a new version* | Reload the page and start again |
 
-To go back to EdgeTX, see the [guide](GUIDE.md#before-you-use-it).
+To go back to EdgeTX, see the [guide](INSTALL.md#go-back-to-edgetx).
 
 ## Version and license
 

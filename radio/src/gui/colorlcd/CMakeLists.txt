@@ -1,3 +1,4 @@
+# Modified by KHARMA FPV, 2027-01-02: new source files
 if(HARDWARE_KEYS)
   add_definitions(-DHARDWARE_KEYS)
 endif()
@@ -69,6 +70,7 @@ set(GUI_SRC
   model/model_outputs.cpp
   model/model_select.cpp
   model/model_setup.cpp
+  model/model_battery.cpp
   model/model_telemetry.cpp
   model/model_templates.cpp
   model/output_edit.cpp

@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2027-01-02: hint how to leave the full screen
+
 #include "widget.h"
 
 #include "edgetx.h"
@@ -213,6 +215,7 @@ void Widget::setFullscreen(bool enable)
 
   // Show or hide ViewMain widgets and decorations
   ViewMain::instance()->show(!enable);
+  ViewMain::instance()->showExitHint(enable);
 
   // Leave Fullscreen Mode
   if (!enable) {

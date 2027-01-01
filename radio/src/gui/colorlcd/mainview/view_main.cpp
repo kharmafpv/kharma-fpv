@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2027-01-02: endless screens and screen indicator
+
 #include "view_main.h"
 
 #include "model_select.h"
@@ -60,18 +62,13 @@ static void tile_view_scroll_begin(lv_event_t * e)
 static void tile_view_scroll(lv_event_t* e)
 {
   auto viewMain = ViewMain::instance();
-  if (viewMain) {
-    viewMain->updateTopbarVisibility();
-  }
+  if (viewMain) viewMain->onScroll();
 }
 
 static void tile_view_scroll_end(lv_event_t* e)
 {
   auto viewMain = ViewMain::instance();
-  if (viewMain) {
-    auto view = viewMain->getCurrentMainView();
-    saveViewId(view);
-  }
+  if (viewMain) viewMain->onScrollEnd();
 }
 
 ViewMain* ViewMain::_instance = nullptr;
@@ -101,6 +98,7 @@ ViewMain::ViewMain() :
 
   // create last to be on top
   topbar = new TopBar(this);
+  indicator.create(lvobj);
 }
 
 ViewMain::~ViewMain() { _instance = nullptr; }
@@ -122,10 +120,12 @@ void ViewMain::addMainView(WidgetsContainer* view, uint32_t viewId)
   lv_obj_set_parent(view_obj, tile);
 
   auto user_data = (void*)(intptr_t)viewId;
+  lv_obj_set_user_data(tile, user_data);
   lv_obj_add_event_cb(tile, tile_view_deleted_cb, LV_EVENT_CHILD_DELETED,
                       user_data);
 
   view->show();  
+  arrangeTiles();
 }
 
 void ViewMain::setTopbarVisible(float visible) { topbar->setVisible(visible); }
@@ -150,12 +150,86 @@ rect_t ViewMain::getMainZone(rect_t zone, bool hasTopbar) const
 
 unsigned ViewMain::getCurrentMainView() const
 {
-  return lv_obj_get_scroll_x(tile_view) / width();
+  return mainView;
+}
+
+// View in a place of the ring. Place 1 is the current screen at rest, unless
+// there is only one screen.
+unsigned ViewMain::viewAt(int place) const
+{
+  unsigned count = getMainViewsCount();
+  if (count < 2) return 0;
+  if (count == 2) return place == 1 ? mainView : 1 - mainView;
+  return (firstView + place) % count;
+}
+
+// Place the tiles around the current screen and show it
+void ViewMain::arrangeTiles()
+{
+  unsigned count = getMainViewsCount();
+  if (mainView >= count) return;
+
+  arranging = true;
+  otherOnLeft = false;
+  firstView = count > 2 ? (mainView + count - 1) % count : 0;
+
+  lv_obj_t* current = nullptr;
+  for (unsigned i = 0; i < count; i += 1) {
+    auto tile = lv_obj_get_child(tile_view, i);
+    unsigned view = (unsigned)(intptr_t)lv_obj_get_user_data(tile);
+    int place = count == 1  ? 0
+                : count == 2 ? (view == mainView ? 1 : 2)
+                             : (view + count - firstView) % count;
+    lv_obj_set_x(tile, place * width());
+    if (view == mainView) current = tile;
+  }
+  lv_obj_update_layout(tile_view);
+  if (current) lv_obj_set_tile(tile_view, current, LV_ANIM_OFF);
+  arranging = false;
+
+  updateTopbarVisibility();
+}
+
+void ViewMain::onScroll()
+{
+  if (arranging) return;
+
+  coord_t x = lv_obj_get_scroll_x(tile_view);
+  coord_t w = width();
+  if (getMainViewsCount() == 2 && otherOnLeft != (x < w)) {
+    // Two screens: the other one is on the side it is pulled from
+    otherOnLeft = x < w;
+    for (int i = 0; i < 2; i += 1) {
+      auto tile = lv_obj_get_child(tile_view, i);
+      if ((unsigned)(intptr_t)lv_obj_get_user_data(tile) != mainView)
+        lv_obj_set_x(tile, otherOnLeft ? 0 : w * 2);
+    }
+    lv_obj_update_layout(tile_view);
+  }
+
+  updateTopbarVisibility();
+  indicator.show(viewAt((x + w / 2) / w), getMainViewsCount());
+}
+
+void ViewMain::onScrollEnd()
+{
+  if (arranging) return;
+  lv_indev_t* indev = lv_indev_get_act();
+  if (indev && indev->proc.state == LV_INDEV_STATE_PRESSED) return;
+
+  unsigned view = viewAt((lv_obj_get_scroll_x(tile_view) + width() / 2) / width());
+  if (view != mainView) {
+    mainView = view;
+    arrangeTiles();
+  }
+  saveViewId(view);
 }
 
 void ViewMain::setCurrentMainView(unsigned viewId)
 {
-  lv_obj_set_tile_id(tile_view, viewId, 0, LV_ANIM_OFF);
+  if (viewId >= getMainViewsCount()) return;
+  mainView = viewId;
+  arrangeTiles();
 }
 
 void setRequestedMainView(uint8_t view) { g_model.view = view; }
@@ -167,6 +241,7 @@ void ViewMain::nextMainView()
 
   setCurrentMainView(view);
   saveViewId(view);
+  indicator.show(view, getMainViewsCount());
 }
 
 void ViewMain::previousMainView()
@@ -179,6 +254,7 @@ void ViewMain::previousMainView()
 
   setCurrentMainView(view);
   saveViewId(view);
+  indicator.show(view, getMainViewsCount());
 }
 
 TopBar* ViewMain::getTopbar() { return topbar; }
@@ -193,13 +269,14 @@ void ViewMain::updateTopbarVisibility()
 
   int leftScroll = scrollPos % width();
   if (leftScroll == 0) {
-    int view = scrollPos / pageWidth;
+    int view = viewAt(scrollPos / pageWidth);
     setTopbarVisible(hasTopbar(view));
     setEdgeTxButtonVisible(hasTopbar(view) || isAppMode(view));
   } else {
-    int leftIdx = scrollPos / pageWidth;
+    int leftIdx = viewAt(scrollPos / pageWidth);
+    int rightIdx = viewAt(scrollPos / pageWidth + 1);
     bool leftTopbar = hasTopbar(leftIdx);
-    bool rightTopbar = hasTopbar(leftIdx + 1);
+    bool rightTopbar = hasTopbar(rightIdx);
 
     float ratio;
 
@@ -218,7 +295,7 @@ void ViewMain::updateTopbarVisibility()
     setTopbarVisible(ratio);
 
     leftTopbar = hasTopbar(leftIdx) || isAppMode(leftIdx);
-    rightTopbar = hasTopbar(leftIdx + 1) || isAppMode(leftIdx + 1);
+    rightTopbar = hasTopbar(rightIdx) || isAppMode(rightIdx);
 
     ratio = (float)leftScroll / (float)pageWidth;
 
@@ -392,6 +469,7 @@ void ViewMain::hideTopBarEdgeTxButton()
 void ViewMain::_refreshWidgets()
 {
   if (!_deleted) {
+    indicator.check();
     topbar->refreshWidgets(isVisible && hasTopbar());
     for (int i = 0; i < MAX_CUSTOM_SCREENS; i += 1) {
       if (customScreens[i])

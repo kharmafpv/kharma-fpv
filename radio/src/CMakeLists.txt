@@ -1,3 +1,4 @@
+# Modified by KHARMA FPV, 2027-01-02: new source files
 include(CMakeForceCompiler)
 include(Bitmaps)
 
@@ -456,6 +457,7 @@ endif()
 set(SRC
   ${SRC}
   edgetx.cpp
+  battery_levels.cpp
   datastructs_model.cpp
   datastructs_radio.cpp
   functions.cpp

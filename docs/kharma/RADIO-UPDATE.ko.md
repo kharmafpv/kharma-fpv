@@ -1,12 +1,12 @@
 # 조종기 업데이트 페이지
 
-[English](RADIO-UPDATE.md) | **한국어** | [README로 돌아가기](../../README.ko.md)
+[English](RADIO-UPDATE.md) | **한국어** | [가이드 목차](GUIDE.ko.md)
 
 브라우저에서 RadioMaster 조종기에 KHARMA FPV를 넣는 웹 페이지입니다. 1단계에서 펌웨어를, 2단계에서 SD카드를 넣습니다. 음성, ELRS 화면,
 이미지를 고르면 그것만 넣습니다.
 
 > [!WARNING]
-> **먼저 SD카드를 백업하세요.** [기본 설치 방법](../../README.ko.md#설치)으로도 언제든 설치할 수 있습니다.
+> **먼저 SD카드를 백업하세요.** [기본 설치 방법](INSTALL.ko.md#파일로-직접-설치)으로도 언제든 설치할 수 있습니다.
 
 ![SD카드에 맞춰진 2단계 설정](images/radio-update/step2-ko.png)
 
@@ -28,7 +28,7 @@
 | 조종기 | 1단계 펌웨어 | 2단계 SD카드 |
 |---|---|---|
 | TX16S MK3, GX15 Max, GX15 | 됨 | 됨 |
-| TX16S MK2, MK1 | 안 됨. 설치용 드라이브가 없어 [조종기에서 직접 넣습니다](../../README.ko.md#처음-설치) | 됨 |
+| TX16S MK2, MK1 | 안 됨. 설치용 드라이브가 없어 [조종기에서 직접 넣습니다](INSTALL.ko.md#tx16s-mk2-mk1) | 됨 |
 
 ## 페이지 열기
 
@@ -107,7 +107,7 @@ python3 -m http.server 8230 --bind 127.0.0.1 --directory site
 | 「SD카드에 공간이 부족합니다」 | 쓰지 않는 음성을 끄세요. 하나에 약 40~70MB입니다 |
 | 「서버의 파일이 새 판으로 바뀌었습니다」 | 페이지를 새로 고치고 다시 하세요 |
 
-EdgeTX로 되돌리는 방법은 [안내](GUIDE.ko.md#사용하기-전에)에 있습니다.
+EdgeTX로 되돌리는 방법은 [안내](INSTALL.ko.md#edgetx로-되돌리기)에 있습니다.
 
 ## 판과 라이선스
 

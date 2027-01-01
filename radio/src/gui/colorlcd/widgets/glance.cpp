@@ -20,9 +20,11 @@
 #include "edgetx.h"
 #include "static.h"
 #include "widget.h"
+#include "level_color.h"
 
 #define ETX_STATE_ALERT LV_STATE_USER_1
 #define ETX_STATE_DIM LV_STATE_USER_2
+#define ETX_STATE_LOW LV_STATE_USER_3
 
 // Sizes for 800x480, 480x320 and 480x272
 static constexpr coord_t size(coord_t large, coord_t medium, coord_t low)
@@ -40,7 +42,11 @@ class GlanceWidget : public Widget
     delayLoad();
   }
 
-  void delayedInit() override { build(); }
+  void delayedInit() override
+  {
+    moveLimits();
+    build();
+  }
 
   void update() override
   {
@@ -57,6 +63,10 @@ class GlanceWidget : public Widget
       return;
     }
     if (!ready) return;
+    if (light != isLightTheme()) {
+      build();
+      return;
+    }
 
     tmr10ms_t now = get_tmr10ms();
     if ((tmr10ms_t)(now - lastUpdate) < PERIOD) return;
@@ -99,13 +109,14 @@ class GlanceWidget : public Widget
   coord_t barW = 0;
   bool ready = false;
   bool seen = false;
-  int cells = 0;
   tmr10ms_t lastUpdate = 0;
   std::string picName;
-  bool picLight = false;
+  bool light = false;
+  int radioLevel = -1;
   lv_obj_t* modelName = nullptr;
   lv_obj_t* state = nullptr;
   lv_obj_t* radio = nullptr;
+  lv_obj_t* clock = nullptr;
   lv_obj_t* noPicture = nullptr;
   StaticBitmap* picture = nullptr;
   Gauge batt = {}, link = {};
@@ -122,6 +133,7 @@ class GlanceWidget : public Widget
     etx_txt_color(l, color);
     etx_txt_color(l, COLOR_THEME_DISABLED_INDEX, ETX_STATE_DIM);
     etx_txt_color(l, COLOR_THEME_WARNING_INDEX, ETX_STATE_ALERT);
+    lv_obj_set_style_text_color(l, levelColor(LEVEL_LOW, true), ETX_STATE_LOW);
     lv_label_set_text(l, "");
     return l;
   }
@@ -168,6 +180,8 @@ class GlanceWidget : public Widget
     coord_t y1 = h - BAR_H - (large ? LARGE_BAR : GAUGE_BAR);
     pill(c, y1, barW, COLOR_THEME_SECONDARY2_INDEX);
     g.fill = pill(c, y1, BAR_H, COLOR_THEME_FOCUS_INDEX);
+    lv_obj_set_style_bg_color(g.fill, levelColor(LEVEL_OK), LV_PART_MAIN);
+    lv_obj_set_style_bg_color(g.fill, levelColor(LEVEL_LOW), ETX_STATE_LOW);
     etx_bg_color(g.fill, COLOR_THEME_WARNING_INDEX, ETX_STATE_ALERT);
   }
 
@@ -178,14 +192,40 @@ class GlanceWidget : public Widget
     return text(c, INNER, SMALL_Y, w - INNER * 2, FONT_XL_INDEX, COLOR_THEME_PRIMARY1_INDEX);
   }
 
+  // Until 0.6.1 every Glance had its own limits. Move them to the model once.
+  void moveLimits()
+  {
+#if defined(BATTERY_LEVELS)
+    auto& o = getPersistentData()->options;
+    int cells = o[0].value.signedValue;
+    int low = o[1].value.signedValue;
+    int signal = o[2].value.signedValue;
+    if (cells == 0 && low == 350 && signal == 70) return;
+    if (cells && !g_model.battCells) g_model.battCells = cells;
+    if (low != 350 && g_model.battType == BATTERY_LIPO) {
+      g_model.battType = BATTERY_CUSTOM;
+      g_model.battFull = 0;
+      g_model.battLow = g_model.battCritical = low - 350;
+    }
+    if (signal != 70 && !g_model.signalLow && !g_model.signalCritical) {
+      g_model.signalLow = signal - 70;
+      g_model.signalCritical = max(signal - 20, 0) - 50;
+    }
+    o[0].value.signedValue = 0;
+    o[1].value.signedValue = 350;
+    o[2].value.signedValue = 70;
+    storageDirty(EE_MODEL);
+#endif
+  }
+
   void build()
   {
     clear();
     lv_obj_clean(lvobj);
     picture = nullptr;
-    noPicture = modelName = state = radio = nullptr;
+    noPicture = modelName = state = radio = clock = nullptr;
     picName.clear();
-    cells = 0;
+    light = isLightTheme();
     builtW = width();
     builtH = height();
     ready = builtW >= MIN_W && builtH >= MIN_H;
@@ -206,7 +246,10 @@ class GlanceWidget : public Widget
       modelName = text(lvobj, size(84, 48, 48), y, size(230, 150, 150), FONT_BOLD_INDEX, COLOR_THEME_PRIMARY1_INDEX);
       state = text(lvobj, builtW / 2 - size(80, 45, 45), y, size(160, 110, 110), FONT_STD_INDEX,
                    COLOR_THEME_DISABLED_INDEX, LV_TEXT_ALIGN_CENTER);
-      radio = text(lvobj, builtW - MARGIN - size(220, 145, 145), y, size(220, 145, 145), FONT_STD_INDEX,
+      constexpr coord_t CLOCK_W = size(70, 46, 46);
+      clock = text(lvobj, builtW - MARGIN - CLOCK_W, y, CLOCK_W, FONT_STD_INDEX,
+                   COLOR_THEME_PRIMARY1_INDEX, LV_TEXT_ALIGN_RIGHT);
+      radio = text(lvobj, builtW - MARGIN - CLOCK_W - size(100, 62, 62), y, size(80, 50, 50), FONT_STD_INDEX,
                    COLOR_THEME_PRIMARY1_INDEX, LV_TEXT_ALIGN_RIGHT);
     }
 
@@ -240,6 +283,7 @@ class GlanceWidget : public Widget
     ampVal = small(2, y, "Current A");
     satsVal = small(3, y, "Satellites");
 
+    radioLevel = -1;
     if (picture) loadPicture(true);
     refresh();
   }
@@ -253,13 +297,18 @@ class GlanceWidget : public Widget
 
   static void setState(lv_obj_t* o, lv_state_t st)
   {
-    lv_state_t cur = lv_obj_get_state(o) & (ETX_STATE_ALERT | ETX_STATE_DIM);
+    lv_state_t cur = lv_obj_get_state(o) & (ETX_STATE_ALERT | ETX_STATE_DIM | ETX_STATE_LOW);
     if (cur == st) return;
-    lv_obj_clear_state(o, ETX_STATE_ALERT | ETX_STATE_DIM);
+    lv_obj_clear_state(o, ETX_STATE_ALERT | ETX_STATE_DIM | ETX_STATE_LOW);
     if (st) lv_obj_add_state(o, st);
   }
 
-  void setBar(Gauge& g, int percent, bool alert)
+  static lv_state_t levelState(Level level)
+  {
+    return level == LEVEL_CRITICAL ? ETX_STATE_ALERT : level == LEVEL_LOW ? ETX_STATE_LOW : 0;
+  }
+
+  void setBar(Gauge& g, int percent, Level level)
   {
     percent = limit<int>(0, percent, 100);
     if (percent == 0)
@@ -268,46 +317,15 @@ class GlanceWidget : public Widget
       lv_obj_clear_flag(g.fill, LV_OBJ_FLAG_HIDDEN);
     coord_t w = BAR_H + (barW - BAR_H) * percent / 100;
     if (lv_obj_get_width(g.fill) != w) lv_obj_set_width(g.fill, w);
-    setState(g.fill, alert ? ETX_STATE_ALERT : 0);
-  }
-
-  static int findSensor(const char* label)
-  {
-    for (int i = 0; i < MAX_TELEMETRY_SENSORS; i += 1)
-      if (g_model.telemetrySensors[i].isAvailable() &&
-          strncmp(g_model.telemetrySensors[i].label, label, TELEM_LABEL_LEN) == 0)
-        return i;
-    return -1;
-  }
-
-  // Current sensor value, scaled to the requested number of decimals
-  static bool sensor(const char* label, uint8_t prec, int& value)
-  {
-    int i = findSensor(label);
-    if (i < 0) return false;
-    TelemetryItem& item = telemetryItems[i];
-    if (!item.isAvailable() || item.isOld()) return false;
-    value = item.value;
-    int p = g_model.telemetrySensors[i].prec;
-    for (; p < prec; p += 1) value *= 10;
-    for (; p > prec; p -= 1) value = divRoundClosest(value, 10);
-    return true;
-  }
-
-  // The cards are light when the White theme is active (green part of RGB565)
-  static bool isLight()
-  {
-    return ((lcdColorTable[COLOR_THEME_PRIMARY2_INDEX] >> 5) & 0x3F) >= 32;
+    setState(g.fill, levelState(level));
   }
 
   void loadPicture(bool force)
   {
     char name[LEN_BITMAP_NAME + 1];
     strAppend(name, g_model.header.bitmap, LEN_BITMAP_NAME);
-    bool light = isLight();
-    if (!force && picName == name && picLight == light) return;
+    if (!force && picName == name) return;
     picName = name;
-    picLight = light;
 
     picture->clearSource();
     if (name[0]) {
@@ -331,12 +349,11 @@ class GlanceWidget : public Widget
 
   void refresh()
   {
-    auto opt = getPersistentData();
     char s[48];
-    int v;
+    int v = 0;
 
     int lq = 0;
-    bool live = sensor("RQly", 0, lq) && lq > 0;
+    bool live = telemetryValue("RQly", 0, lq) && lq > 0;
     // The link can be up before the model has an RQly sensor
     bool linked = live || TELEMETRY_STREAMING();
     if (linked) seen = true;
@@ -353,49 +370,45 @@ class GlanceWidget : public Widget
     if (radio) {
       struct gtm t;
       gettime(&t);
-      snprintf(s, sizeof(s), "%d.%dV     %02d:%02d", g_vbat100mV / 10, g_vbat100mV % 10,
-               t.tm_hour, t.tm_min);
-      setText(radio, s, IS_TXBATT_WARNING() ? ETX_STATE_ALERT : 0);
+      snprintf(s, sizeof(s), "%02d:%02d", t.tm_hour, t.tm_min);
+      setText(clock, s);
+      snprintf(s, sizeof(s), "%d.%dV", g_vbat100mV / 10, g_vbat100mV % 10);
+      setText(radio, s);
+      Level level = radioBatteryLevel();
+      if (level != radioLevel) {
+        radioLevel = level;
+        lv_obj_set_style_text_color(radio, levelColor(level, true), LV_PART_MAIN);
+      }
     }
 
     int sec = timersStates[0].val;
     snprintf(s, sizeof(s), "%s%d:%02d", sec < 0 ? "-" : "", abs(sec) / 60, abs(sec) % 60);
     setText(timeVal, s, sec < 0 ? ETX_STATE_ALERT : 0);
 
-    if (live && sensor("RxBt", 2, v) && v > 200) {
-      int n = opt->options[0].value.signedValue;
-      if (n > 0)
-        cells = n;
-      else if (cells == 0)
-        cells = max(1, (v + 435) / 436);
-      int cell = v / cells;
-      int low = opt->options[1].value.signedValue;
-      bool critical = cell <= low - 20;
-      snprintf(s, sizeof(s), "%d.%dV", v / 100, v % 100 / 10);
-      setText(batt.value, s, critical ? ETX_STATE_ALERT : 0);
-      setText(batt.note, critical ? "Very low" : cell <= low ? "Low" : "",
-              critical ? ETX_STATE_ALERT : 0);
-      snprintf(s, sizeof(s), "%dS   %d.%02dV per cell", cells, cell / 100, cell % 100);
+    CraftBattery b = craftBattery();
+    if (b.valid) {
+      lv_state_t st = levelState(b.level);
+      snprintf(s, sizeof(s), "%d.%dV", b.volts / 100, b.volts % 100 / 10);
+      setText(batt.value, s, b.level == LEVEL_CRITICAL ? ETX_STATE_ALERT : 0);
+      setText(batt.note, b.level == LEVEL_CRITICAL ? "Very low" : b.level == LEVEL_LOW ? "Low" : "", st);
+      snprintf(s, sizeof(s), "%dS   %d.%02dV per cell", b.cells, b.cell / 100, b.cell % 100);
       setText(batt.sub, s);
-      setBar(batt, max(1, cell - 320), critical);
     } else {
-      if (!live) cells = 0;
       setText(batt.value, "--", ETX_STATE_DIM);
       setText(batt.note, "");
       setText(batt.sub, "");
-      setBar(batt, 0, false);
     }
+    setBar(batt, b.percent, b.level);
 
+    Level level = live ? signalLevel(lq) : LEVEL_OK;
     if (live) {
-      int low = opt->options[2].value.signedValue;
-      bool critical = lq <= low - 20;
       snprintf(s, sizeof(s), "%d%%", lq);
-      setText(link.value, s, critical ? ETX_STATE_ALERT : 0);
-      setText(link.note, critical ? "Very weak" : lq <= low ? "Weak" : state ? "" : status,
-              critical ? ETX_STATE_ALERT : 0);
+      setText(link.value, s, level == LEVEL_CRITICAL ? ETX_STATE_ALERT : 0);
+      setText(link.note, level == LEVEL_CRITICAL ? "Very weak" : level == LEVEL_LOW ? "Weak" : state ? "" : status,
+              levelState(level));
       int rssi = 0, power = 0;
-      sensor("1RSS", 0, rssi);
-      sensor("TPWR", 0, power);
+      telemetryValue("1RSS", 0, rssi);
+      telemetryValue("TPWR", 0, power);
       snprintf(s, sizeof(s), "%d dBm   %d mW", rssi, power);
       setText(link.sub, s);
     } else {
@@ -403,11 +416,11 @@ class GlanceWidget : public Widget
       setText(link.note, state ? "" : status, statusColor);
       setText(link.sub, "");
     }
-    setBar(link, live ? lq : 0, live && lq <= opt->options[2].value.signedValue - 20);
+    setBar(link, live ? lq : 0, level);
 
-    showNumber(usedVal, live && sensor("Capa", 0, v), v, 0);
-    showNumber(ampVal, live && sensor("Curr", 1, v), v, 1);
-    showNumber(satsVal, live && sensor("Sats", 0, v), v, 0);
+    showNumber(usedVal, live && telemetryValue("Capa", 0, v), v, 0);
+    showNumber(ampVal, live && telemetryValue("Curr", 1, v), v, 1);
+    showNumber(satsVal, live && telemetryValue("Sats", 0, v), v, 0);
   }
 
   static void showNumber(lv_obj_t* l, bool ok, int v, int prec)
@@ -424,9 +437,10 @@ class GlanceWidget : public Widget
 };
 
 const WidgetOption GlanceWidget::options[] = {
-    {"Cells (0 = auto)", WidgetOption::Integer, {0}, {0}, {8}},
-    {"Low cell (0.01V)", WidgetOption::Integer, {350}, {300}, {400}},
-    {"Low signal (%)", WidgetOption::Integer, {70}, {10}, {100}},
+    // Cells, low cell and low signal until 0.6.1: see moveLimits()
+    {"", WidgetOption::Integer, {0}, {0}, {8}},
+    {"", WidgetOption::Integer, {350}, {300}, {400}},
+    {"", WidgetOption::Integer, {70}, {10}, {100}},
     {"Picture", WidgetOption::Bool, true},
     {nullptr, WidgetOption::Bool}};
 

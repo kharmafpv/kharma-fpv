@@ -34,6 +34,11 @@
 #include "debug.h"
 #include "bitfield.h"
 
+// Modified by KHARMA FPV, 2027-01-02: battery and signal limits in the model
+#if defined(RADIO_TX16SMK3) || defined(RADIO_GX15) || defined(PCBX10)
+  #define BATTERY_LEVELS
+#endif
+
 #if defined(COLORLCD)
 #include "datastructs_screen.h"
 #include "quick_menu_def.h"
@@ -902,6 +907,18 @@ PACK(struct ModelData {
   uint8_t modelSFDisabled:2 ENUM(ModelOverridableEnable);
   uint8_t modelCustomScriptsDisabled:2 ENUM(ModelOverridableEnable);
   uint8_t modelTelemetryDisabled:2 ENUM(ModelOverridableEnable);
+#if defined(BATTERY_LEVELS)
+  // Battery and signal limits, as the difference from the defaults in battery_levels.cpp
+  NOBACKUP(uint8_t battType:2);
+  NOBACKUP(uint8_t battCells:4);
+  NOBACKUP(uint8_t battAlert:1);
+  NOBACKUP(uint8_t battSpare:3 SKIP);
+  NOBACKUP(int8_t battFull);
+  NOBACKUP(int8_t battLow);
+  NOBACKUP(int8_t battCritical);
+  NOBACKUP(int8_t signalLow);
+  NOBACKUP(int8_t signalCritical);
+#endif
 
   SwitchConfig getSwitchType(uint8_t n);
   void setSwitchType(uint8_t n, SwitchConfig v);

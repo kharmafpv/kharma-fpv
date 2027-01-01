@@ -31,6 +31,8 @@
 #include "preview_window.h"
 #include "etx_lv_theme.h"
 #include "fullscreen_dialog.h"
+#include "screen_indicator.h"
+#include "segments.h"
 
 class ThemeColorPreview : public Window
 {
@@ -685,9 +687,27 @@ void ThemeSetupPage::build(Window *window)
                                STR_PRESS_ANY_KEY_TO_SKIP);
           return 1;
         });
+    etx_bg_color(buttons[i]->getLvObj(), COLOR_THEME_SECONDARY2_INDEX);
     buttons[i]->check(i == current);
   }
   r.h -= EdgeTxStyles::STD_FONT_HEIGHT + WARN_H + PAD_MEDIUM * 2;
+
+  // Shown for a moment when the screen changes, and how long
+  constexpr coord_t TIME_W = LCD_W >= 800 ? 90 : 62;
+  row = new Window(rw, {0, 0, r.w, WARN_H});
+  row->padAll(PAD_ZERO);
+  lv_obj_add_flag(row->getLvObj(), LV_OBJ_FLAG_OVERFLOW_VISIBLE);  // focus ring
+  new StaticText(row, {0, (WARN_H - EdgeTxStyles::STD_FONT_HEIGHT) / 2, r.w - TIME_W - PAD_MEDIUM * 2,
+                       EdgeTxStyles::STD_FONT_HEIGHT}, "Screen indicator");
+  auto time = new Choice(row, {(coord_t)(r.w - TIME_W - PAD_MEDIUM), 0, TIME_W, 0},
+                         INDICATOR_TIME_MIN, INDICATOR_TIME_MAX, loadIndicatorTime,
+                         saveIndicatorTime, "Display time");
+  time->setTextHandler([](int value) { return std::to_string(value) + "s"; });
+  row = new Window(rw, {0, 0, r.w, WARN_H + PAD_MEDIUM * 2});
+  new Segments(row, {PAD_MEDIUM, PAD_MEDIUM, (coord_t)(r.w - PAD_MEDIUM * 2), 0},
+               {"Number", "Dots", "Off"}, []() { return (int)loadIndicatorStyle(); },
+               [](int i) { saveIndicatorStyle(IndicatorStyle(i)); });
+  r.h -= WARN_H + WARN_H + PAD_MEDIUM * 2;
 #endif
 
   // setup FileCarosell()

@@ -29,6 +29,7 @@
 #include "page.h"
 #include "sourcechoice.h"
 #include "etx_lv_theme.h"
+#include "model_battery.h"
 
 #define SET_DIRTY() storageDirty(EE_MODEL)
 
@@ -861,6 +862,18 @@ void ModelTelemetryPage::build(Window* window)
   window->padAll(PAD_TINY);
   window->padBottom(PAD_LARGE);
   window->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_ZERO);
+
+#if defined(BATTERY_LEVELS)
+  // Battery type, limits and voice alerts
+  auto levels = new Window(window, rect_t{});
+  levels->padAll(PAD_TINY);
+  levels->setFlexLayout(LV_FLEX_FLOW_COLUMN, PAD_TINY);
+  new TextButton(levels, {0, 0, LV_PCT(100), EdgeTxStyles::UI_ELEMENT_HEIGHT},
+                 "Battery and signal", []() -> uint8_t {
+                   new ModelBatteryPage();
+                   return 0;
+                 });
+#endif
 
   // Sensors
   (new Subtitle(window, STR_TELEMETRY_SENSORS))->padLeft(PAD_LARGE);

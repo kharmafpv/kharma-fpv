@@ -19,6 +19,8 @@
  * GNU General Public License for more details.
  */
 
+// Modified by KHARMA FPV, 2027-01-02: battery and signal limits in the model
+
 #pragma once
 
 #if !defined(BOOT)
@@ -117,8 +119,10 @@ static inline void check_struct()
   #else
     CHKSIZE(ModelData, 6877);
   #endif
-#elif defined(PCBST16) || defined(RADIO_T15PRO) || defined(RADIO_T15H7) || defined(RADIO_T18H7) || defined(RADIO_TX15) || defined(RADIO_T22) || defined(RADIO_GX15) || defined(RADIO_V15)
+#elif defined(PCBST16) || defined(RADIO_T15PRO) || defined(RADIO_T15H7) || defined(RADIO_T18H7) || defined(RADIO_TX15) || defined(RADIO_T22) || defined(RADIO_V15)
   CHKSIZE(ModelData, 7305);
+#elif defined(RADIO_GX15)
+  CHKSIZE(ModelData, 7311);
 #elif defined(PCBC14) || defined(RADIO_H17)
   CHKSIZE(ModelData, 7237);
 #elif defined(RADIO_V12) || defined(RADIO_GX10)
@@ -128,9 +132,11 @@ static inline void check_struct()
 #elif defined(RADIO_T15)
   CHKSIZE(ModelData, 6867);
 #elif defined(RADIO_TX16SMK3)
-  CHKSIZE(ModelData, 7306);
+  CHKSIZE(ModelData, 7312);
 #elif defined(RADIO_H7RS)
   // CHKSIZE()
+#elif defined(PCBX10)
+  CHKSIZE(ModelData, 6847);
 #elif defined(PCBHORUS)
   CHKSIZE(ModelData, 6841);
 #else

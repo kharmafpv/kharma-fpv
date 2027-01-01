@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/kharma/images/logo-dark.svg">
+    <img src="docs/kharma/images/logo-light.svg" width="180" alt="KHARMA FPV">
+  </picture>
+</p>
+
 # RadioMaster 조종기용 KHARMA FPV 펌웨어
 
 [English](README.md) | **한국어**
@@ -8,21 +15,36 @@
 > **브라우저로 설치: <https://kharmafpv.github.io/kharma-fpv/>** (조종기 업데이트 페이지 0.3.1)
 > 컴퓨터의 Chrome이나 Edge에서 펌웨어와 SD카드를 넣습니다. 음성과 부품을 골라 필요한 것만 넣습니다. 쓰는 법: [조종기 업데이트 안내](docs/kharma/RADIO-UPDATE.ko.md). 아래 파일로 직접 설치해도 됩니다.
 
-## 다운로드 (0.6.1)
+## 가이드
+
+| | |
+|---|---|
+| **[설치와 업데이트](docs/kharma/INSTALL.ko.md)** | 처음 설치, 조종기 업데이트, EdgeTX로 되돌리기, 문제 해결 |
+| [조종기 업데이트 페이지](docs/kharma/RADIO-UPDATE.ko.md) | 브라우저에서 펌웨어와 SD카드 넣기 |
+| [화면과 테마](docs/kharma/SCREENS.ko.md) | 화면 넘기기, Glance, 전체 화면, 테마, 내 로고 |
+| [배터리와 신호](docs/kharma/BATTERY.ko.md) | 배터리 종류, 초록·노랑·빨강 기준, 음성 경고 |
+| [음성](docs/kharma/VOICES.ko.md) | 음성 10가지, 내 음성 추가 |
+| [앱](docs/kharma/APPS.ko.md) | ELRS 설정, Model Locator |
+| [Betaflight 설정](docs/kharma/BETAFLIGHT.ko.md) | 조종기에서 PID, 레이트, 필터, VTX 바꾸기 |
+| [전체 목차](docs/kharma/GUIDE.ko.md) | EdgeTX와 다른 점, 버전, 라이선스 |
+
+## 다운로드
+
+최신 버전: **0.7.0**
 
 | 조종기 | 받을 파일 |
 |---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16smk3-0.6.1.uf2) |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin) |
-| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin)(MK2와 같은 파일) |
-| RadioMaster GX15 Max | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2)(GX15와 같은 파일) |
-| RadioMaster GX15 | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2) |
-| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.6.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-sdcard-0.6.1.zip) (381 MB) |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.7.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-tx16smk3-0.7.0.uf2) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.7.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-tx16s-0.7.0.bin) |
+| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.7.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-tx16s-0.7.0.bin)(MK2와 같은 파일) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.7.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-gx15-0.7.0.uf2)(GX15와 같은 파일) |
+| RadioMaster GX15 | [**kharma-gx15-0.7.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-gx15-0.7.0.uf2) |
+| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.7.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-sdcard-0.7.0.zip) (381 MB) |
 
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
 이전 버전과 체크섬은 [배포 페이지](https://github.com/kharmafpv/kharma-fpv/releases)에 있습니다.
 
-### 0.6.1에 들어 있는 버전
+### 0.7.0에 들어 있는 버전
 
 | 부품 | 버전 |
 |---|---|
@@ -34,73 +56,26 @@
 ## 설치
 
 > [!WARNING]
-> 먼저 SD카드를 백업하고, 프로펠러를 빼고 하세요. 책임과 되돌리는 방법은 [사용하기 전에](docs/kharma/GUIDE.ko.md#사용하기-전에)에 있습니다.
->
-> 펌웨어를 쓰기 전에 조종기 배터리를 충분히 충전하세요. 쓰는 도중 전원이 꺼지면 조종기가 켜지지 않을 수 있습니다.
-
-### 이전 버전에서 올릴 때
-
-| 쓰고 있는 버전 | 할 일 |
-|---|---|
-| 0.6.0, 0.5.0, 0.4.0 | 펌웨어 설치([처음 설치](#처음-설치)의 3번). SD카드에는 `kharma-versions.txt`만 복사 |
-| 0.3.1 | 위와 같음. 새 음성을 쓰려면 `SOUNDS/english-bella`도 복사 |
-| 0.3.0 | 위와 같음. `SCRIPTS/TOOLS/elrsV3.lua`도 복사하고, 같은 폴더의 `elrsV3.luac`는 삭제 |
-| 0.2.0 이하 | [처음 설치](#처음-설치)를 모두 하기 |
-
-복사할 파일은 모두 SD카드 zip 안에 있습니다. `kharma-versions.txt`는 SD카드 맨 위에 둡니다.
-
-0.4.0 이하에서 올렸다면, 설치한 뒤 모델마다 **Model Settings**의 *Pre-start Checks*에서 스위치 경고 위치를 확인하세요.
+> 먼저 SD카드를 백업하고, 조종기 배터리를 충분히 충전하고, 프로펠러를 빼고 하세요. 쓰는 도중 전원이 꺼지면 조종기가 켜지지 않을 수 있습니다.
+> 책임과 지원 조종기는 [사용하기 전에](docs/kharma/GUIDE.ko.md#사용하기-전에)에 있습니다.
 
 ### 처음 설치
 
-**1. SD카드를 백업합니다.** 조종기를 USB로 연결하고 *USB Storage*를 고른 뒤 전체를 컴퓨터에 복사합니다.
+- **브라우저로(권장):** <https://kharmafpv.github.io/kharma-fpv/> 를 Chrome이나 Edge로 열고 1단계 펌웨어, 2단계 SD카드를 넣습니다.
+- **파일로 직접:** [파일로 직접 설치](docs/kharma/INSTALL.ko.md#파일로-직접-설치)를 따라 합니다. TX16S MK2와 MK1의 펌웨어는 [조종기에서](docs/kharma/INSTALL.ko.md#tx16s-mk2-mk1) 넣습니다.
 
-**2. SD카드 내용을 넣습니다.** 압축을 풀고 안에 있는 폴더를 SD카드 맨 위에 복사합니다. 이름이 같은 파일은 바뀝니다.
-모델과 설정은 들어 있지 않습니다. SD카드에 `SCRIPTS/TOOLS/elrsV3.luac`가 있으면 지웁니다. 조종기의 USB보다
-SD카드 리더기가 훨씬 빠릅니다.
+### 이전 버전에서 올릴 때
 
-**3. 펌웨어를 설치합니다.**
+브라우저로는 처음 설치와 순서가 같습니다. 파일로 올릴 때는 쓰고 있는 버전에 따라 할 일이 다릅니다: [이전 버전에서 올릴 때](docs/kharma/INSTALL.ko.md#이전-버전에서-올릴-때).
 
-TX16S MK3, GX15 Max, GX15:
-
-1. 조종기 전원을 끕니다.
-2. 좌우 수평 트림을 모두 안쪽(서로 마주 보는 쪽)으로 민 채 전원을 켭니다. 부트로더 화면이 나옵니다.
-3. USB를 연결하면 `KHARMA_UF2` 드라이브가 나타납니다. 조종기에 EdgeTX나 KHARMA FPV 0.2.0 이하가 들어 있으면
-   이름이 `EDGETX_UF2`입니다. 드라이브가 없으면 공식 EdgeTX 2.12.6를 먼저 설치하세요.
-4. `.uf2` 파일을 그 드라이브에 복사합니다. 복사가 끝나기 전에 SD카드 드라이브를 추출하지 마세요.
-5. 조종기에 `Writing complete`가 나오면 USB를 뽑습니다. 조종기가 다시 켜집니다.
-
-TX16S MK2와 MK1(설치용 드라이브가 없습니다):
-
-1. `.bin` 파일을 SD카드의 `FIRMWARE` 폴더에 복사합니다.
-2. 조종기를 끄고, 좌우 수평 트림을 모두 안쪽으로 민 채 전원을 켭니다. 부트로더 화면이 나옵니다.
-3. *Write firmware*를 고르고 파일을 선택한 뒤 **ENTER**를 길게 누릅니다.
-4. 끝나면 **RTN**을 길게 눌러 다시 켭니다. 그 전에는 전원을 끄지 마세요.
-5. 부트로더는 이전 것이 그대로 남습니다. 새 부트로더도 넣으려면 조종기의 SD카드 화면에서 같은 `.bin` 파일을 **ENTER**로
-   길게 누르고 *Flash bootloader*를 고릅니다.
-
-**4. 비행하기 전에 프로펠러를 빼고 모든 기능을 확인하세요.**
+EdgeTX로 돌아가는 방법: [EdgeTX로 되돌리기](docs/kharma/INSTALL.ko.md#edgetx로-되돌리기)
 
 ## ExpressLRS (ELRS)
 
-ELRS 설정 화면도 같은 디자인입니다. SD카드 묶음에 들어 있어 따로 받을 것이 없습니다.
+ELRS 설정 화면도 같은 디자인이고, SD카드 묶음에 들어 있습니다. 모듈의 ExpressLRS **3.0.0~4.1.0**을 지원합니다(2.x 이하는 지원하지 않음).
+쓰는 법과 문제 해결은 [앱 안내](docs/kharma/APPS.ko.md#expresslrs-설정)에 있습니다.
 
 ![ELRS 설정 화면과 Model Locator](docs/kharma/apps.png)
-
-| 모듈의 ExpressLRS 버전 | 지원 |
-|---|---|
-| 3.0.0~4.1.0 | 지원 |
-| 2.x 이하 | 지원하지 않음 |
-
-- **내 버전 보기:** ELRS 설정 화면의 맨 아래에 `3.6.4`처럼 나옵니다.
-- **문제가 있으면:** SD카드에서 `SCRIPTS/TOOLS/elrsV3.lua`를 지우고 [공식 스크립트](https://github.com/ExpressLRS/Lua/releases/latest)를 SD카드 맨 위에 풀어 쓰세요.
-- **이 화면은 설정만 바꿉니다.** 조종 신호는 스크립트가 아니라 펌웨어가 보냅니다.
-- **여는 곳:** 왼쪽 위 로고 › **Radio Settings** › **Apps** 탭(네모 네 개 아이콘) › **ExpressLRS**
-- **값 바꾸기:** 줄을 누르고 `<` `>`로 고른 뒤 **Save**
-- **Bind, WiFi 같은 명령:** 두 번 눌러야 실행됩니다.
-- ELRS **모듈과 수신기의 펌웨어는 들어 있지 않고**, 설치해도 바뀌지 않습니다. 업데이트는 [ExpressLRS](https://www.expresslrs.org)에서 합니다.
-
-신호 세기로 기체를 찾는 **Model Locator**도 같은 **Apps** 탭에 있습니다.
 
 ## Betaflight 설정
 
@@ -121,13 +96,18 @@ GX15(위)와 TX16S MK2(아래):
 
 *시뮬레이터 화면입니다.*
 
+배터리와 신호는 초록, 노랑, 빨강으로 바뀝니다([설정](docs/kharma/BATTERY.ko.md)):
+
+![정상, 주의, 경고](docs/kharma/images/battery/levels.png)
+
 ## 자주 쓰는 설정
 
-- **테마(Dark / White), 경고 화면:** 왼쪽 위 로고 › **Radio Settings** › **Themes** 탭(팔레트 아이콘)
+- **테마(Dark / White), 경고 화면, 화면 번호 표시:** 왼쪽 위 로고 › **Radio Settings** › **Themes** 탭(팔레트 아이콘)
 - **음성 10가지:** **SYS** 버튼 › **Radio Settings** › **Voice**
+- **배터리 종류와 경고:** **MDL** 버튼 › **Telemetry** 탭(안테나 아이콘) › **Battery and signal**
+- **전체 화면에서 나가기:** **RTN** 버튼을 1초쯤 길게 누름
 
-메뉴와 조작 방법은 EdgeTX 2.12.6와 같습니다. 달라진 점, 화면과 음성 설정, 지원 버전은 [안내](docs/kharma/GUIDE.ko.md)에,
-버전마다 바뀐 점은 [변경 이력](docs/kharma/CHANGELOG.ko.md)에 있습니다.
+메뉴와 조작 방법은 EdgeTX 2.12.6와 같습니다.
 
 Special thanks to my **FPV crew**: **HanFPV** ([Instagram](https://www.instagram.com/hanfpv_/) · [YouTube](https://www.youtube.com/@hanfpv)),
 **경희궁카이** ([Instagram](https://www.instagram.com/gungkai_fpv/) · [YouTube](https://www.youtube.com/@fpv_pilot)),

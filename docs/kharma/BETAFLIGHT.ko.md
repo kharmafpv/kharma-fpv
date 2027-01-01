@@ -1,6 +1,6 @@
 # Betaflight 설정 화면 (KHARMA 판)
 
-[English](BETAFLIGHT.md) | **한국어** | [README로 돌아가기](../../README.ko.md)
+[English](BETAFLIGHT.md) | **한국어** | [가이드 목차](GUIDE.ko.md)
 
 컴퓨터 없이 조종기에서 Betaflight 기체의 PID, 레이트, 필터, VTX를 바꾸는 화면입니다.
 [Betaflight TX Lua Scripts 1.8.0](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0)을 KHARMA 디자인과 터치 조작으로 고쳤습니다.

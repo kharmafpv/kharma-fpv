@@ -23,6 +23,7 @@
 
 #include "edgetx.h"
 #include "widget.h"
+#include "level_color.h"
 
 #define ETX_STATE_TIMER_ELAPSED LV_STATE_USER_1
 #define ETX_STATE_TELEM_STALE LV_STATE_USER_2
@@ -141,6 +142,15 @@ class ValueWidget : public Widget
       }
     }
 
+    // Radio battery in the top bar: same color as the battery icon
+    if (oneLine && widgetData->options[1].value.unsignedValue == options[1].deflt.unsignedValue) {
+      int color = radioBatteryLevel() | (isLightTheme() ? 0x10 : 0);
+      if (color != lastColor) {
+        lastColor = color;
+        lv_obj_set_style_text_color(value, levelColor(radioBatteryLevel(), true), LV_PART_MAIN);
+      }
+    }
+
     if (changed) {
       // Set color to option value
       lv_obj_clear_state(label,
@@ -208,6 +218,7 @@ class ValueWidget : public Widget
  protected:
   int32_t lastValue = -10000;
   bool lastTelemState = false;
+  int lastColor = -1;
   lv_style_t labelStyle;
   lv_style_t valueStyle;
   lv_obj_t* label;
@@ -279,6 +290,7 @@ class ValueWidget : public Widget
     // Set label text
     const char* labelTxt = getSourceString(field);
     oneLine = screenNum < 0 && field == MIXSRC_TX_VOLTAGE;
+    lastColor = -1;
     if (oneLine) {
       // Radio battery in the top bar: only the voltage, in line with the icons
       labelTxt = "";
