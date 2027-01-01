@@ -90,8 +90,11 @@ CraftBattery craftBattery()
   cells = g_model.battCells;
 #endif
   if (cells == 0) {
-    if (found == 0 || v / found > 440 || v / found < 250) found = max(1, (v + 435) / 436);
+    // A local copy: this runs in the menus and in the telemetry task
     cells = found;
+    if (cells == 0 || v / cells > 440 || v / cells < 250)
+      cells = limit<int>(1, (v + 435) / 436, 15);
+    found = cells;
   }
 
   BatteryLimits lim = batteryLimits();

@@ -45,7 +45,7 @@ Do not use these files on any other radio.
 | | |
 |---|---|
 | Forked from | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV version | **0.7.0**. The version of each part is on the last tab of **Radio Settings** |
+| KHARMA FPV version | **0.7.1**. The version of each part is on the last tab of **Radio Settings** |
 | Base version | **EdgeTX 2.12.6** (tag [`v2.12.6`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6), commit `d218bfefc`) |
 | Target radios | RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max, GX15 |
 

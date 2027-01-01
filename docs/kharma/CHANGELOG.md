@@ -4,6 +4,21 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.7.1 (2027-01-02)
+
+Based on EdgeTX **2.12.6**. [Install and update](INSTALL.md#update-from-an-older-version) has the steps to update from an older version.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware | 0.6.0 → **0.6.1** | Changed | Install the firmware file for your radio |
+| Bootloader | 0.4.0 | Same | Nothing |
+| Voices, images, ExpressLRS settings screen, Model Locator | | Same | Nothing. Copy only `kharma-versions.txt` |
+| Radio update page | 0.3.1 | Same | Nothing |
+
+**Fixed**
+
+- The automatic number of cells could be wrong after an impossible aircraft battery voltage was received.
+
 ## 0.7.0 (2027-01-02)
 
 Based on EdgeTX **2.12.6**. [Install and update](INSTALL.md#update-from-an-older-version) has the steps to update from an older version.

@@ -30,21 +30,21 @@ An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.6 with a r
 
 ## Download
 
-Latest version: **0.7.0**
+Latest version: **0.7.1**
 
 | Radio | File |
 |---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.7.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-tx16smk3-0.7.0.uf2) |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.7.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-tx16s-0.7.0.bin) |
-| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.7.0.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-tx16s-0.7.0.bin), same file as the MK2 |
-| RadioMaster GX15 Max | [**kharma-gx15-0.7.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-gx15-0.7.0.uf2), same file as the GX15 |
-| RadioMaster GX15 | [**kharma-gx15-0.7.0.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-gx15-0.7.0.uf2) |
-| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.7.0.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.0/kharma-sdcard-0.7.0.zip) (381 MB) |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.7.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-tx16smk3-0.7.1.uf2) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.7.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-tx16s-0.7.1.bin) |
+| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.7.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-tx16s-0.7.1.bin), same file as the MK2 |
+| RadioMaster GX15 Max | [**kharma-gx15-0.7.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-gx15-0.7.1.uf2), same file as the GX15 |
+| RadioMaster GX15 | [**kharma-gx15-0.7.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-gx15-0.7.1.uf2) |
+| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.7.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-sdcard-0.7.1.zip) (381 MB) |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
 Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
 
-### Versions in 0.7.0
+### Versions in 0.7.1
 
 | Part | Version |
 |---|---|

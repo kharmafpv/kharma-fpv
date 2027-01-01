@@ -48,7 +48,7 @@ What to do when you update with the files. Your version is on the last tab of **
 
 | Your version | What to do |
 |---|---|
-| 0.6.1, 0.6.0, 0.5.0, 0.4.0 | Install the firmware (step 3 of the [installation with the files](#install-with-the-files)). On the SD card, copy only `kharma-versions.txt` |
+| 0.7.0, 0.6.1, 0.6.0, 0.5.0, 0.4.0 | Install the firmware (step 3 of the [installation with the files](#install-with-the-files)). On the SD card, copy only `kharma-versions.txt` |
 | 0.3.1 | Same. For the new voice, also copy `SOUNDS/english-bella` |
 | 0.3.0 | Same. Also copy `SCRIPTS/TOOLS/elrsV3.lua` and delete `elrsV3.luac` in the same folder |
 | 0.2.0 or older | Do all the steps of the [installation with the files](#install-with-the-files) |
