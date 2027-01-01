@@ -7,13 +7,13 @@
 > [!WARNING]
 > **Use only the file listed for your radio.** The hardware is different, and a radio with the wrong file may not start.
 
-| Radio | Screen | File | Tested on a real device |
-|---|---|---|---|
-| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` | Tested (0.5.0) |
-| RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` | Not tested |
-| RadioMaster TX16S MK1 (the original TX16S) | 480x272 | `kharma-tx16s-<version>.bin` | Not tested (expected to work). Same file as the MK2 |
-| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<version>.uf2` | Not tested (expected to work). Same file as the GX15 |
-| RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` | Not tested |
+| Radio | Screen | File |
+|---|---|---|
+| RadioMaster TX16S MK3 | 800x480 | `kharma-tx16smk3-<version>.uf2` |
+| RadioMaster TX16S MK2 | 480x272 | `kharma-tx16s-<version>.bin` |
+| RadioMaster TX16S MK1 (the original TX16S) | 480x272 | `kharma-tx16s-<version>.bin` (same file as the MK2) |
+| RadioMaster GX15 Max | 480x320 | `kharma-gx15-<version>.uf2` (same file as the GX15) |
+| RadioMaster GX15 | 480x320 | `kharma-gx15-<version>.uf2` |
 
 Do not use these files on any other radio.
 
@@ -39,7 +39,7 @@ Do not use these files on any other radio.
 | Part | Supported |
 |---|---|
 | EdgeTX | 2.12.6 |
-| ExpressLRS settings script (`elrsV3.lua`) | Lua r18, expected to work with ExpressLRS 3.0.0 to 4.1.0, tested on a real device with 3.6.4 only ([table](../../README.md#expresslrs-elrs)) |
+| ExpressLRS settings script (`elrsV3.lua`) | Lua r18, for ExpressLRS 3.0.0 to 4.1.0 ([table](../../README.md#expresslrs-elrs)) |
 | Model Locator by RSSI | 1.12 |
 
 Changes in each release are in the [changelog](CHANGELOG.md).

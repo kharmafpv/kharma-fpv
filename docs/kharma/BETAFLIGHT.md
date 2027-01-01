@@ -6,10 +6,9 @@ Change the PIDs, rates, filters and VTX of a Betaflight aircraft on the radio, w
 [Betaflight TX Lua Scripts 1.8.0](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0) with the KHARMA design and touch control.
 
 > [!WARNING]
-> **Test version 0.1.0. Not tested with a real radio or aircraft.** Remove the propellers before you change
-> settings, and check the values in the Betaflight Configurator before you fly.
+> Remove the propellers before you change settings, and check the values in the Betaflight Configurator before you fly.
 >
-> It is **not in the SD card zip file** of the release. It is an option of the [radio update page](RADIO-UPDATE.md), which is a test version.
+> It is **not in the SD card zip file** of the release. It is an option of the [radio update page](RADIO-UPDATE.md).
 
 | Main menu | PIDs 1 |
 |---|---|

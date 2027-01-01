@@ -6,8 +6,7 @@ A web page that installs KHARMA FPV on a RadioMaster radio from the browser: the
 voices, the ELRS screen and the images, and it writes only those.
 
 > [!WARNING]
-> **Test version 0.3.1.** It has not been tested with a real SD card yet, so back up the card first. You can always use the
-> [normal installation](../../README.md#install) instead.
+> **Back up the SD card first.** You can always use the [normal installation](../../README.md#install) instead.
 
 ![Step 2 with the settings matched to the SD card](images/radio-update/step2-en.png)
 

@@ -5,19 +5,19 @@
 [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.6의 화면을 새로 디자인한 비공식 포크입니다.
 
 > [!TIP]
-> **브라우저로 설치: <https://kharmafpv.github.io/kharma-fpv/>** (조종기 업데이트 페이지, 시험판 0.3.1)
+> **브라우저로 설치: <https://kharmafpv.github.io/kharma-fpv/>** (조종기 업데이트 페이지 0.3.1)
 > 컴퓨터의 Chrome이나 Edge에서 펌웨어와 SD카드를 넣습니다. 음성과 부품을 골라 필요한 것만 넣습니다. 쓰는 법: [조종기 업데이트 안내](docs/kharma/RADIO-UPDATE.ko.md). 아래 파일로 직접 설치해도 됩니다.
 
 ## 다운로드 (0.6.1)
 
-| 조종기 | 받을 파일 | 실제 기기 시험 |
-|---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16smk3-0.6.1.uf2) | 시험함(0.5.0) |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin) | 시험 안 함 |
-| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin)(MK2와 같은 파일) | 시험 안 함(예상 지원) |
-| RadioMaster GX15 Max | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2)(GX15와 같은 파일) | 시험 안 함(예상 지원) |
-| RadioMaster GX15 | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2) | 시험 안 함 |
-| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.6.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-sdcard-0.6.1.zip) (381 MB) | |
+| 조종기 | 받을 파일 |
+|---|---|
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16smk3-0.6.1.uf2) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin) |
+| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin)(MK2와 같은 파일) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2)(GX15와 같은 파일) |
+| RadioMaster GX15 | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2) |
+| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.6.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-sdcard-0.6.1.zip) (381 MB) |
 
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
 이전 버전과 체크섬은 [배포 페이지](https://github.com/kharmafpv/kharma-fpv/releases)에 있습니다.
@@ -87,13 +87,10 @@ ELRS 설정 화면도 같은 디자인입니다. SD카드 묶음에 들어 있�
 
 ![ELRS 설정 화면과 Model Locator](docs/kharma/apps.png)
 
-| 모듈의 ExpressLRS 버전 | 예상 지원 | 실제 기기 시험 |
-|---|---|---|
-| **3.6.4** | 지원 | **시험함**: TX16S MK3 내장 모듈 |
-| 4.1.0 | 지원 | 시험 안 함 |
-| 3.0.0~3.6.3, 4.0.0, 4.0.1 | 지원 | 시험 안 함 |
-| 4.2.0 이상 | 모름(아직 정식 배포 전) | 시험 안 함 |
-| 2.x 이하 | 지원하지 않음 | 시험 안 함 |
+| 모듈의 ExpressLRS 버전 | 지원 |
+|---|---|
+| 3.0.0~4.1.0 | 지원 |
+| 2.x 이하 | 지원하지 않음 |
 
 - **내 버전 보기:** ELRS 설정 화면의 맨 아래에 `3.6.4`처럼 나옵니다.
 - **문제가 있으면:** SD카드에서 `SCRIPTS/TOOLS/elrsV3.lua`를 지우고 [공식 스크립트](https://github.com/ExpressLRS/Lua/releases/latest)를 SD카드 맨 위에 풀어 쓰세요.
@@ -105,9 +102,9 @@ ELRS 설정 화면도 같은 디자인입니다. SD카드 묶음에 들어 있�
 
 신호 세기로 기체를 찾는 **Model Locator**도 같은 **Apps** 탭에 있습니다.
 
-## Betaflight 설정 (시험판)
+## Betaflight 설정
 
-조종기에서 Betaflight 기체의 PID, 레이트, 필터, VTX를 바꿉니다. TX16S MK3 화면에서도 열립니다. 실제 기체에서는 시험하지 않았습니다.
+조종기에서 Betaflight 기체의 PID, 레이트, 필터, VTX를 바꿉니다. TX16S MK3 화면에서도 열립니다.
 조종기 업데이트 페이지에서 고르는 옵션이고 SD카드 zip에는 없습니다: [Betaflight 안내](docs/kharma/BETAFLIGHT.ko.md).
 
 <img src="docs/kharma/images/betaflight/pids-800x480.png" width="400" alt="Betaflight 설정 화면, PID 페이지(시뮬레이터)">

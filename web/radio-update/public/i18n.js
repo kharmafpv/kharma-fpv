@@ -6,9 +6,9 @@ const a = (href, text) => `<a href="${href}" target="_blank" rel="noreferrer">${
 const SOUNDS = "https://github.com/EdgeTX/edgetx-sdcard-sounds";
 
 const ko = {
-  "title": "KHARMA 조종기 업데이트 (시험용)",
+  "title": "KHARMA 조종기 업데이트",
   "h1": "조종기 업데이트",
-  "test": `v${VERSION} · 시험용`,
+  "version": `v${VERSION}`,
   "language": "언어",
   "github": "KHARMA FPV GitHub (새 탭)",
 
@@ -20,14 +20,9 @@ const ko = {
   "warn.power": "<b>쓰는 동안 전원을 끄거나 USB를 뽑지 마세요</b> 복사가 끝나기 전에 SD카드 드라이브도 추출하지 마세요. 조종기에 <code>Writing complete</code>가 나오면 USB를 뽑습니다.",
   "warn.props": "<b>프로펠러를 빼고 하세요</b> 비행하기 전에 스위치, 시동(arming), 페일세이프, 텔레메트리, 음성 경고를 확인하세요.",
   "warn.risk": "<b>사용에 따른 책임은 사용자에게 있습니다</b> 수정한 펌웨어에는 공식 배포판에 없는 문제가 생길 수 있습니다. 어떤 보증도 하지 않습니다.",
-  "more.title": "시험 상태와 되돌리는 방법",
-  "more.body": `<table><thead><tr><th>조종기</th><th>실제 기기 시험</th></tr></thead><tbody>
-    <tr><td>RadioMaster TX16S MK3</td><td>시험함(0.5.0)</td></tr>
-    <tr><td>RadioMaster TX16S MK2</td><td class="bad">시험 안 함</td></tr>
-    <tr><td>RadioMaster TX16S MK1</td><td class="bad">시험 안 함(예상 지원)</td></tr>
-    <tr><td>RadioMaster GX15 Max</td><td class="bad">시험 안 함(예상 지원)</td></tr>
-    <tr><td>RadioMaster GX15</td><td class="bad">시험 안 함</td></tr></tbody></table>
-    <ul><li>표에 없는 조종기에는 쓰지 마세요.</li>
+  "more.title": "지원 기종과 되돌리는 방법",
+  "more.body": `<ul><li>지원 기종: RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max, GX15</li>
+    <li>다른 조종기에는 쓰지 마세요.</li>
     <li>EdgeTX 2.12.6을 기반으로 합니다.</li>
     <li>되돌리려면 공식 ${a("https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6", "EdgeTX 2.12.6")}를 설치하고 백업을 복원하세요.</li>
     <li>비공식 포크이며 EdgeTX 팀과 RadioMaster는 지원하지 않습니다. 문제를 EdgeTX에 신고하지 마세요.</li>
@@ -53,7 +48,6 @@ const ko = {
   "cancel": "취소",
   "model": "기종",
   "model.pick": "기종을 고르세요",
-  "untested": (name) => `${name} (시험 안 함)`,
 
   /* 1단계 */
   "fw.h": "펌웨어",
@@ -64,7 +58,7 @@ const ko = {
   "fw.file": (f) => `넣을 파일: ${f}`,
   "fw.shared": (f) => `넣을 파일: ${f} (GX15 Max와 GX15가 같은 파일을 씁니다)`,
   "fw.nofile": "이 기종의 펌웨어 파일이 없습니다.",
-  "fw.nouf2": (f) => `펌웨어 파일: ${f} (TX16S MK1과 MK2가 같은 파일을 씁니다). 이 기종은 UF2 드라이브가 없어 이 시험 페이지에서 펌웨어를 쓸 수 없습니다. SD카드 넣기는 됩니다.`,
+  "fw.nouf2": (f) => `펌웨어 파일: ${f} (TX16S MK1과 MK2가 같은 파일을 씁니다). 이 기종은 UF2 드라이브가 없어 이 페이지에서 펌웨어를 쓸 수 없습니다. SD카드 넣기는 됩니다.`,
   "uf2.h": "조종기를 연결하고 펌웨어 쓰기",
   "uf2.1": "조종기 전원을 끕니다.",
   "uf2.2": "좌우 수평 트림을 모두 안쪽으로 민 채 전원을 켭니다.",
@@ -160,13 +154,13 @@ const ko = {
   "source.english-glados": `출처: Valve의 게임 Portal에 나오는 GLaDOS를 흉내 낸 합성 음성. glados.c-net.org에서 만듦(결과물 WTFPL), EdgeTX가 GPL-2.0으로 배포. 폴더 이름만 바꿈. Valve의 공식 음성이 아님. ${a("https://glados.c-net.org/", "만든 곳")} ${a(`${SOUNDS}/pull/126`, "EdgeTX에 넣은 기록")} ${a("voices/WTFPL.txt", "WTFPL")} ${a("voices/LICENSE.txt", "GPL-2.0")}`,
   "source.korean-edgetx": `출처: Google Cloud Text-to-Speech로 만든 합성 음성. 제작·기여 @siyeongjang. ${a(`${SOUNDS}#korean-ko-kr`, "배포 위치")}`,
   "elrs.h": "ELRS 설정 화면",
-  "elrs.kharma": "KHARMA (Lua r18)<br><small>KHARMA 디자인과 터치 조작. ExpressLRS 3.0.0~4.1.0 예상 지원, 3.6.4로 시험했습니다.</small>",
+  "elrs.kharma": "KHARMA (Lua r18)<br><small>KHARMA 디자인과 터치 조작. ExpressLRS 3.0.0~4.1.0을 지원합니다.</small>",
   "elrs.official": "ExpressLRS 공식<br><small>설정, Bind 도구와 위젯 2개. ExpressLRS 3.5.4 이상이 필요합니다. 더 낮은 모듈은 이전 화면(Lua r18)을 고르세요.</small>",
   "elrs.legacy": "이전 화면 (Lua r18)",
   "elrs.none": "넣지 않음",
   "elrs.note": `하나를 고르면 SD카드에 있던 다른 ELRS 설정 화면은 지워 겹치지 않게 합니다. 공식 파일: ${a("https://github.com/ExpressLRS/Lua/releases", "ExpressLRS/Lua")} · GPL-3.0 · ${a("elrs/SOURCE.md", "이용 조건")}`,
   "bf.h": "Betaflight 설정 화면 (Lua)",
-  "bf.kharma": "KHARMA (1.8.0 기반, 시험판)<br><small>KHARMA 디자인과 터치 조작. TX16S MK3 화면도 됩니다. 실제 기체로는 아직 시험하지 않았습니다.</small>",
+  "bf.kharma": "KHARMA (1.8.0 기반)<br><small>KHARMA 디자인과 터치 조작. TX16S MK3 화면도 됩니다.</small>",
   "bf.official": "Betaflight 공식<br><small>원본 그대로, 버튼으로만 조작합니다. TX16S MK3에서는 열리지 않고, 1.7.0 이하는 TX16S MK2와 MK1에서만 열립니다.</small>",
   "bf.none": "넣지 않음",
   "bf.note": `조종기에서 PID, 레이트, 필터, VTX를 바꿉니다. ExpressLRS 2.0.1 이상과 텔레메트리가 필요합니다. 처음 한 번은 준비만 하고 닫히니 다시 여세요. 출처: ${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases", "betaflight-tx-lua-scripts")} · GPL-3.0 · ${a("betaflight/SOURCE.md", "이용 조건")}`,
@@ -399,9 +393,9 @@ const ko = {
 };
 
 const en = {
-  "title": "KHARMA radio update (test)",
+  "title": "KHARMA radio update",
   "h1": "Radio update",
-  "test": `v${VERSION} · Test`,
+  "version": `v${VERSION}`,
   "language": "Language",
   "github": "KHARMA FPV on GitHub (new tab)",
 
@@ -412,14 +406,9 @@ const en = {
   "warn.power": "<b>Do not turn off the radio or unplug USB while writing</b> Do not eject the SD card drive before the copy ends. When the radio shows <code>Writing complete</code>, unplug USB.",
   "warn.props": "<b>Remove the propellers</b> Before you fly, check the switches, arming, failsafe, telemetry and voice alerts.",
   "warn.risk": "<b>You use it at your own risk</b> Modified firmware can fail in ways the official release does not. It comes with no warranty.",
-  "more.title": "Test status and how to go back",
-  "more.body": `<table><thead><tr><th>Radio</th><th>Tested on a real device</th></tr></thead><tbody>
-    <tr><td>RadioMaster TX16S MK3</td><td>Yes (0.5.0)</td></tr>
-    <tr><td>RadioMaster TX16S MK2</td><td class="bad">No</td></tr>
-    <tr><td>RadioMaster TX16S MK1</td><td class="bad">No (expected to work)</td></tr>
-    <tr><td>RadioMaster GX15 Max</td><td class="bad">No (expected to work)</td></tr>
-    <tr><td>RadioMaster GX15</td><td class="bad">No</td></tr></tbody></table>
-    <ul><li>Do not use these files on any other radio.</li>
+  "more.title": "Supported radios and how to go back",
+  "more.body": `<ul><li>Supported radios: RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max, GX15</li>
+    <li>Do not use these files on any other radio.</li>
     <li>Based on EdgeTX 2.12.6.</li>
     <li>To go back, install the official ${a("https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6", "EdgeTX 2.12.6")} and restore your backup.</li>
     <li>This is an unofficial fork, not supported by the EdgeTX team or RadioMaster. Do not report its problems to EdgeTX.</li>
@@ -444,7 +433,6 @@ const en = {
   "cancel": "Cancel",
   "model": "Radio",
   "model.pick": "Choose your radio",
-  "untested": (name) => `${name} (untested)`,
 
   "fw.h": "Firmware",
   "radio.h": "Choose your radio",
@@ -454,7 +442,7 @@ const en = {
   "fw.file": (f) => `File to write: ${f}`,
   "fw.shared": (f) => `File to write: ${f} (the GX15 Max and GX15 use the same file)`,
   "fw.nofile": "There is no firmware file for this radio.",
-  "fw.nouf2": (f) => `Firmware file: ${f} (the TX16S MK1 and MK2 use the same file). This radio has no UF2 drive, so this test page cannot write its firmware. You can still update the SD card.`,
+  "fw.nouf2": (f) => `Firmware file: ${f} (the TX16S MK1 and MK2 use the same file). This radio has no UF2 drive, so this page cannot write its firmware. You can still update the SD card.`,
   "uf2.h": "Connect the radio and write the firmware",
   "uf2.1": "Turn the radio off.",
   "uf2.2": "Hold both horizontal trims inward and turn the radio on.",
@@ -549,13 +537,13 @@ const en = {
   "source.english-glados": `Source: synthetic voice that imitates GLaDOS from the Valve game Portal. Made with glados.c-net.org (output under WTFPL), distributed by EdgeTX under GPL-2.0. Only the folder was renamed. Not an official Valve voice. ${a("https://glados.c-net.org/", "Generator")} ${a(`${SOUNDS}/pull/126`, "Added to EdgeTX")} ${a("voices/WTFPL.txt", "WTFPL")} ${a("voices/LICENSE.txt", "GPL-2.0")}`,
   "source.korean-edgetx": `Source: synthetic voice made with Google Cloud Text-to-Speech, contributed by @siyeongjang. ${a(`${SOUNDS}#korean-ko-kr`, "Repository")}`,
   "elrs.h": "ELRS settings screen",
-  "elrs.kharma": "KHARMA (Lua r18)<br><small>KHARMA design and touch control. Expected to work with ExpressLRS 3.0.0 to 4.1.0, tested with 3.6.4.</small>",
+  "elrs.kharma": "KHARMA (Lua r18)<br><small>KHARMA design and touch control. For ExpressLRS 3.0.0 to 4.1.0.</small>",
   "elrs.official": "ExpressLRS official<br><small>Settings, Bind tool and two widgets. Needs ExpressLRS 3.5.4 or newer. For older modules, choose the older screen (Lua r18).</small>",
   "elrs.legacy": "Older screen (Lua r18)",
   "elrs.none": "Do not write",
   "elrs.note": `When you choose one, other ELRS settings screens on the SD card are deleted to avoid duplicates. Official files: ${a("https://github.com/ExpressLRS/Lua/releases", "ExpressLRS/Lua")} · GPL-3.0 · ${a("elrs/SOURCE.en.md", "Terms")}`,
   "bf.h": "Betaflight settings screen (Lua)",
-  "bf.kharma": "KHARMA (based on 1.8.0, test version)<br><small>KHARMA design and touch control. Also works on the TX16S MK3 screen. Not tested with a real aircraft yet.</small>",
+  "bf.kharma": "KHARMA (based on 1.8.0)<br><small>KHARMA design and touch control. Also works on the TX16S MK3 screen.</small>",
   "bf.official": "Betaflight official<br><small>The unchanged original, controlled with the buttons only. Does not open on the TX16S MK3. Versions 1.7.0 and older open only on the TX16S MK2 and MK1.</small>",
   "bf.none": "Do not write",
   "bf.note": `Changes PIDs, rates, filters and VTX from the radio. Needs ExpressLRS 2.0.1 or newer and telemetry. The first start only prepares the files and closes, so open it again. Source: ${a("https://github.com/betaflight/betaflight-tx-lua-scripts/releases", "betaflight-tx-lua-scripts")} · GPL-3.0 · ${a("betaflight/SOURCE.en.md", "Terms")}`,

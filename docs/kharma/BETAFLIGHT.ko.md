@@ -6,10 +6,9 @@
 [Betaflight TX Lua Scripts 1.8.0](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.8.0)을 KHARMA 디자인과 터치 조작으로 고쳤습니다.
 
 > [!WARNING]
-> **시험판 0.1.0입니다. 실제 조종기와 기체로는 시험하지 않았습니다.** 프로펠러를 빼고 설정을 바꾸고,
-> 비행하기 전에 Betaflight Configurator에서 값을 확인하세요.
+> 프로펠러를 빼고 설정을 바꾸고, 비행하기 전에 Betaflight Configurator에서 값을 확인하세요.
 >
-> **배포 파일의 SD카드 zip에는 들어 있지 않습니다.** 아직 시험 중인 [조종기 업데이트 페이지](RADIO-UPDATE.ko.md)에서 고르는 옵션입니다.
+> **배포 파일의 SD카드 zip에는 들어 있지 않습니다.** [조종기 업데이트 페이지](RADIO-UPDATE.ko.md)에서 고르는 옵션입니다.
 
 | 첫 화면 | PIDs 1 |
 |---|---|

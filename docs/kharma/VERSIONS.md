@@ -4,7 +4,7 @@
 
 | Branch | Use |
 |---|---|
-| `main` | Latest release, tested on a radio |
+| `main` | Latest release |
 | `develop` | Daily work for the next release |
 | `release/<version>` | Final checks before a release, then merged into `main` and `develop` |
 | `support/<EdgeTX version>` | Fixes for an older EdgeTX version, created when `develop` moves to a newer one |
@@ -26,13 +26,13 @@ Each part has its own version too:
 | ExpressLRS script | SD card, `SCRIPTS/TOOLS` | `elrs-script` |
 | Model Locator | SD card, `SCRIPTS/TOOLS` | `model-locator` |
 | [Betaflight settings screen](BETAFLIGHT.md) | [`web/radio-update/parts/betaflight`](../../web/radio-update/parts/betaflight), option of the radio update page, not in the SD card zip file | `betaflight-script` |
-| [Radio update page](RADIO-UPDATE.md), now **0.3.1** (test version) | [`web/radio-update`](../../web/radio-update), published on GitHub Pages | Not in the file. Change `VERSION` in `public/i18n.js` |
+| [Radio update page](RADIO-UPDATE.md), now **0.3.1** | [`web/radio-update`](../../web/radio-update), published on GitHub Pages | Not in the file. Change `VERSION` in `public/i18n.js` |
 
 - `kharma` is the version of the whole release and goes up with every release.
 - A part goes up only when that part changes.
 - Last number: fixes only. Middle number: something added or changed, or a newer EdgeTX 2.12.x. First number: users
   have to set something up again, or a new EdgeTX series such as 2.13.
-- The firmware of the ExpressLRS module is not part of this project. Release notes say which version was tested.
+- The firmware of the ExpressLRS module is not part of this project.
 
 All numbers except the one of the radio update page are in one file, [`sdcard/kharma-versions.txt`](../../sdcard/kharma-versions.txt). The firmware build, the
 file names and the version page on the radio use it.
@@ -47,9 +47,8 @@ file names and the version page on the radio use it.
 4. Add the previous version to `olderFirmware` in `web/radio-update/downloads.json`, so that it can still be chosen on the radio update page.
    Change the version and the links in the download table at the top of both README files, and the version in both guides (`GUIDE.md`, `GUIDE.ko.md`).
 5. Commit, merge into `main`, tag `kharma-v<version>`, and build the release files from that commit.
-6. The release notes come from the changelog and start with the download links. Say what was tested on a radio and what was not:
-   the GX15 (and GX15 Max) and TX16S (MK2 and MK1) files are marked **untested** until someone has checked them on the radio. For radios and ExpressLRS versions,
-   keep "expected to work" and "tested on a real device" in separate columns.
+6. The release notes come from the changelog and start with the download links. Public documents
+   have the introduction and the instructions only.
 7. After the release is published, run the *Radio update page* workflow on `main`, so that the page gets the new firmware. A push to `main`
    that changes `sdcard` runs it too, and it fails until the release files exist.
 

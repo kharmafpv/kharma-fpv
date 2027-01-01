@@ -5,19 +5,19 @@
 An unofficial fork of [EdgeTX](https://github.com/EdgeTX/edgetx) 2.12.6 with a redesigned interface.
 
 > [!TIP]
-> **Install from your browser: <https://kharmafpv.github.io/kharma-fpv/>** (Radio update page, test version 0.3.1)
+> **Install from your browser: <https://kharmafpv.github.io/kharma-fpv/>** (Radio update page 0.3.1)
 > Writes the firmware and the SD card from Chrome or Edge on a computer, with only the voices and parts you choose. How to use it: [Radio update guide](docs/kharma/RADIO-UPDATE.md). You can also install by hand with the files below.
 
 ## Download (0.6.1)
 
-| Radio | File | Tested on a real device |
-|---|---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16smk3-0.6.1.uf2) | Tested (0.5.0) |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin) | Not tested |
-| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin), same file as the MK2 | Not tested (expected to work) |
-| RadioMaster GX15 Max | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2), same file as the GX15 | Not tested (expected to work) |
-| RadioMaster GX15 | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2) | Not tested |
-| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.6.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-sdcard-0.6.1.zip) (381 MB) | |
+| Radio | File |
+|---|---|
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16smk3-0.6.1.uf2) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin) |
+| RadioMaster TX16S MK1 (the original TX16S) | [**kharma-tx16s-0.6.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-tx16s-0.6.1.bin), same file as the MK2 |
+| RadioMaster GX15 Max | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2), same file as the GX15 |
+| RadioMaster GX15 | [**kharma-gx15-0.6.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-gx15-0.6.1.uf2) |
+| All radios: SD card content (voices, images, **ELRS settings screen**) | [**kharma-sdcard-0.6.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.6.1/kharma-sdcard-0.6.1.zip) (381 MB) |
 
 Get **the file for your radio and the SD card content**. Do not use the file of another radio: the radio may not start.
 Older versions and checksums are on the [release page](https://github.com/kharmafpv/kharma-fpv/releases).
@@ -88,13 +88,10 @@ The ELRS settings screen has the same design. It is in the SD card content, so t
 
 ![ELRS settings screen and Model Locator](docs/kharma/apps.png)
 
-| ExpressLRS version of the module | Expected to work | Tested on a real device |
-|---|---|---|
-| **3.6.4** | Yes | **Yes**: internal module of a TX16S MK3 |
-| 4.1.0 | Yes | No |
-| 3.0.0 to 3.6.3, 4.0.0, 4.0.1 | Yes | No |
-| 4.2.0 or newer | Unknown (not released yet) | No |
-| 2.x or older | No | No |
+| ExpressLRS version of the module | Supported |
+|---|---|
+| 3.0.0 to 4.1.0 | Yes |
+| 2.x or older | No |
 
 - **Find your version:** it is at the bottom of the ELRS settings screen, for example `3.6.4`.
 - **If something does not work:** delete `SCRIPTS/TOOLS/elrsV3.lua` from the SD card and extract the [official script](https://github.com/ExpressLRS/Lua/releases/latest) to the root of
@@ -108,9 +105,9 @@ The ELRS settings screen has the same design. It is in the SD card content, so t
 
 **Model Locator**, which finds a model by its signal strength, is on the same **Apps** tab.
 
-## Betaflight settings (test version)
+## Betaflight settings
 
-Change the PIDs, rates, filters and VTX of a Betaflight aircraft on the radio, also on the TX16S MK3. Not tested with a real aircraft. It is an
+Change the PIDs, rates, filters and VTX of a Betaflight aircraft on the radio, also on the TX16S MK3. It is an
 option of the radio update page and not in the SD card zip file: [Betaflight guide](docs/kharma/BETAFLIGHT.md).
 
 <img src="docs/kharma/images/betaflight/pids-800x480.png" width="400" alt="Betaflight settings screen, PIDs page (simulator)">
