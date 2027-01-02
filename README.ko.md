@@ -30,21 +30,21 @@
 
 ## 다운로드
 
-최신 버전: **0.7.1**
+최신 버전: **0.7.2**
 
 | 조종기 | 받을 파일 |
 |---|---|
-| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.7.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-tx16smk3-0.7.1.uf2) |
-| RadioMaster TX16S MK2 | [**kharma-tx16s-0.7.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-tx16s-0.7.1.bin) |
-| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.7.1.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-tx16s-0.7.1.bin)(MK2와 같은 파일) |
-| RadioMaster GX15 Max | [**kharma-gx15-0.7.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-gx15-0.7.1.uf2)(GX15와 같은 파일) |
-| RadioMaster GX15 | [**kharma-gx15-0.7.1.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-gx15-0.7.1.uf2) |
-| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.7.1.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.1/kharma-sdcard-0.7.1.zip) (381 MB) |
+| RadioMaster TX16S MK3 | [**kharma-tx16smk3-0.7.2.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.2/kharma-tx16smk3-0.7.2.uf2) |
+| RadioMaster TX16S MK2 | [**kharma-tx16s-0.7.2.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.2/kharma-tx16s-0.7.2.bin) |
+| RadioMaster TX16S MK1(처음 나온 TX16S) | [**kharma-tx16s-0.7.2.bin**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.2/kharma-tx16s-0.7.2.bin)(MK2와 같은 파일) |
+| RadioMaster GX15 Max | [**kharma-gx15-0.7.2.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.2/kharma-gx15-0.7.2.uf2)(GX15와 같은 파일) |
+| RadioMaster GX15 | [**kharma-gx15-0.7.2.uf2**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.2/kharma-gx15-0.7.2.uf2) |
+| 모든 조종기: SD카드 내용(음성, 이미지, **ELRS 설정 화면**) | [**kharma-sdcard-0.7.2.zip**](https://github.com/kharmafpv/kharma-fpv/releases/download/kharma-v0.7.2/kharma-sdcard-0.7.2.zip) (381 MB) |
 
 **조종기 파일 하나와 SD카드 묶음**을 받습니다. 자기 조종기의 파일만 쓰세요. 다른 파일을 넣으면 켜지지 않을 수 있습니다.
 이전 버전과 체크섬은 [배포 페이지](https://github.com/kharmafpv/kharma-fpv/releases)에 있습니다.
 
-### 0.7.1에 들어 있는 버전
+### 0.7.2에 들어 있는 버전
 
 | 부품 | 버전 |
 |---|---|

@@ -11,8 +11,8 @@
 
 ## Version numbers
 
-KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.7.1, based on EdgeTX 2.12.6**. The tag is
-`kharma-v0.7.1`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
+KHARMA FPV has its own version, separate from EdgeTX: **KHARMA FPV 0.7.2, based on EdgeTX 2.12.6**. The tag is
+`kharma-v0.7.2`, so it does not mix with the tags of EdgeTX. The first release has the older name `v2.12.5-kharma.1`
 and counts as 0.1.0.
 
 Each part has its own version too:

@@ -56,6 +56,7 @@ class ViewMain : public NavWindow
   unsigned getMainViewsCount() const;
   unsigned getCurrentMainView() const;
   void setCurrentMainView(unsigned view);
+  void arrangeTiles();
 
   // While the screens are moved with a finger, and after that
   void onScroll();
@@ -94,15 +95,15 @@ class ViewMain : public NavWindow
   TopBar* topbar = nullptr;
   ScreenIndicator indicator;
 
-  // The screens are a ring: the tiles are placed so that there is always
-  // another one on both sides of the current screen
+  // The screens are a ring, unless that is turned off: the tiles are placed so
+  // that there is always another one on both sides of the current screen
   unsigned mainView = 0;
   unsigned firstView = 0;     // view in the leftmost place
+  bool endless = true;
   bool otherOnLeft = false;   // with two screens: place of the other one
   bool arranging = false;
 
   unsigned viewAt(int place) const;
-  void arrangeTiles();
   bool widget_select = false;
   tmr10ms_t widgetSelectCancelTime = 0;
   QuickMenu* viewMainMenu = nullptr;

@@ -4,6 +4,21 @@
 
 Version numbers are explained in [VERSIONS.md](VERSIONS.md).
 
+## 0.7.2 (2027-01-02)
+
+Based on EdgeTX **2.12.6**. [Install and update](INSTALL.md#update-from-an-older-version) has the steps to update from an older version.
+
+| Part | Version | Change | What to do |
+|---|---|---|---|
+| Firmware | 0.6.1 → **0.6.2** | Changed | Install the firmware file for your radio |
+| Bootloader | 0.4.0 | Same | Nothing |
+| Voices, images, ExpressLRS settings screen, Model Locator | | Same | Nothing. Copy only `kharma-versions.txt` |
+| Radio update page | 0.3.1 | Same | Nothing |
+
+**Added**
+
+- The screens that go around can be turned off. *Endless* in **Themes** has one button for a **Swipe** and one for the **PAGE** buttons. Both are on by default. [Screens and themes](SCREENS.md#change-screens)
+
 ## 0.7.1 (2027-01-02)
 
 Based on EdgeTX **2.12.6**. [Install and update](INSTALL.md#update-from-an-older-version) has the steps to update from an older version.

@@ -33,6 +33,7 @@
 #include "fullscreen_dialog.h"
 #include "screen_indicator.h"
 #include "segments.h"
+#include "view_main.h"
 
 class ThemeColorPreview : public Window
 {
@@ -707,8 +708,28 @@ void ThemeSetupPage::build(Window *window)
   new Segments(row, {PAD_MEDIUM, PAD_MEDIUM, (coord_t)(r.w - PAD_MEDIUM * 2), 0},
                {"Number", "Dots", "Off"}, []() { return (int)loadIndicatorStyle(); },
                [](int i) { saveIndicatorStyle(IndicatorStyle(i)); });
-  r.h -= WARN_H + WARN_H + PAD_MEDIUM * 2;
+  // Go around after the last screen: each button is on or off
+  constexpr coord_t END_W = LCD_W >= 800 ? 117 : 70;
+  row = new Window(rw, {0, 0, r.w, WARN_H});
+  row->padAll(PAD_ZERO);
+  lv_obj_add_flag(row->getLvObj(), LV_OBJ_FLAG_OVERFLOW_VISIBLE);
+  new StaticText(row, {0, (WARN_H - EdgeTxStyles::STD_FONT_HEIGHT) / 2, 0, EdgeTxStyles::STD_FONT_HEIGHT},
+                 "Endless");
+  for (int i = 0; i < 2; i++) {
+    auto what = i ? ENDLESS_PAGE : ENDLESS_SWIPE;
+    auto button = new TextButton(
+        row, {(coord_t)(r.w - (END_W + PAD_MEDIUM) * (2 - i)), 0, END_W, WARN_H},
+        i ? "PAGE" : "Swipe", [=]() -> uint8_t {
+          setEndless(what, !isEndless(what));
+          ViewMain::instance()->arrangeTiles();
+          return isEndless(what);
+        });
+    etx_bg_color(button->getLvObj(), COLOR_THEME_SECONDARY2_INDEX);
+    button->check(isEndless(what));
+  }
+  r.h = max(r.h - WARN_H * 3 - PAD_MEDIUM * 2, 0);
 #endif
+  bool full = r.h <= 0;
 
   // setup FileCarosell()
   auto fileNames = theme != nullptr ? theme->getThemeImageFileNames()
@@ -722,6 +743,12 @@ void ThemeSetupPage::build(Window *window)
   lv_label_set_long_mode(nameText->getLvObj(), LV_LABEL_LONG_DOT);
   authorText = new StaticText(rw, r, "");
   lv_label_set_long_mode(authorText->getLvObj(), LV_LABEL_LONG_DOT);
+  if (full) {
+    // No room on a small screen. The name is in the list too.
+    lv_obj_add_flag(fileCarosell->getLvObj(), LV_OBJ_FLAG_HIDDEN);
+    lv_obj_add_flag(nameText->getLvObj(), LV_OBJ_FLAG_HIDDEN);
+    lv_obj_add_flag(authorText->getLvObj(), LV_OBJ_FLAG_HIDDEN);
+  }
 
   setName(theme);
   setAuthor(theme);

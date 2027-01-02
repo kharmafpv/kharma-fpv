@@ -44,7 +44,7 @@
 | | |
 |---|---|
 | 원본 | [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx) |
-| KHARMA FPV 버전 | **0.7.1**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
+| KHARMA FPV 버전 | **0.7.2**. 부품마다의 버전은 **Radio Settings**의 마지막 탭에 있음 |
 | 기반 버전 | **EdgeTX 2.12.6** (태그 [`v2.12.6`](https://github.com/EdgeTX/edgetx/releases/tag/v2.12.6), 커밋 `d218bfefc`) |
 | 지원 조종기 | RadioMaster TX16S MK3, TX16S MK2, TX16S MK1, GX15 Max, GX15 |
 

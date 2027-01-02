@@ -37,6 +37,14 @@ constexpr int INDICATOR_TIME_MAX = 5;
 int loadIndicatorTime();
 void saveIndicatorTime(int seconds);
 
+// Go around from the last screen to the first one, or stop there
+enum EndlessScreens : uint8_t {
+  ENDLESS_SWIPE = 1,
+  ENDLESS_PAGE = 2,  // PAGE buttons
+};
+bool isEndless(EndlessScreens what);
+void setEndless(EndlessScreens what, bool on);
+
 // "2 / 4" or dots below the top bar, for a moment after the screen changes
 class ScreenIndicator
 {

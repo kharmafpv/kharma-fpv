@@ -27,7 +27,7 @@ Models you already have keep their own screens.
 ## Change screens
 
 - Swipe left or right, or press a **PAGE** button.
-- **The screens go around.** After the last one comes the first one, and the other way too.
+- **The screens go around.** After the last one comes the first one, and the other way too. You can [turn this off](#stop-at-the-last-screen).
 - The **number of the screen** shows at the top center for a moment. It does not show if there is only one screen.
 
 ![Number and dots](images/screens/indicator.png)
@@ -43,6 +43,15 @@ Choose how it looks: logo at the top left › **Radio Settings** › **Themes** 
 The `2s` next to the name sets how long it shows, from **1 to 5 seconds** (2 by default). The hint in [full screen](#full-screen) uses the same time.
 
 ![Themes page](images/screens/themes.png)
+
+### Stop at the last screen
+
+Use *Endless* on the same **Themes** page. While a button is on, the screens go around. Turn it off to stop at the first and the last screen. Both are on by default.
+
+| Button | Used for |
+|---|---|
+| **Swipe** | Swiping left and right |
+| **PAGE** | The **PAGE** buttons |
 
 ## Add, remove and edit screens
 

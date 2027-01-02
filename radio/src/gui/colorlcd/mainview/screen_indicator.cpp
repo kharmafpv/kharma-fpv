@@ -25,15 +25,17 @@
 static constexpr char STYLES[] = "NDO";
 static int8_t style = -1;
 static uint8_t seconds = 2;
+static uint8_t endless = ENDLESS_SWIPE | ENDLESS_PAGE;
 
-// The file has the style and the seconds, such as "N2"
+// The file has the style, the seconds and what is endless, such as "N23".
+// Without the last one, as in 0.7.1, both are.
 static void load()
 {
   if (style >= 0 || !sdMounted()) return;
   style = INDICATOR_NUMBER;
 
   FIL file;
-  char text[2] = {};
+  char text[3] = {};
   UINT n = 0;
   if (f_open(&file, INDICATOR_STYLE_FILE, FA_READ) != FR_OK) return;
   f_read(&file, text, sizeof(text), &n);
@@ -43,6 +45,8 @@ static void load()
   if (text[0] == 'O') style = INDICATOR_OFF;
   int t = text[1] - '0';
   if (t >= INDICATOR_TIME_MIN && t <= INDICATOR_TIME_MAX) seconds = t;
+  int e = text[2] - '0';
+  if (e >= 0 && e <= (ENDLESS_SWIPE | ENDLESS_PAGE)) endless = e;
 }
 
 static void save()
@@ -50,7 +54,7 @@ static void save()
   FIL file;
   UINT n;
   if (sdMounted() && f_open(&file, INDICATOR_STYLE_FILE, FA_CREATE_ALWAYS | FA_WRITE) == FR_OK) {
-    char text[3] = {STYLES[style], (char)('0' + seconds), '\n'};
+    char text[4] = {STYLES[style], (char)('0' + seconds), (char)('0' + endless), '\n'};
     f_write(&file, text, sizeof(text), &n);
     f_close(&file);
   }
@@ -79,6 +83,19 @@ void saveIndicatorTime(int value)
 {
   style = loadIndicatorStyle();
   seconds = value;
+  save();
+}
+
+bool isEndless(EndlessScreens what)
+{
+  load();
+  return endless & what;
+}
+
+void setEndless(EndlessScreens what, bool on)
+{
+  style = loadIndicatorStyle();
+  endless = on ? endless | what : endless & ~what;
   save();
 }
 

@@ -159,6 +159,7 @@ unsigned ViewMain::viewAt(int place) const
 {
   unsigned count = getMainViewsCount();
   if (count < 2) return 0;
+  if (!endless) return min<unsigned>(place, count - 1);
   if (count == 2) return place == 1 ? mainView : 1 - mainView;
   return (firstView + place) % count;
 }
@@ -170,6 +171,7 @@ void ViewMain::arrangeTiles()
   if (mainView >= count) return;
 
   arranging = true;
+  endless = isEndless(ENDLESS_SWIPE);
   otherOnLeft = false;
   firstView = count > 2 ? (mainView + count - 1) % count : 0;
 
@@ -177,9 +179,9 @@ void ViewMain::arrangeTiles()
   for (unsigned i = 0; i < count; i += 1) {
     auto tile = lv_obj_get_child(tile_view, i);
     unsigned view = (unsigned)(intptr_t)lv_obj_get_user_data(tile);
-    int place = count == 1  ? 0
-                : count == 2 ? (view == mainView ? 1 : 2)
-                             : (view + count - firstView) % count;
+    int place = count == 1 || !endless ? view
+                : count == 2           ? (view == mainView ? 1 : 2)
+                                       : (view + count - firstView) % count;
     lv_obj_set_x(tile, place * width());
     if (view == mainView) current = tile;
   }
@@ -196,7 +198,7 @@ void ViewMain::onScroll()
 
   coord_t x = lv_obj_get_scroll_x(tile_view);
   coord_t w = width();
-  if (getMainViewsCount() == 2 && otherOnLeft != (x < w)) {
+  if (endless && getMainViewsCount() == 2 && otherOnLeft != (x < w)) {
     // Two screens: the other one is on the side it is pulled from
     otherOnLeft = x < w;
     for (int i = 0; i < 2; i += 1) {
@@ -237,7 +239,10 @@ void setRequestedMainView(uint8_t view) { g_model.view = view; }
 void ViewMain::nextMainView()
 {
   auto view = getCurrentMainView();
-  if (++view >= getMainViewsCount()) view = 0;
+  if (view + 1 < getMainViewsCount())
+    view++;
+  else if (isEndless(ENDLESS_PAGE))
+    view = 0;
 
   setCurrentMainView(view);
   saveViewId(view);
@@ -249,7 +254,7 @@ void ViewMain::previousMainView()
   auto view = getCurrentMainView();
   if (view > 0)
     view--;
-  else
+  else if (isEndless(ENDLESS_PAGE))
     view = getMainViewsCount() - 1;
 
   setCurrentMainView(view);
