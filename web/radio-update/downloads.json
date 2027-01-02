@@ -1,6 +1,6 @@
 {
   "firmware": ["tx16smk3.uf2", "gx15.uf2", "tx16s.bin"],
-  "olderFirmware": ["0.7.0", "0.6.1", "0.6.0", "0.5.0", "0.4.0", "0.3.1", "0.3.0"],
+  "olderFirmware": ["0.7.1", "0.7.0", "0.6.1", "0.6.0", "0.5.0", "0.4.0", "0.3.1", "0.3.0"],
   "voices": [
     {"id": "korean-edgetx", "from": "ko", "zip": "https://github.com/EdgeTX/edgetx-sdcard-sounds/releases/download/v2.12.3/edgetx-sdcard-sounds-ko-2.12.3.zip", "sha256": "aabeeaf1c76f9d82285dfa73e1937c36e6718982b4f25a1e2b22aa773f50412d"},
     {"id": "english-joshua-bardwell", "from": "en", "zip": "https://github.com/EdgeTX/edgetx-sdcard-sounds/releases/download/v2.12.3/edgetx-sdcard-sounds-en_us-joshua-bardwell-2.12.3.zip", "sha256": "9831e862703693486b390a00afcdc9ec0469f4e0997ce11527f633f4deee3629"},
